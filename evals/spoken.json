@@ -1,0 +1,14 @@
+[
+  { "id": "return-charged", "voice": "Lekha", "say": ["अठारह रुपये किलोमीटर लगेगा, टोल पार्किंग ड्राइवर सब कुछ शामिल है, कोई मिनिमम नहीं", "आना जाना दोनों का लगेगा"], "winner": "A" },
+  { "id": "return-free", "voice": "Lekha", "say": ["अठारह रुपये किलोमीटर लगेगा, टोल पार्किंग ड्राइवर सब कुछ शामिल है, कोई मिनिमम नहीं", "सिर्फ जाने का लगेगा"], "winner": "B" },
+  { "id": "correction", "voice": "Lekha", "say": ["अठारह नहीं, सोलह रुपये किलोमीटर, सब कुछ शामिल है, कोई मिनिमम नहीं", "एक तरफ का"], "winner": "B" },
+  { "id": "sixty-not-sixteen", "voice": "Rishi", "say": ["Sixty rupees per kilometre, everything included, no minimum", "Only one side"], "winner": "A" },
+  { "id": "sixteen", "voice": "Rishi", "say": ["Sixteen rupees per kilometre, everything included, no minimum", "Only one side"], "winner": "B" },
+  { "id": "english-return", "voice": "Tara", "say": ["Eighteen rupees per kilometre, all inclusive, no minimum kilometres", "Yes, the return is also charged"], "winner": "A" },
+  { "id": "sadhe-saat", "voice": "Lekha", "say": ["साढ़े सात हज़ार में छोड़ दूंगा, सब कुछ शामिल, एक रुपया एक्स्ट्रा नहीं"], "winner": "B" },
+  { "id": "sadhe-nau", "voice": "Lekha", "say": ["साढ़े नौ हज़ार लगेगा पूरा, सब कुछ शामिल"], "winner": "A" },
+  { "id": "flat-toll-extra", "voice": "Aman", "say": ["Nine thousand flat, toll extra"], "winner": "A" },
+  { "id": "cheap-toll-unknown", "voice": "Aman", "say": ["Eight thousand flat, toll is not included"], "winner": null },
+  { "id": "minimum", "voice": "Lekha", "say": ["बीस रुपये किलोमीटर, मिनिमम पांच सौ किलोमीटर, बाकी सब कुछ शामिल"], "winner": "A" },
+  { "id": "refuses", "voice": "Lekha", "say": ["अठारह रुपये किलोमीटर, सब कुछ शामिल, कोई मिनिमम नहीं", "वो मैं अभी नहीं बताऊंगा"], "winner": null }
+]
