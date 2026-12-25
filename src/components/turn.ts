@@ -1,7 +1,7 @@
 import type {
   Asked, Decision, Field, PackageLimits, Question, QuoteId, QuoteTerms, Reprompt, Sayable, TermPatch, Trip, UnderstandResponse, ValueCheck,
 } from '@/contract';
-import { applyPatch, decide, emptyTerms } from '@/engine';
+import { applyPatch, decide, emptyTerms, priceRange } from '@/engine';
 
 /**
  * What the conversation knows, and how each event changes it. Pure, and shared by the page and
@@ -45,7 +45,19 @@ export function newTalk(trip: Trip, quotes: Talk['quotes']): Talk {
   return { trip, quotes, asked: [], pending: [], reprompt: null, misses: {}, limits: {}, open: {} };
 }
 
-export const verdict = (t: Talk): Decision => decide(t.trip, t.quotes.A, t.quotes.B, t.asked);
+/**
+ * The terms the decision may rely on. While an extra is open the fare has no upper limit, however
+ * many charges are settled, so that quote can still lose but it can never win.
+ */
+export function reliable(t: Talk, id: QuoteId): QuoteTerms {
+  const q = t.quotes[id];
+  if (!t.open[id] || q.confirmedTotal.status === 'known' || priceRange(t.trip, q).high === null) return q;
+  const free = CHARGES.filter((f) => { const c = q[f]; return c.status === 'known' && c.value.kind === 'included'; });
+  const askedAlready = free.find((f) => t.asked.some((a) => a.quote === id && a.question === f));
+  return { ...q, [askedAlready ?? free[0] ?? 'gst']: UNKNOWN };
+}
+
+export const verdict = (t: Talk): Decision => decide(t.trip, reliable(t, 'A'), reliable(t, 'B'), t.asked);
 
 export const promptFor = (t: Talk): Sayable => t.pending[0]?.check ?? t.reprompt ?? verdict(t);
 
@@ -71,9 +83,9 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
   };
   const included = (p: TermPatch) => 'value' in p && typeof p.value === 'object' && 'kind' in p.value && p.value.kind === 'included';
   const allIn = answer.patches.some((p) => p.field === 'pricing' && 'value' in p) && CHARGES.every((f) => answer.patches.some((p) => p.field === f && included(p) && !answer.rest?.includes(f)));
-  const settled = allIn || answer.patches.some((p) => p.field === 'confirmedTotal' && 'value' in p);
+  const settled = allIn || answer.final === true || answer.patches.some((p) => p.field === 'confirmedTotal' && 'value' in p);
   const open = answer.open === true || (t.open[quote] === true && !settled);
-  const patches = answer.patches.filter((p) => !(answer.rest?.includes(p.field) && (t.open[quote] || isExtra(p.field) || t.pending.some((x) => x.check.quote === quote && x.check.field === p.field))));
+  const patches = answer.patches.filter((p) => !(answer.rest?.includes(p.field) && !answer.final && (t.open[quote] || isExtra(p.field) || t.pending.some((x) => x.check.quote === quote && x.check.field === p.field))));
   const learned = patches.length > 0 || checks.length > 0 || answer.limits !== undefined;
   const touched = new Set<Field>([...patches, ...checks].map((x) => x.field));
   // New limits also belong to a price still waiting for a yes, and to the one it may fall back to.
@@ -95,9 +107,6 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
   // A yes counts from where the figure was said, not from the yes.
   let terms = applyPatch(base, patches.some(isYes) ? [settling!.check.patch!] : [], settling?.turn ?? said);
   terms = applyPatch(terms, patches.filter((p) => !isYes(p)), said);
-
-  // With an extra still open, naming the known charges one by one does not make the total complete.
-  if (open && CHARGES.every((f) => terms[f].status === 'known')) terms = applyPatch(terms, patches.filter(included).map((p) => clear(p.field)), said);
 
   const held = checks.map((check): Pending => {
     const before = terms[check.field];

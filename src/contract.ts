@@ -169,6 +169,8 @@ export interface UnderstandResponse {
   rest?: Field[];
   /** The driver named an extra that fits none of our charges, such as a hill fee. */
   open?: true;
+  /** The driver gave a final price and said nothing comes on top. It settles every charge named before. */
+  final?: true;
   /** Package limits said without a price: "that covers 300 km, 20 a km beyond". */
   limits?: PackageLimits;
 }

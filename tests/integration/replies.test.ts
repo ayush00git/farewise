@@ -106,6 +106,10 @@ describe('names the right winner', () => {
       ['"your parking"', "I'll handle your parking myself.", [l('parking_included', "I'll handle your parking myself")]],
     ] as [string, string, LabelledTerm[]][]).map(([name, text, terms]): [string, Partial<Trip>, number, Step[], QuoteId, number] =>
       [`${name} is not another charge`, {}, 8500, [[`₹7800 all inclusive. ${text}`, [flat(7800), all(), ...terms], [{ item: 'parking', words: "I'll handle your parking myself", answer: 'included' }]]], 'B', 700]),
+    ['a later price "instead of" the first', {}, 8500,
+      [['₹18/km, no minimum. Sorry, make that ₹9000 flat instead of ₹18/km. All inclusive.', [rate(18), l('no_min_km', 'no minimum'), flat(9000), all('All inclusive')]]], 'A', 500],
+    ['restating the car fare keeps the toll', {}, 8500,
+      [['₹7800. Toll ₹1000 for the trip, rest included.', [flat(7800), l('toll_extra_amount', 'Toll ₹1000 for the trip', 1000, 'trip'), all('rest included')]], ['₹7800 is only the car fare. No further charges beyond what I mentioned.', [flat(7800), all('No further charges beyond what I mentioned')]]], 'A', 300],
   ])('%s', async (_, trip, a, steps, quote, saves) => {
     expect(promptFor(await talk(trip, a, steps))).toMatchObject({ kind: 'winner', quote, savesAtLeast: saves, savesAtMost: saves });
   });
@@ -146,6 +150,13 @@ describe('names no winner while something is open', () => {
     ['a hill fee is not forgotten on the next turn', {}, [['₹7800. Hill fee ₹1000 extra. Everything else included.', [flat(7800), all('Everything else included')]], ['Haan, everything else is included.', [all('everything else is included')]]]],
     ['nor when every other charge is named', {}, [['₹7800. Hill fee ₹1000 extra.', [flat(7800)]], ['Toll, parking, GST, state tax, night charge and driver allowance included.', (['toll', 'parking', 'gst', 'state_tax', 'night_charge', 'driver_allowance'] as const).map((x) => l(`${x}_included`, 'Toll, parking, GST, state tax, night charge and driver allowance included'))]]],
     ['"no discount" does not waive a hill fee', {}, [['₹7800 all inclusive. No discount on the ₹1000 hill fee payable separately.', [flat(7800), all()]]]],
+    ['a hill fee "for the last 50 km"', {}, [['₹7800 for the car. ₹1000 hill fee payable separately for the last 50 km. Everything else included.', [flat(7800), all('Everything else included')]]]],
+    ['"AC will be another ₹1000"', {}, [['₹7800. AC will be another ₹1000 for this trip. Everything else included.', [flat(7800), all('Everything else included')]]]],
+    ['"AC ka ₹1000 aur hai"', {}, [['₹7800 for the trip. AC ka ₹1000 aur hai. Baaki sab included.', [flat(7800), all('Baaki sab included')]]]],
+    ['a hill fee in the same breath as an included toll', {}, [['₹7800 for the trip. Toll included with ₹1000 hill fee payable separately. Everything else included.', [flat(7800), l('toll_included', 'Toll included'), all('Everything else included')]]]],
+    ['"I won\'t pay the extra toll, you pay it"', {}, [["₹7800. I won't pay the extra toll, you pay it. Everything else included.", [flat(7800), l('toll_extra_unstated', "I won't pay the extra toll, you pay it"), all('Everything else included')]]]],
+    ['a room number is not a toll', {}, [exceptToll, ['The trip starts at 10 am, call room 305.']]],
+    ['"return charge for the empty leg?" is a question', drop, [['₹18/km, minimum zero, all inclusive. Return charge for the empty leg?', [rate(18), l('no_min_km', 'minimum zero'), all(), l('return_not_charged', 'Return charge')], [{ item: 'return_trip', words: 'Return charge', answer: 'extra' }]]]],
   ])('%s', async (_, trip, steps) => {
     expect(promptFor(await talk(trip, 8500, steps)).kind).not.toBe('winner');
   });
@@ -173,6 +184,14 @@ describe('model mistakes that must not reach the fare', () => {
   });
 });
 
+it('adds a new car fare to the toll named earlier, and does not take it for the total', async () => {
+  const t = await talk({}, 8500, [
+    ['₹7000 for the cab. Toll ₹1200 for the whole trip.', [flat(7000), l('toll_extra_amount', 'Toll ₹1200 for the whole trip', 1200, 'trip')]],
+    ['Correction, ₹8000 is just the car fare.', [flat(8000, '₹8000 is just the car fare')]],
+  ]);
+  expect(promptFor(t)).toMatchObject({ kind: 'winner', quote: 'A', savesAtLeast: 700, savesAtMost: null });
+});
+
 describe('an extra we have no field for', () => {
   const hill: Reply = ['₹7800. Hill fee ₹1000 extra. Everything else included.', [flat(7800), all('Everything else included')]];
 
@@ -180,7 +199,41 @@ describe('an extra we have no field for', () => {
     expect(promptFor(await talk({}, 8500, [hill, ['₹8300 all inclusive', [flat(8300), all()]]]))).toMatchObject({ kind: 'winner', quote: 'B', savesAtLeast: 200 });
   });
 
+  it('never lets that quote win, however many charges are settled', async () => {
+    const named = (['driver_allowance', 'toll', 'parking', 'state_tax', 'night_charge'] as const).map((x) => l(`${x}_included`, 'Driver allowance, toll, parking, state tax and night charge included'));
+    const t = await talk({}, 8500, [
+      ['₹7000 for the cab. ₹2000 hill fee extra.', [flat(7000)]],
+      ['Driver allowance, toll, parking, state tax and night charge included', named],
+      ['GST ₹500 for the whole trip. That ₹2000 for the hills still applies.', [l('gst_extra_amount', 'GST ₹500 for the whole trip', 500, 'trip')]],
+    ]);
+    expect(t.open.B).toBe(true);
+    expect(promptFor(t).kind).not.toBe('winner');
+  });
+
+  it('can still lose on what is already known', async () => {
+    expect(promptFor(await talk({}, 8500, [['₹9200 for the car, ₹1000 hill fee extra.', [flat(9200)]]]))).toMatchObject({ kind: 'winner', quote: 'A' });
+  });
+
+  it('is settled when he waives it and names a final price', async () => {
+    const t = await talk({}, 8500, [hill, ['No, I waive the hill fee. ₹7800 final. No other charges.', [flat(7800), all('No other charges')]]]);
+    expect(promptFor(t)).toMatchObject({ kind: 'winner', quote: 'B', savesAtLeast: 700 });
+  });
+
+  it('is settled by a final total that includes it', async () => {
+    const t = await talk({}, 8500, [hill, ['No, ₹8200 final total, hill fee included. No other charges.', [flat(8200), l('agrees_to_total', '₹8200 final total', 8200, 'trip'), all('No other charges')]]]);
+    expect(promptFor(t)).toMatchObject({ kind: 'winner', quote: 'B', savesAtLeast: 300 });
+  });
+
+  it('is settled by a final total given when we ask what is extra', async () => {
+    const t = await talk({}, 8500, [
+      ['Saat hazaar, pahadi ka teen sau alag, baaki sab included', [flat(7000, 'Saat hazaar'), all('baaki sab included')]],
+      ['Haan baaki sab included hai', [all('baaki sab included hai')]],
+      ['Total aath hazaar final, aur kuch nahi', [flat(8000, 'Total aath hazaar final')]],
+    ]);
+    expect(promptFor(t)).toMatchObject({ kind: 'winner', quote: 'B', savesAtLeast: 500 });
+  });
+
   it('is settled when the driver gives the total himself', async () => {
-    expect(promptFor(await talk({}, 8500, [hill, ['Nahi, ₹8800', [flat(8800)]]]))).toMatchObject({ kind: 'winner', quote: 'A', savesAtLeast: 300 });
+    expect(promptFor(await talk({}, 8500, [hill, ['Nahi, total ₹8800', [flat(8800)]]]))).toMatchObject({ kind: 'winner', quote: 'A', savesAtLeast: 300 });
   });
 });

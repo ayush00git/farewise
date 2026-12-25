@@ -85,7 +85,7 @@ export function readVerdicts(message: string, items: Item[], answers: unknown): 
     if (!items.includes(a.item) || verdicts[a.item]) continue;
     const words = squash(String(a.words ?? ''));
     // "Return charge?" asks. It does not answer.
-    const asks = message.split(/(?<=[.।!?])\s/).some((x) => x.trim().endsWith('?') && squash(x).endsWith(words));
+    const asks = message.split(/(?<=[.।!?])\s/).some((x) => x.trim().endsWith('?') && (squash(x).endsWith(words) || squash(x.split(',').at(-1)!).includes(words)));
     const quoted = words !== '' && squash(message).includes(words) && !asks;
     const more = words.replace(COUNTED, ' ').split(' ').filter(Boolean).filter((w) => !PRICE_TALK.has(w) && figuresIn(w).length === 0);
     const customerPays = CUSTOMER_PAYS.test(words) && !NOT_OWED.test(words) && !ADDED_UP.test(words);

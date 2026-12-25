@@ -160,7 +160,7 @@ describe('short answers to "what is the minimum?"', () => {
   });
 
   it('does not take a price for a minimum', () => {
-    expect(run('₹500 per day', [], { question, days: 3 }).patches).toEqual([]);
+    expect(values(run('₹500 per day', [], { question, days: 3 }).patches)).not.toHaveProperty('minKm');
   });
 });
 

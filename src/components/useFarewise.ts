@@ -3,7 +3,7 @@ import type { Field, Lang, ListenResponse, QuoteId, Sayable, Trip, UnderstandReq
 import { counterOffer, emptyTerms, priceRange } from '@/engine';
 import { say } from '@/phrases';
 import type { ErrorCode } from './strings';
-import { editTrip, heardNothing, newTalk, openQuestion, promptFor, removeTerms, takeTurn } from './turn';
+import { editTrip, heardNothing, newTalk, openQuestion, promptFor, reliable, removeTerms, takeTurn } from './turn';
 
 export type Phase = 'idle' | 'listening' | 'thinking';
 
@@ -189,8 +189,8 @@ export function useFarewise() {
     muted,
     heard,
     clips,
-    ranges: { A: priceRange(state.trip, state.quotes.A), B: priceRange(state.trip, state.quotes.B) },
-    offer: prompt.kind === 'winner' ? counterOffer(state.trip, state.quotes.A, state.quotes.B) : null,
+    ranges: { A: priceRange(state.trip, reliable(state, 'A')), B: priceRange(state.trip, reliable(state, 'B')) },
+    offer: prompt.kind === 'winner' ? counterOffer(state.trip, reliable(state, 'A'), reliable(state, 'B')) : null,
     /** Nothing has been said yet for the driver who is up. */
     opening: prompt.kind === 'need_price',
     setLang,
