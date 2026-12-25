@@ -1,0 +1,74 @@
+{
+  "id": "x22",
+  "trip": {
+    "distanceKm": 184,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "तीन हज़ार आठ सौ में आप घर वापस आ जाओगे। सब कुछ उसी में, वही तो बता रहा हूँ मैं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 3800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Thirty six hundred rupees. The driver gets one hundred and eighty five for the day on top, and the parking slip is yours to settle. Rest is on me.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 3600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 185,
+          "per": "day"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "parking"
+  }
+}

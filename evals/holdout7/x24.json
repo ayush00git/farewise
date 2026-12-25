@@ -1,0 +1,91 @@
+{
+  "id": "x24",
+  "trip": {
+    "distanceKm": 613,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "चौदह हज़ार तीन सौ लेना है कुल आपसे। चाहे कितना भी टोल कटे, जितना भी लगे, सब मेरा रहेगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Bhai sahab, kal aapke office se poochha tha kisi ne. Gaadi ka 13700 bol ke rakha hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13700
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Nahi ye poora nahi hai, ek cheez chhoot rahi hai.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "भत्ते का है ना, ड्राइवर के लिए सात सौ पचपन एक बार देना है पूरे टूर का, वही बस, बाकी का आप भूल जाओ सब हो गया।",
+      "question": "what_extra",
+      "expected": {
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 755,
+          "per": "trip"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 155,
+    "savesAtMost": 155
+  }
+}

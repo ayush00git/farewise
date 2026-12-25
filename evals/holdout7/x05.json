@@ -1,0 +1,91 @@
+{
+  "id": "x05",
+  "trip": {
+    "distanceKm": 594,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "उसी दिन वापसी तो, अच्छा अगले दिन है। ठीक है फिर चौदह हज़ार दो सौ में सब जोड़ लो, और कुछ भी नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Thirteen six, thirteen thousand six hundred. The driver's allowance is already in that.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13600
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": "unknown",
+        "parking": "unknown",
+        "stateTax": "unknown",
+        "gst": "unknown",
+        "nightCharge": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Right, right, hang on, toll isn't in that. That's seven hundred eighty five extra for the full run, that's the only thing.",
+      "question": "confirm_total",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 785,
+          "per": "trip"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 185,
+    "savesAtMost": 185
+  }
+}

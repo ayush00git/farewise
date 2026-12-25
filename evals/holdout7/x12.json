@@ -1,0 +1,73 @@
+{
+  "id": "x12",
+  "trip": {
+    "distanceKm": 237,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Just a sec I'll pull up the message. It says five thousand five hundred and fifteen, inclusive of every fee.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5515
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "नॉन एसी बयालीस सौ की, एसी चौवन सौ। एसी चाहिए, ओके, फिर ₹5,400 है ना, उसी में पूरा जोड़ दिया है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 115,
+    "savesAtMost": 115
+  }
+}

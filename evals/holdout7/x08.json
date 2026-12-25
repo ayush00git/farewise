@@ -1,0 +1,77 @@
+{
+  "id": "x08",
+  "trip": {
+    "distanceKm": 571,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Twelve thousand five hundred and fifty. Yes, that takes care of everything on the itinerary.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12550
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Haan toh ₹19.25/km hai. Daily do sau, nahi do sau dus ka minimum banta hai, kilometre bol raha hoon. Isi rate mein sab set hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 19.25
+        },
+        "minKm": {
+          "km": 210,
+          "per": "day"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 422.5,
+    "savesAtMost": 422.5
+  }
+}

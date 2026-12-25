@@ -1,0 +1,87 @@
+{
+  "id": "x01",
+  "trip": {
+    "distanceKm": 341,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "कौन, अरे सॉरी नंबर सेव नहीं था। आपका बिल है आठ हज़ार पाँच सौ अस्सी, हाँ भाई सारे पैसे उसी में हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8580
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Saat chhe, saat hazaar chhe sau keh raha tha. Bhatta 435 driver ko dena uske alag, baaki meri zimmedari.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 435,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Din ka ji, har din ka.",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 435,
+          "per": "day"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 110,
+    "savesAtMost": 110
+  }
+}

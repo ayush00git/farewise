@@ -1,0 +1,72 @@
+{
+  "id": "x10",
+  "trip": {
+    "distanceKm": 543,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Kal wali chitthi kholi hai maine, ₹12,460 poora poora, har cheez ka charge pad gaya ismein.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12460
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "ग्यारह हज़ार छह सौ पचास है गाड़ी, बस बॉर्डर टैक्स और। एक ही बार लगेगा, आठ सौ दस। और क्या, और तो कुछ नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "amount",
+          "amount": 810,
+          "per": "trip"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

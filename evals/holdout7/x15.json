@@ -1,0 +1,65 @@
+{
+  "id": "x15",
+  "trip": {
+    "distanceKm": 312,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "सात हज़ार एक सौ में ड्रॉप और सब ख़र्च मेरा। आप वो दूसरी गली में तो नहीं रहते, अच्छा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7100
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Main toh aapko wahin utar ke rishtedaar ke idhar jaunga, return ke paise nahi lunga. One side ₹15.60/km, koi minimum rakhna nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 15.6
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "returnBilled": false,
+        "tolls": "unknown",
+        "parking": "unknown",
+        "nightCharge": "unknown",
+        "gst": "unknown",
+        "stateTax": "unknown",
+        "driverAllowance": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "confirm_total"
+  }
+}

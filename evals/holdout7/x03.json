@@ -1,0 +1,75 @@
+{
+  "id": "x03",
+  "trip": {
+    "distanceKm": 748,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "मैम आपका हिसाब निकाला था, पंद्रह आठ, पंद्रह हज़ार आठ सौ में जो जो लगना था सब ले लिया।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "आवाज़ आ रही है मेरी, देखो ₹14,500 का है पैक। सात सौ तीस किलोमीटर उसमें हैं, सारे खर्च भी। उसके आगे मान लो चले तो चौंतीस रुपए किलोमीटर का लगेगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14500,
+          "includedKm": 730,
+          "extraPerKm": 34
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 688,
+    "savesAtMost": 688
+  }
+}

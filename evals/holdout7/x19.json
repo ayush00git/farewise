@@ -1,0 +1,84 @@
+{
+  "id": "x19",
+  "trip": {
+    "distanceKm": 837,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Sirji payment chahe baad mein dena, mera to ₹17700 hai, matlab complete, koi aur paisa baahar se nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17700
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सोलह हज़ार तीन सौ के ऊपर ड्राइवर के खाने का देना होगा, और किसी चीज़ के पैसे आपसे नहीं लेंगे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "extra_unstated"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Driver ka, haan likho saat sau tees.",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 730,
+          "per": "unclear"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "driverAllowance"
+  }
+}

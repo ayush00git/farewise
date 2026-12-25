@@ -1,0 +1,87 @@
+{
+  "id": "x20",
+  "trip": {
+    "distanceKm": 1217,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Four days with you, correct? Twenty four thousand six hundred, we'll cover all the expenses ourselves.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 24600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "वो जो रेट कार्ड भेजा था आपको ₹22,700 का पैकेज, ग्यारह सौ पच्चीस किलोमीटर तक सब उसी में। उसके बाद अड़तीस रुपये एक किलोमीटर का।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 22700,
+          "includedKm": 1125,
+          "extraPerKm": 38
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "रुकना ज़रा, एजेंसी ने उसी पैकेज का अब बाईस हज़ार एक सौ बोला है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 22100,
+          "includedKm": 1125,
+          "extraPerKm": 38
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 996,
+    "savesAtMost": 996
+  }
+}

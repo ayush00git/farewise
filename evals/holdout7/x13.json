@@ -1,0 +1,85 @@
+{
+  "id": "x13",
+  "trip": {
+    "distanceKm": 1186,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Quarter to six pickup, right, I got that. The fare comes to twenty one thousand eight hundred with everything thrown in.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 21800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सत्रह रुपये चालीस पैसे एक किलोमीटर का, जो ले रहा हूँ उसमें पूरा ख़र्चा शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 17.4
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "minKm": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "मिनिमम, वो टोटल तेरह सौ किलोमीटर बनना चाहिए पूरी बुकिंग का।",
+      "question": "minKm",
+      "expected": {
+        "minKm": {
+          "km": 1300,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 820,
+    "savesAtMost": 820
+  }
+}

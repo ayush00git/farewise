@@ -1,0 +1,72 @@
+{
+  "id": "x14",
+  "trip": {
+    "distanceKm": 409,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Gaadi leke main hi aaunga, haan main hi. ₹8900 mein cover kar raha hoon sab.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "अरे नहीं नहीं, आठ हज़ार तीन सौ में जीएसटी बाकी है अभी। वो बिल में अलग दिखेगा, बाकी खर्चे शामिल कर लिए।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "extra_unstated"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "gst"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "x16",
+  "trip": {
+    "distanceKm": 914,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "उन्नीस छह, उन्नीस हज़ार छह सौ फ़ाइनल, सिवाय एक चीज़ के। ड्राइवर का भत्ता सात सौ चालीस, वो आप देना।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 19600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 740,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "I make it twenty thousand two hundred fifty, sir. No no, that includes everything right down to parking.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 20250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 90,
+    "savesAtMost": 675710
+  }
+}

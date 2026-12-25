@@ -1,0 +1,77 @@
+{
+  "id": "x09",
+  "trip": {
+    "distanceKm": 461,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "हाँ कर दीजिए, दस हज़ार एक सौ मेरी तरफ़ से फ़ाइनल, एक भी पैसा उसके ऊपर नहीं बैठने दूँगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10100
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Sixteen, ah sixteen rupees twenty paise a kilometre. I don't keep a minimum. Yeah everything's in the kilometre rate.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 16.2
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "returnBilled"
+  }
+}

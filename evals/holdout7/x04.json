@@ -1,0 +1,78 @@
+{
+  "id": "x04",
+  "trip": {
+    "distanceKm": 268,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Bhai 5700 mein state tax nahi dala hai maine. Woh alag hoga, baaki laga liya poora.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5700
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "extra_unstated"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "छह हज़ार दो सौ, पूरे पैसे बोल रहा हूँ, ऊपर से कोई माँगे तो मुझे फ़ोन करना।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Abhi mat poochho kitna tax, na na, pehle se main bata nahi sakta.",
+      "question": "stateTax",
+      "expected": {
+        "stateTax": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

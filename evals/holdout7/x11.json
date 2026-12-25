@@ -1,0 +1,73 @@
+{
+  "id": "x11",
+  "trip": {
+    "distanceKm": 803,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Toll nahi dena, na driver ka alag dena hai. Dono ka liya hai maine ₹17,600 mein.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": "unknown",
+        "gst": "unknown",
+        "stateTax": "unknown",
+        "parking": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "आप सीधे उन्नीस हज़ार दो सौ भेजना, मैं उसमें से ही सारे चार्ज काट लूँगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 19200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Bilkul bhai, jitna bola wahi sab mila ke.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 17600
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 1600,
+    "savesAtMost": 1600
+  }
+}

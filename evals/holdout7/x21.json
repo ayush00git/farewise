@@ -1,0 +1,67 @@
+{
+  "id": "x21",
+  "trip": {
+    "distanceKm": 508,
+    "type": "one_way",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "रात को होटल मेरा मैं देख लूँगा। पूरा मामला ₹13,450 में निपटा दूँगा, अलग से आपको देना नहीं पड़ेगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13450
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Haan bolo ji, subah subah hi nikal lenge. Rate pandrah rupaye bees paise kilometre. Wapas khaali jaane ka bhi bill hoga, toll aur driver ka bhatta alag rakhna.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 15.2
+        },
+        "returnBilled": true,
+        "minKm": "unknown",
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "driverAllowance": {
+          "kind": "extra_unstated"
+        },
+        "parking": "unknown",
+        "gst": "unknown",
+        "stateTax": "unknown",
+        "nightCharge": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 1993.2,
+    "savesAtMost": null
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "x23",
+  "trip": {
+    "distanceKm": 332,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹6900 mein wahin tak chhod dunga. Haan fees vees saari usi mein aa gayi.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "हलो, हलो, किस तारीख़ की बोल रहे हो? रुको आप, गाड़ी किसकी भेजनी है वही नहीं पता, मैं भाड़ा क्या बोलूँ।",
+      "expected": {
+        "pricing": "unknown",
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "need_price",
+    "quote": "B"
+  }
+}

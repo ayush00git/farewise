@@ -1,0 +1,97 @@
+{
+  "id": "x17",
+  "trip": {
+    "distanceKm": 258,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Ram Ram sir, pehle bhi aapko le gaya hoon mai. Chhappan sau se upar kuch nahin aayega, sab samet ke bataya.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "अड़तालीस सौ, उसमें से सुन लो पार्किंग अपनी, टोल भी अपना, मतलब आप दोगे। उनके अलावा सब जुड़ गया है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4800
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "टोल पूरे रास्ते का अभी छह सौ पचपन है।",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 655,
+          "per": "trip"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "वो एक बार की पार्किंग डेढ़ सौ, सॉरी, एक सौ पचपन लगेगी।",
+      "question": "parking",
+      "expected": {
+        "parking": {
+          "kind": "amount",
+          "amount": 155,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 10,
+    "savesAtMost": 10
+  }
+}

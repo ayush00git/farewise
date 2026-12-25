@@ -1,0 +1,86 @@
+{
+  "id": "x02",
+  "trip": {
+    "distanceKm": 186,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "चार में कर दूँ, चार हज़ार में। रास्ते का, ड्रॉप का, सब अपना। आपको चार ही देने हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹12.90 per kilometre, no minimum run. Hmm, yes sir, that's inclusive of all charges.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 12.9
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "I do bill you for coming back empty, yeah.",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": true
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 798.8,
+    "savesAtMost": 798.8
+  }
+}

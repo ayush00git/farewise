@@ -1,0 +1,84 @@
+{
+  "id": "x07",
+  "trip": {
+    "distanceKm": 293,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Aap to chhe hazaar ka payment kar dena, bas. Gaadi se utaroge tab takk ka jo hai sab covered.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "पाँच हज़ार तीन सौ लगेगा। दो चीज़ें उसमें नहीं हैं, टोल और पार्किंग। बाकी सब मैंने लगा लिया है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5300
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "टोल जुड़ता है दोनों तरफ़ का मिला के ₹635।",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 635,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "parking"
+  }
+}
