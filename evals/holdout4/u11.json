@@ -1,0 +1,78 @@
+{
+  "id": "u11",
+  "trip": {
+    "distanceKm": 1038,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "उन्नीस हज़ार चार सौ रखिए, गाड़ी निकलने से वापस आने तक के सारे चार्ज हैं इसमें।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 19400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Haan bhaiya tempo nahi, Innova hi keh raha hoon main. Atharah hazaar do sau hai, raat rukne ka chhod ke sab usi mein hai. Night halt ka paisa upar se hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "extra_unstated"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "रात का क्या लूँगा ये मत पूछो अभी, वो तो वहीं तय होगा।",
+      "question": "nightCharge",
+      "expected": {
+        "nightCharge": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "u10",
+  "trip": {
+    "distanceKm": 396,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "भैया ड्राइवर का और टोल का तो पैसा जोड़ के ही ₹8,640 बताया है आपको।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8640
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": "unknown",
+        "nightCharge": "unknown",
+        "gst": "unknown",
+        "stateTax": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "8980 leke chalo ji, raste mein ya utarte waqt koi aur payment nahi karni.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8980
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "confirm_total"
+  }
+}

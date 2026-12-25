@@ -1,0 +1,84 @@
+{
+  "id": "u05",
+  "trip": {
+    "distanceKm": 744,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Mera hisaab seedha hai, 16900 pe baat khatam, aur koi lena dena nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹14,900 है। टोल अपने फ़ास्टैग से कटेगा, वो आप मुझे वापस दे देना। पार्किंग जहाँ लगाओगे वहाँ आप भरोगे। बाकी ख़र्चा सारा मेरा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14900
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "दोनों तरफ़ का टोल जोड़ के ग्यारह सौ अस्सी ले लूँगा।",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 1180,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "parking"
+  }
+}

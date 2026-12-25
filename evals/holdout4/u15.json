@@ -1,0 +1,73 @@
+{
+  "id": "u15",
+  "trip": {
+    "distanceKm": 203,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Four thousand eight hundred and forty, net payable. It covers absolutely everything.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4840
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "छोटी वाली लोगे तो चवालीस सौ, सेडान बावन सौ। आपने सेडान बुक कराई है तो आपका ₹5,200 ही हुआ, सब खर्च साथ में।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 360,
+    "savesAtMost": 360
+  }
+}

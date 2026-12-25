@@ -1,0 +1,93 @@
+{
+  "id": "u04",
+  "trip": {
+    "distanceKm": 552,
+    "type": "one_way",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Drop 11700 mein kar dunga. Toll naka aur parking ki parchi main dekh lunga.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11700
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "driverAllowance": "unknown",
+        "nightCharge": "unknown",
+        "stateTax": "unknown",
+        "gst": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सब मिला के बारह हज़ार तीन सौ पचास पकड़ लीजिए आप।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12350
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "हाँ जी, बस बॉर्डर पे जो स्टेट टैक्स है वो ₹995 एक बार अलग से लगेगा। उसके सिवा सब इसमें है।",
+      "question": "confirm_total",
+      "expected": {
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "amount",
+          "amount": 995,
+          "per": "trip"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 345,
+    "savesAtMost": 345
+  }
+}

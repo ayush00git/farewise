@@ -1,0 +1,74 @@
+{
+  "id": "u19",
+  "trip": {
+    "distanceKm": 661,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "पंद्रह हज़ार सात सौ पचास के ऊपर ड्राइवर की खुराकी के चार सौ पंद्रह देना है, और किसी चीज़ का नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15750
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 415,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Aap bolo toh gaadi rok ke rakhun, poora kharcha 16700 mein nipat jayega, all inclusive.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16700
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "driverAllowance"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "u13",
+  "trip": {
+    "distanceKm": 946,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "I'll send you the package on WhatsApp also. It's ₹15,300 for up to 900 kilometres, all expenses in that. If the car runs over we'll charge for the excess kilometres.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15300,
+          "includedKm": 900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "भुगतान बस सोलह हज़ार एक सौ का है, उसी में आपका पूरा काम हो जाएगा, कोई एक्स्ट्रा नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16100
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "pricing"
+  }
+}

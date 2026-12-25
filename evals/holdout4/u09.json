@@ -1,0 +1,87 @@
+{
+  "id": "u09",
+  "trip": {
+    "distanceKm": 689,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "We can do fifteen thousand nine hundred, that's the entire bill including incidentals.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Hello ma'am sorry, was driving, just heard your message now. I have a car coming in from the airport that morning. You can take that one for 14690. Driver bata 465 on top, everything else is paid for.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14690
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 465,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "One lump sum for all three days, ma'am.",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 465,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 745,
+    "savesAtMost": 745
+  }
+}

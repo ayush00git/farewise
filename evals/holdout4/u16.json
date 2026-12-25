@@ -1,0 +1,93 @@
+{
+  "id": "u16",
+  "trip": {
+    "distanceKm": 562,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Kal aapne jo location bheji thi na, wahan ke liye gaadi 10250 ki hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10250
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "दो दिन के पूरे चक्कर का, सब काट पीट के टोटल ₹11,490 है, ऊपर से कुछ नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11490
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "अरे वाह, फिर तो मैं घर से पैसे लगाऊँ। नहीं भैया, इतने में पूरा बिल नहीं बनेगा।",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": "unknown",
+        "parking": "unknown",
+        "tolls": "unknown"
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Bas toll ka 1370 lagega poore chakkar ka alag se, aur saari cheezein cover hain.",
+      "question": "what_extra",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 1370,
+          "per": "trip"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 130,
+    "savesAtMost": 130
+  }
+}

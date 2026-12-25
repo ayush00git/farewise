@@ -1,0 +1,78 @@
+{
+  "id": "u12",
+  "trip": {
+    "distanceKm": 292,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Mujhe 5490 de dena saara hisaab chukta, aage kuch nahi maangunga.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5490
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "गाड़ी ₹12.75 किलोमीटर। कोई मिनिमम नहीं लगाऊँगा, ड्राइवर का इसी में है। रास्ते में टोल जितना कटे वो आपका।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 12.75
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": "unknown",
+        "stateTax": "unknown",
+        "gst": "unknown",
+        "nightCharge": "unknown",
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "हाँ, खाली जो गाड़ी लौटेगी उसके भी किलोमीटर आपके बिल में जाएँगे।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": true
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 1956,
+    "savesAtMost": null
+  }
+}

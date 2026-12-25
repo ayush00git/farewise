@@ -1,0 +1,72 @@
+{
+  "id": "u24",
+  "trip": {
+    "distanceKm": 913,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Sir pakka bill chahiye aapko, theek hai. 18400 mein GST ke alawa kuch nahi dena. GST alag se jodega office.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "extra_unstated"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "उन्नीस हज़ार दो सौ पचास में टैक्स वैक्स सब भरकर गाड़ी आपके गेट पर आ जाएगी, कोई चार्ज अलग नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 19250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "gst"
+  }
+}

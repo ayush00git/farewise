@@ -1,0 +1,87 @@
+{
+  "id": "u17",
+  "trip": {
+    "distanceKm": 761,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "हमारे यहाँ ₹13,850 का पैकेज है, उसमें 725 km चलते हैं। उससे ज़्यादा होने पे ₹31/km और पड़ेगा, बाकी सारे खर्चे पैकेज में आ गए।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13850,
+          "includedKm": 725,
+          "extraPerKm": 31
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "मालिक से अभी बात हुई, उसी पैकेज का तेरह हज़ार चार सौ कर दिया आपके लिए।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13400,
+          "includedKm": 725,
+          "extraPerKm": 31
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "You're looking at fourteen thousand seven hundred and fifty rupees after adding everything, sir.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14750
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 234,
+    "savesAtMost": 234
+  }
+}

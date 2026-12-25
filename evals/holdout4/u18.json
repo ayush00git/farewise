@@ -1,0 +1,78 @@
+{
+  "id": "u18",
+  "trip": {
+    "distanceKm": 217,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "App pe mat jaiye, mere se seedha book karoge toh ₹5590 mein saara kharcha nikal jayega, usse zyada nahi.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5590
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "मेरे पास अपनी गाड़ी है। ग्यारह रुपये किलोमीटर में सब खर्च निकाल लूँगा। मिनिमम जैसी कोई शर्त नहीं है।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 11
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 816,
+    "savesAtMost": 3203
+  }
+}

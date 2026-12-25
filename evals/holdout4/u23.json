@@ -1,0 +1,78 @@
+{
+  "id": "u23",
+  "trip": {
+    "distanceKm": 378,
+    "type": "one_way",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Drop fix kar lo, nau hazaar paanch sau assi mein jo bhi kharcha hai sab mera.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9580
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "रोज़ के कम से कम 255 किलोमीटर का बिल बनेगा जी। ₹19.75/km लेते हैं, इसमें किसी भी चीज़ का पैसा अलग से नहीं लगता।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 19.75
+        },
+        "minKm": {
+          "km": 255,
+          "per": "day"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 492.5,
+    "savesAtMost": 5351
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "u14",
+  "trip": {
+    "distanceKm": 322,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "6100 mein aur sab kuch jud gaya hai sir, GST nahi juda. GST ka 305 ek baar aur lagega bill pe.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6100
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "amount",
+          "amount": 305,
+          "per": "trip"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹6,405 का चेक बना देना, एकदम सब मिला हुआ है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6405
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

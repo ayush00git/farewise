@@ -1,0 +1,83 @@
+{
+  "id": "u08",
+  "trip": {
+    "distanceKm": 194,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "स्टैंड पे पूछ लेना, मेरे यहाँ चार हज़ार पाँच सौ पचास में सब आ गया, फिर कुछ नहीं देना।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4550
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹17.75 a kilometre with all charges built in, no minimum mileage.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 17.75
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "वापसी का मैं अभी नहीं बताऊँगा जी।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

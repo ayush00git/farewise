@@ -1,0 +1,68 @@
+{
+  "id": "u21",
+  "trip": {
+    "distanceKm": 231,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "It's ₹5,240 with everything taken care of, right up to your drop back home.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5240
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "4510 for the cab. Driver allowance and GST are covered. We pay for parking, you take care of the tolls. Sorry, it's the other way round, toll is on us, parking is out of your pocket.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4510
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "nightCharge": "unknown",
+        "stateTax": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "parking"
+  }
+}

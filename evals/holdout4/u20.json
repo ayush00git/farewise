@@ -1,0 +1,85 @@
+{
+  "id": "u20",
+  "trip": {
+    "distanceKm": 1144,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "हाँ नमस्ते, पहचान लिया मैंने। पिछली बार भी आप ही आए थे न कानपुर से, शादी थी किसी की। चलिए इस बार सब कुछ मिलाकर इक्कीस हज़ार छह सौ पचास में कर दूँगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 21650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Diesel wali denge. Rate ₹17.90 per km rahega, ismein ek ek kharcha juda hua hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 17.9
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "minKm": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "चारों दिन का जोड़ के बारह सौ किलोमीटर मिनिमम, डेली का नहीं है।",
+      "question": "minKm",
+      "expected": {
+        "minKm": {
+          "km": 1200,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 170,
+    "savesAtMost": 170
+  }
+}

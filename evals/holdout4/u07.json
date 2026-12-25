@@ -1,0 +1,75 @@
+{
+  "id": "u07",
+  "trip": {
+    "distanceKm": 972,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Keep twenty thousand three hundred for the car. Night halt comes separately at four hundred and eighty five a night. That takes care of the lot.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 20300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "amount",
+          "amount": 485,
+          "per": "night"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Jo bhi bill banega na sahab, sab mila mila ke 20900 hi dene hain aapko.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 20900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 855,
+    "savesAtMost": 855
+  }
+}

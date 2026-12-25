@@ -1,0 +1,75 @@
+{
+  "id": "u06",
+  "trip": {
+    "distanceKm": 338,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Five thousand nine hundred and eighty rupees door to door, including every charge.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5980
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "बासठ सौ कह दिया था क्या मैंने आपको, सॉरी, छह हज़ार लिखिए। अरे रुकिए, छोटी गाड़ी है आपकी, अट्ठावन सौ करिए। पार्किंग पूरी ट्रिप की ₹225 और, बाक़ी सब कवर है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "amount",
+          "amount": 225,
+          "per": "trip"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 45,
+    "savesAtMost": 45
+  }
+}

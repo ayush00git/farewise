@@ -1,0 +1,51 @@
+{
+  "id": "u22",
+  "trip": {
+    "distanceKm": 488,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "दस हज़ार एक सौ पचास में सब समेट दिया है मैंने, कुछ अलग से नहीं रख रहा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10150
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Arey sir pehle ye toh batao kitne log ho, samaan kitna hai, phir rate ki baat karte hain.",
+      "expected": {
+        "pricing": "unknown",
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "need_price",
+    "quote": "B"
+  }
+}

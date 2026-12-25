@@ -1,0 +1,79 @@
+{
+  "id": "u03",
+  "trip": {
+    "distanceKm": 817,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "सर उस गाड़ी पे रोज़ का मिनिमम 285 km मानते हैं। रेट पौने पंद्रह रुपये किलोमीटर है, सब कुछ उसी में आ जाता है।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 14.75
+        },
+        "minKm": {
+          "km": 285,
+          "per": "day"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "For twelve thousand six hundred you get 700 kilometres, all costs covered. It'll be thirty two rupees a kilometre beyond the limit.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12600,
+          "includedKm": 700,
+          "extraPerKm": 32
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 3732.75,
+    "savesAtMost": 3732.75
+  }
+}
