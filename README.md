@@ -1,5 +1,7 @@
 # Farewise
 
+**Try it: https://farewise-six.vercel.app** (needs a microphone, or type the quotes instead)
+
 **Which cab is really cheaper?** Say two outstation cab quotes in Hindi, English or a mix of both. Farewise works out what each one really costs, asks only the question that could change the winner, and writes your counter-offer.
 
 > Driver A: ₹8,500, everything included. Driver B: ₹18 per km for a 350 km drop.
