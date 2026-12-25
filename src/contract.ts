@@ -165,7 +165,13 @@ export interface UnderstandResponse {
   /** Figures held back until the driver confirms them. */
   checks: ValueCheck[];
   offTopic: boolean;
+  /** Fields covered only by "the rest is included". They never undo a charge named earlier. */
+  rest?: Field[];
+  /** Package limits said without a price: "that covers 300 km, 20 a km beyond". */
+  limits?: PackageLimits;
 }
+
+export type PackageLimits = Pick<Extract<Pricing, { kind: 'flat' }>, 'includedKm' | 'extraPerKm'>;
 
 /** Only lines Farewise itself can say, so the endpoint is not an open text-to-speech service. */
 export interface SpeakRequest {

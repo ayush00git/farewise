@@ -1,5 +1,5 @@
 import type {
-  Asked, Decision, Field, Question, QuoteId, QuoteTerms, Reprompt, Sayable, TermPatch, Trip, UnderstandResponse, ValueCheck,
+  Asked, Decision, Field, PackageLimits, Question, QuoteId, QuoteTerms, Reprompt, Sayable, TermPatch, Trip, UnderstandResponse, ValueCheck,
 } from '@/contract';
 import { applyPatch, decide, emptyTerms } from '@/engine';
 
@@ -16,6 +16,8 @@ export interface Talk {
   reprompt: Reprompt | null;
   /** How often each open question has gone unanswered, by driver and question. */
   misses: Record<string, number>;
+  /** Limits of a package whose price is open: said on their own, or left by a price taken back. */
+  limits: Partial<Record<QuoteId, PackageLimits>>;
 }
 
 export interface Pending {
@@ -38,7 +40,7 @@ const UNKNOWN = { status: 'unknown' } as const;
 const clear = (field: Field) => ({ field, clear: true, evidenceText: '' }) as TermPatch;
 
 export function newTalk(trip: Trip, quotes: Talk['quotes']): Talk {
-  return { trip, quotes, asked: [], pending: [], reprompt: null, misses: {} };
+  return { trip, quotes, asked: [], pending: [], reprompt: null, misses: {}, limits: {} };
 }
 
 export const verdict = (t: Talk): Decision => decide(t.trip, t.quotes.A, t.quotes.B, t.asked);
@@ -58,8 +60,15 @@ export function heardNothing(t: Talk, quote: QuoteId): Talk {
 
 /** `question` is the one this driver was answering, if they were asked one. */
 export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: UnderstandResponse, question?: Question | ValueCheck): Talk {
-  const { patches, checks, offTopic } = answer;
-  const learned = patches.length > 0 || checks.length > 0;
+  const { checks, offTopic } = answer;
+  const standing = t.quotes[quote];
+  // "I cover the rest" is about what has not been named, so it cannot undo "toll ₹1,000 extra".
+  const isExtra = (f: Field) => {
+    const term = standing[f];
+    return term.status === 'known' && typeof term.value === 'object' && 'kind' in term.value && (term.value.kind === 'amount' || term.value.kind === 'extra_unstated');
+  };
+  const patches = answer.patches.filter((p) => !(answer.rest?.includes(p.field) && (isExtra(p.field) || t.pending.some((x) => x.check.quote === quote && x.check.field === p.field))));
+  const learned = patches.length > 0 || checks.length > 0 || answer.limits !== undefined;
   const touched = new Set<Field>([...patches, ...checks].map((x) => x.field));
   const own = t.pending.filter((p) => p.check.quote === quote);
 
@@ -69,7 +78,7 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
   const confirmed = patches.some(isYes);
   const rejected = settling !== undefined && !confirmed && (touched.has(settling.check.field) || SAYS_NO.test(said.text));
 
-  let base = t.quotes[quote];
+  let base = standing;
   for (const { check, before } of own) {
     // A correction builds on the term as it stood before the odd figure, so a package keeps its limits.
     const corrected = [...patches.filter((p) => 'value' in p && !isYes(p)), ...checks].some((x) => x.field === check.field);
@@ -86,6 +95,18 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
     return { check: { ...check, patch }, turn: said, before };
   });
   terms = applyPatch(terms, checks.map((c) => clear(c.field)), said);
+
+  // A package keeps its limits while its price is being corrected, and may state them later.
+  let limits: PackageLimits | undefined = flatPrice(standing) && terms.pricing.status !== 'known' ? limitsOf(flatPrice(standing)!) : t.limits[quote];
+  if (answer.limits) limits = { ...limits, ...answer.limits };
+  const price = flatPrice(terms);
+  if (price && limits && terms.pricing.status === 'known') {
+    const { turnId, text, ...clip } = terms.pricing.evidence;
+    const own = price.includedKm !== undefined || price.extraPerKm !== undefined;
+    const value = { ...(own ? {} : limits), ...price, ...answer.limits };
+    terms = applyPatch(terms, [{ field: 'pricing', value, evidenceText: text, ...clip }], { turnId, text });
+  }
+  if (terms.pricing.status === 'known') limits = undefined;
 
   // Ask an unanswered question once more, then move on rather than nag.
   const key = `${quote}|${question?.kind === 'ask' ? question.question : (question?.field ?? 'price')}`;
@@ -109,8 +130,15 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
     pending: [...t.pending.filter((p) => (p === settling ? !confirmed && !dropped : p.check.quote !== quote || !touched.has(p.check.field))), ...held],
     reprompt: retry && offTopic ? { kind: 'reprompt', quote, reason: 'off_topic' } : null,
     misses: retry ? { ...others, [key]: missed + 1 } : others,
+    limits: { ...t.limits, [quote]: limits },
   };
 }
+
+const flatPrice = (q: QuoteTerms) => (q.pricing.status === 'known' && q.pricing.value.kind === 'flat' ? q.pricing.value : undefined);
+const limitsOf = ({ includedKm, extraPerKm }: PackageLimits): PackageLimits => ({
+  ...(includedKm !== undefined && { includedKm }),
+  ...(extraPerKm !== undefined && { extraPerKm }),
+});
 
 /** Answers given for the old trip may not settle the new one, so questions may be asked again. */
 export function editTrip(t: Talk, trip: Trip): Talk {
@@ -128,7 +156,7 @@ function requote(t: Talk, id: QuoteId, to: Trip): QuoteTerms {
   const held = t.pending.filter((p) => p.check.quote === id && p.check.field === 'pricing');
   const prices = [q.pricing, ...held.map((p) => p.before)].flatMap((x) => (x.status === 'known' ? [x.value] : [])).concat(held.flatMap((p) => (p.check.patch && 'value' in p.check.patch ? [p.check.patch.value] : [])));
   // "₹8,500 for everything" was the price of the old trip and says nothing about this one.
-  if (prices.some((p) => typeof p === 'object' && 'kind' in p && p.kind === 'flat')) return emptyTerms();
+  if (t.limits[id] || prices.some((p) => typeof p === 'object' && 'kind' in p && p.kind === 'flat')) return emptyTerms();
   const next: QuoteTerms = { ...q, confirmedTotal: UNKNOWN };
   // "Return bhi lagega" meant something else on a round trip.
   if (from.type !== to.type) next.returnBilled = UNKNOWN;
@@ -155,6 +183,7 @@ export function removeTerms(t: Talk, quote: QuoteId, fields: Field[]): Talk {
     pending: t.pending.filter((p) => p.check.quote !== quote || (!all && !fields.includes(p.check.field))),
     reprompt: null,
     misses: {},
+    limits: all ? { ...t.limits, [quote]: undefined } : t.limits,
   };
 }
 
