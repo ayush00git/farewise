@@ -1,0 +1,73 @@
+{
+  "id": "v07",
+  "trip": {
+    "distanceKm": 372,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Haan vo 8700, nahi nahi 8200, achha chalo 8050 kar lo. Driver aur toll dono ka jod liya hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8050
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": "unknown",
+        "stateTax": "unknown",
+        "nightCharge": "unknown",
+        "gst": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Sir ₹8,490 all put together. That's it from my side.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8490
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "जी जी, पूरा इतने में, पक्का।",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 8050
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 440,
+    "savesAtMost": 440
+  }
+}

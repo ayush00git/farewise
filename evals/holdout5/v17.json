@@ -1,0 +1,77 @@
+{
+  "id": "v17",
+  "trip": {
+    "distanceKm": 318,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "अकेले हैं आप, अच्छा, सब कुछ करके ₹6,060 दे दीजिएगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6060
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Nahi woh badi wali ka rate hai, aapko ₹15.90 per kilometre padega, saara isi mein hai. Koi minimum kilometre ki baat nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 15.9
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "returnBilled"
+  }
+}

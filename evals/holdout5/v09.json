@@ -1,0 +1,85 @@
+{
+  "id": "v09",
+  "trip": {
+    "distanceKm": 431,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "अरे आपको तो बताया न, नौ हज़ार नौ सौ बीस में सब, सब कुछ।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9920
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "9400 flat. Ah, except the toll, you'll have to reimburse me for that. The rest is in there.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9400
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Six forty five, six hundred and forty five rupees for the whole journey.",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 645,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 125,
+    "savesAtMost": 125
+  }
+}

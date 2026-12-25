@@ -1,0 +1,78 @@
+{
+  "id": "v20",
+  "trip": {
+    "distanceKm": 171,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "बोलो भैया, हाँ बस चार हज़ार दो सौ पचास, सब जोड़ चुका हूँ।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Minimum nahi rakhte hum. ₹11.75 ka ek kilometre padta hai, kharcha varcha sab usi mein hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 11.75
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 231.5,
+    "savesAtMost": 2240.75
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "v13",
+  "trip": {
+    "distanceKm": 754,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Seventeen thousand one fifty, I mean ₹17,150 including absolutely all the charges.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17150
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सोलह हज़ार एक सौ पचास है, हाँ, बस ड्राइवर को चार सौ पाँच अलग देने हैं। उसके बाद तो कुछ भी नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16150
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 405,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Roz bhai roz, subah nikalte hi de dena usko.",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 405,
+          "per": "day"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 215,
+    "savesAtMost": 215
+  }
+}

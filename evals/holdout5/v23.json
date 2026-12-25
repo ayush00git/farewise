@@ -1,0 +1,84 @@
+{
+  "id": "v23",
+  "trip": {
+    "distanceKm": 487,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Sir 8690, toll aur parking apni jeb se dena aap. Bacha sab main kar dunga.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8690
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "नौ हज़ार छह सौ बीस वाला रेट जो भेजा है उसमें सब ले लिया है, कुछ भी और नहीं लगेगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9620
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "टोल का, हाँ, आना जाना दोनों का आठ सौ पंद्रह।",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 815,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "parking"
+  }
+}

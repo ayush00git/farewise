@@ -1,0 +1,73 @@
+{
+  "id": "v22",
+  "trip": {
+    "distanceKm": 1172,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Ek second bhaiyya speaker pe ho aap, haan ab bolo, ikkis hazaar do sau mein saare paise laga diye hain maine.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 21200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "ये वाली गाड़ी का सोलह रुपये नब्बे पैसे किलोमीटर, बोल रहा हूँ ना, ₹16.90/km में सब खर्चा शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 16.9
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "minKm": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "minKm"
+  }
+}

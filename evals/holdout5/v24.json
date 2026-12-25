@@ -1,0 +1,67 @@
+{
+  "id": "v24",
+  "trip": {
+    "distanceKm": 442,
+    "type": "one_way",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "हम आपको तेरह हज़ार एक सौ पचास में छोड़ आएँगे, आपको कोई और खर्चा नहीं करना।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13150
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Hello hello, sunai diya, ₹17.80 per km. Khali gaadi jo wapas laaunga woh bhi meter mein chadhegi, toll aur state tax alag se dena.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 17.8
+        },
+        "returnBilled": true,
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "extra_unstated"
+        },
+        "driverAllowance": "unknown",
+        "minKm": "unknown",
+        "parking": "unknown",
+        "nightCharge": "unknown",
+        "gst": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 2585.2,
+    "savesAtMost": null
+  }
+}

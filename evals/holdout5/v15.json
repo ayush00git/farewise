@@ -1,0 +1,72 @@
+{
+  "id": "v15",
+  "trip": {
+    "distanceKm": 397,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "वो एयरपोर्ट वाला पिकअप भी रख लिया इसमें। नौ हज़ार दो सौ पचास है जी, हर चीज़ मिलाकर।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "8760 aur upar se driver ka bhatta 245 roz ka. Bas bas, aur kuch nahi lena hai humein.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8760
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 245,
+          "per": "day"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

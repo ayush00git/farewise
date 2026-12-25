@@ -1,0 +1,75 @@
+{
+  "id": "v18",
+  "trip": {
+    "distanceKm": 479,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Hatchback 9700 mein hai aur sedan 11000 ki, aapne sedan bola tha na, haan to gyarah hazaar dena, saare charge jod ke.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "दस हज़ार तीन सौ प्लस, वो क्या है, पार्किंग का पूरे टूर का चार सौ पचपन। बाकी पूरा खर्च उठाऊँगा मैं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "amount",
+          "amount": 455,
+          "per": "trip"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 245,
+    "savesAtMost": 245
+  }
+}

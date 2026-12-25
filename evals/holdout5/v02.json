@@ -1,0 +1,86 @@
+{
+  "id": "v02",
+  "trip": {
+    "distanceKm": 259,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "अच्छा उधर छोड़ना है, मैं न पाँच हज़ार आठ सौ पचास लूँगा, सब मिला के बोल रहा हूँ।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5850
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Sir rate fourteen twenty five, matlab ₹14.25 per km, sab kharcha usme hai. Minimum vinimum kuch nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 14.25
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "हाँ जी लगेंगे, खाली आने के भी लगेंगे।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": true
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 1531.5,
+    "savesAtMost": 1531.5
+  }
+}

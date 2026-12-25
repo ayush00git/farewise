@@ -1,0 +1,90 @@
+{
+  "id": "v19",
+  "trip": {
+    "distanceKm": 834,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "आप बस गाड़ी में बैठो जी, अठारह हज़ार पाँच सौ पचास लेता हूँ मैं, इसमें सब मेरा रहेगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18550
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Yeah, I checked with dispatch, it's ₹17,400 for the car.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17400
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Oh no, no, there are add-ons to that.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "GST is eight hundred and seventy for the whole booking and you pay for tolls as you go. Those are the only two extras.",
+      "question": "what_extra",
+      "expected": {
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "amount",
+          "amount": 870,
+          "per": "trip"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "tolls"
+  }
+}

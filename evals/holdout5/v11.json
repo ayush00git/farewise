@@ -1,0 +1,83 @@
+{
+  "id": "v11",
+  "trip": {
+    "distanceKm": 269,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "ठीक है अच्छा, छह हज़ार चार सौ अस्सी दे देना मुझे, और कोई पेमेंट नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6480
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Haan rate suno, ₹13.75/km sab mila ke, minimum zero hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 13.75
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "देखो वापसी का ना, वो मैं अभी नहीं बताने वाला, पहले पार्टी से बात होगी।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

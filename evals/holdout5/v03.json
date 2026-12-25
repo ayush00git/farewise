@@ -1,0 +1,93 @@
+{
+  "id": "v03",
+  "trip": {
+    "distanceKm": 598,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹13,250 पड़ेगा जी पूरा का पूरा, एक पैसा अलग नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Barah hazaar pachaas bola tha, haan, toll parking jod ke.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12050
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "driverAllowance": "unknown",
+        "stateTax": "unknown",
+        "gst": "unknown",
+        "nightCharge": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "हाँ, हाँ सही है, अरे एक मिनट, ड्राइवर का चार सौ पैंतालीस पर डे और है। उसके अलावा सब है इसमें।",
+      "question": "confirm_total",
+      "expected": {
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 445,
+          "per": "day"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 135,
+    "savesAtMost": 135
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "v21",
+  "trip": {
+    "distanceKm": 566,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "I can do twelve thousand eight fifty for the entire thing, you'll have no other expenses at all.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12850
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "हाँ सुनिए, ₹11,200 का पैकेज दूँगा आपको, पाँच सौ पाँच किलोमीटर तक सब मिला के। आगे का तैंतीस रुपये प्रति किलोमीटर।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11200,
+          "includedKm": 505,
+          "extraPerKm": 33
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "अच्छा चलो, पैकेज वही, ग्यारह दो की जगह दस हज़ार नौ सौ नब्बे कर देता हूँ।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10990,
+          "includedKm": 505,
+          "extraPerKm": 33
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 153,
+    "savesAtMost": 153
+  }
+}

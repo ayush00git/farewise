@@ -1,0 +1,75 @@
+{
+  "id": "v06",
+  "trip": {
+    "distanceKm": 861,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "I'll match what I gave your brother. It's eighteen thousand nine hundred after all charges.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सत्रह हज़ार एक सौ, सुनिए तो, बस नाइट का जो है ना पाँच सौ पैंसठ हर रात का, वो और देना। बस हो गया, उसके बाद कुछ नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17100
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "amount",
+          "amount": 565,
+          "per": "night"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 105,
+    "savesAtMost": 105
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "v05",
+  "trip": {
+    "distanceKm": 344,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "सात हज़ार, वो, नौ सौ, हाँ सात हज़ार नौ सौ में सब करवा दूँगा आपका।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Nahi yaar wapas ka kyun lunga, udhar se passenger hai. Sirf jaane ka ₹15.25/km, minimum nahi. Isi mein saare paise aa gaye.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 15.25
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": false
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 2654,
+    "savesAtMost": 2654
+  }
+}

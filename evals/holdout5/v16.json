@@ -1,0 +1,78 @@
+{
+  "id": "v16",
+  "trip": {
+    "distanceKm": 953,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "अरे यार टोल नहीं, टोल नहीं है इसमें। साढ़े तेईस हज़ार में बाकी सब कुछ है। टोल का कैश दे देना मुझे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 23500
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "That'll be twenty four thousand two hundred, sir, I've added everything, so nothing extra.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 24200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Toll kitna hoga main nahi bata sakta sir, jaise jaise katega dikha dunga.",
+      "question": "tolls",
+      "expected": {
+        "tolls": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

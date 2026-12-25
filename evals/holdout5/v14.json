@@ -1,0 +1,51 @@
+{
+  "id": "v14",
+  "trip": {
+    "distanceKm": 329,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "All in I can drop you for seven thousand one hundred and twenty. Just send me the pin when you can.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7120
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "आवाज़ कट रही है, कट रही है, रुकिए मैं रेट आपको मैसेज करूँगा।",
+      "expected": {
+        "pricing": "unknown",
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "need_price",
+    "quote": "B"
+  }
+}
