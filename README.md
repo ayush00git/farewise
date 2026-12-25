@@ -46,25 +46,24 @@ npm run eval             # runs written and spoken quotes through the live Sarva
 
 ## How accurate is it?
 
-Measured on 24 December 2026 against the live Sarvam API.
+Measured on 25 December 2026 against the live Sarvam API.
 
 | Test set | Right | Wrong winner named |
 |---|---|---|
 | 24 written conversations nobody had tuned on, first run | 10 of 24 | 3 |
-| The same 24, after fixing what they exposed | 23 of 24 | 0 |
+| The same 24, after fixing what they exposed | 24 of 24 | 0 |
 | 46 written conversations used during development | 46 of 46 | 0 |
 | 30 short replies used during development | 30 of 30 | 0 |
 | 12 spoken quotes, each clean and as noisy phone audio | 24 of 24 | 0 |
 
 Only the first row is a fair test, because the rest were used to find and fix mistakes. A fresh unseen set has not been run yet. The spoken quotes use macOS voices, not real drivers.
 
-## Known problems
+## Limits
 
-- An odd figure waiting for a yes can be forgotten if the trip is edited, a term is removed or the other driver speaks. An older price may then count again.
-- Removing a price keeps that driver's old "included" terms, which then apply to the next price given.
-- A flat price stays the same when the trip is changed, though the driver quoted it for the old trip.
-- "Hear it" can play the wrong moment for a figure that had to be confirmed.
-- A spoken line that is still loading can play after you press mute.
+- No real driver's voice has been tested yet.
+- It covers one-way and round trips priced per km, as a flat price or as a package. It does not know real toll rates or distances: you enter the distance, and the driver states the charges.
+- A price for the whole trip is forgotten when you change the trip, because it was quoted for the old one.
+- Request limits are kept in memory, so on a host with several servers each one counts separately.
 
 ## Where things are
 
@@ -73,5 +72,5 @@ Only the first row is a fair test, because the rest were used to find and fix mi
 | `src/engine` | Fare ranges, the decision, which question to ask, the counter-offer |
 | `src/server` | Sarvam calls, and the checks between the model and the maths |
 | `src/phrases` | Every line Farewise says, in Hindi and English |
-| `src/components` | The page |
+| `src/components` | The page, and the rules for what happens after each reply (`turn.ts`) |
 | `evals` | Conversations and spoken quotes used to measure accuracy |
