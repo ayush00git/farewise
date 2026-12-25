@@ -14,7 +14,7 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 1. **Saaras v4** writes down what the driver said, Hindi and English mixed as spoken, with a time for every word.
 2. **Sarvam 105B** labels the commercial terms and quotes the exact words behind each one.
-3. **Plain code checks the labels.** A term is dropped if the driver never said those words, or never said that number. "Toll included *nahi* hai" can't slip through as included. A strange figure, such as ₹1 crore per km, is read back before it counts.
+3. **Plain code checks the labels.** A term is dropped if the driver never said those words, or never said that number. "Toll included *nahi* hai" can't slip through as included. When our rules don't know a phrase, Sarvam 105B gets one narrower question, "who pays for this?", and must again quote the driver's words. A strange figure, such as ₹1 crore per km, is read back before it counts.
 4. **Plain code does the maths.** Each quote becomes a range from the least it can cost to the most. Anything not mentioned counts as unknown, never as free.
 5. If the ranges overlap, Farewise picks the question most likely to separate them and **Bulbul v4 Flash** asks it aloud. If they don't overlap, it stops, and shows why the remaining questions can't matter.
 
@@ -53,15 +53,17 @@ Measured on 25 December 2026 against the live Sarvam API.
 | Test set | Right | Wrong winner named |
 |---|---|---|
 | First 24 conversations | 10 of 24 | 3 |
-| Next 24, after fixing what the first exposed | 15 of 24 | 1 |
+| Second 24 | 15 of 24 | 1 |
+| Third 24 | 15 of 24 | 0 |
+| Fourth 24 | 14 of 24 | 1 |
 
-In 8 of the 9 misses on the second set, Farewise did not name a wrong winner. It asked something it should already have known.
+Each set was written after the mistakes in the one before it were fixed. New phrasings still catch it out, so expect it to miss some terms in a real call. Of the 28 misses since the first set, 26 only cost an extra question. The other two named the wrong driver. The latest was a "lump sum for all three days" read as a daily charge.
 
 **Checks that nothing broke: these were used to find and fix mistakes, so they say little about new conversations**
 
 | Test set | Right | Wrong winner named |
 |---|---|---|
-| The same 48 conversations today | 48 of 48 | 0 |
+| The same 96 conversations after fixes | 96 of 96 | 0 |
 | 46 conversations used during development | 46 of 46 | 0 |
 | 30 short replies | 30 of 30 | 0 |
 | 12 spoken quotes, each clean and as noisy phone audio | 24 of 24 | 0 |
