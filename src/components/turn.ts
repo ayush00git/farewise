@@ -62,19 +62,21 @@ export function heardNothing(t: Talk, quote: QuoteId): Talk {
 export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: UnderstandResponse, question?: Question | ValueCheck): Talk {
   const { checks, offTopic } = answer;
   const standing = t.quotes[quote];
-  // "I cover the rest" is about what has not been named, so it cannot undo "toll ₹1,000 extra".
+  // "I cover the rest" is about what has not been named, so it cannot undo "toll ₹1,000 extra" or "I can't say the toll yet".
   const isExtra = (f: Field) => {
     const term = standing[f];
-    return term.status === 'known' && typeof term.value === 'object' && 'kind' in term.value && (term.value.kind === 'amount' || term.value.kind === 'extra_unstated');
+    return term.status === 'refused' || (term.status === 'known' && typeof term.value === 'object' && 'kind' in term.value && (term.value.kind === 'amount' || term.value.kind === 'extra_unstated'));
   };
   const patches = answer.patches.filter((p) => !(answer.rest?.includes(p.field) && (isExtra(p.field) || t.pending.some((x) => x.check.quote === quote && x.check.field === p.field))));
   const learned = patches.length > 0 || checks.length > 0 || answer.limits !== undefined;
   const touched = new Set<Field>([...patches, ...checks].map((x) => x.field));
-  const own = t.pending.filter((p) => p.check.quote === quote);
+  // New limits also belong to a price still waiting for a yes, and to the one it may fall back to.
+  const pending = answer.limits ? t.pending.map((p) => (p.check.quote === quote ? relimit(p, answer.limits!) : p)) : t.pending;
+  const own = pending.filter((p) => p.check.quote === quote);
 
   // The odd figure this driver was just asked to confirm.
-  const settling = question?.kind === 'check_value' ? own.find((p) => same(p.check, question)) : undefined;
-  const isYes = (p: TermPatch) => settling?.check.patch !== undefined && same(p, settling.check.patch);
+  const settling = question?.kind === 'check_value' ? own.find((p) => same(t.pending[pending.indexOf(p)]!.check, question)) : undefined;
+  const isYes = (p: TermPatch) => question?.kind === 'check_value' && settling !== undefined && question.patch !== undefined && same(p, question.patch);
   const confirmed = patches.some(isYes);
   const rejected = settling !== undefined && !confirmed && (touched.has(settling.check.field) || SAYS_NO.test(said.text));
 
@@ -85,7 +87,7 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
     if (corrected) base = { ...base, [check.field]: before };
   }
   // A yes counts from where the figure was said, not from the yes.
-  let terms = applyPatch(base, patches.filter(isYes), settling?.turn ?? said);
+  let terms = applyPatch(base, patches.some(isYes) ? [settling!.check.patch!] : [], settling?.turn ?? said);
   terms = applyPatch(terms, patches.filter((p) => !isYes(p)), said);
 
   const held = checks.map((check): Pending => {
@@ -127,11 +129,20 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
     ...t,
     quotes: { ...t.quotes, [quote]: terms },
     asked,
-    pending: [...t.pending.filter((p) => (p === settling ? !confirmed && !dropped : p.check.quote !== quote || !touched.has(p.check.field))), ...held],
+    pending: [...pending.filter((p) => (p === settling ? !confirmed && !dropped : p.check.quote !== quote || !touched.has(p.check.field))), ...held],
     reprompt: retry && offTopic ? { kind: 'reprompt', quote, reason: 'off_topic' } : null,
     misses: retry ? { ...others, [key]: missed + 1 } : others,
     limits: { ...t.limits, [quote]: limits },
   };
+}
+
+function relimit(p: Pending, limits: PackageLimits): Pending {
+  const { patch } = p.check;
+  if (patch?.field !== 'pricing') return p;
+  const check = 'value' in patch && patch.value.kind === 'flat' ? { ...p.check, patch: { ...patch, value: { ...patch.value, ...limits } } } : p.check;
+  const before = p.before.status === 'known' && typeof p.before.value === 'object' && 'kind' in p.before.value && p.before.value.kind === 'flat'
+    ? { ...p.before, value: { ...p.before.value, ...limits } } as Pending['before'] : p.before;
+  return { ...p, check, before };
 }
 
 const flatPrice = (q: QuoteTerms) => (q.pricing.status === 'known' && q.pricing.value.kind === 'flat' ? q.pricing.value : undefined);
