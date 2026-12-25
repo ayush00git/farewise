@@ -42,6 +42,11 @@ const pack: Reply = ['₹7800 for 300 km, ₹20/km beyond that, all inclusive', 
 const exceptToll: Reply = ['₹7800 all inclusive except toll', [flat(7800), all('all inclusive except toll'), l('toll_extra_unstated', 'except toll')]];
 const minimum: Reply = ['₹18/km, 200 km minimum, all inclusive', [rate(18), l('min_km', '200 km minimum', 200), all()]];
 
+const drop: Partial<Trip> = { type: 'one_way' };
+const oneWay: Reply = ['₹18/km, no minimum, one way only, all inclusive', [rate(18), l('no_min_km', 'no minimum'), l('return_not_charged', 'one way only'), all()]];
+const pack400: Reply = ['₹7800 for 400 km, ₹20/km beyond that, all inclusive', [flat(7800), l('flat_covers_km', '400 km', 400), l('flat_extra_per_km', '₹20/km beyond that', 20, 'km'), all()]];
+const tollLater: Reply = ['₹7800, toll ₹1000 for the trip', [flat(7800), l('toll_extra_amount', 'toll ₹1000 for the trip', 1000, 'trip')]];
+
 describe('names the right winner', () => {
   it.each<[string, Partial<Trip>, number, Step[], QuoteId, number]>([
     ['a toll "for the entire 350 km trip" is not per km', {}, 8500,
@@ -60,6 +65,22 @@ describe('names the right winner', () => {
       [pack, ['₹200', [flat(200)]], ['No'], ['₹7700, same package', [flat(7700)]]], 'A', 200],
     ['a comma inside a spoken price does not hide the new price', {}, 8500,
       [base, ['Sorry, eight thousand, nine hundred all inclusive.', [flat(8900, 'eight thousand, nine hundred'), all()]]], 'A', 400],
+    ['"for the whole trip" is not made daily by free parking "every day"', { days: 3 }, 8500,
+      [['₹7800 all inclusive except driver allowance ₹500', [flat(7800), all('all inclusive except driver allowance'), l('driver_allowance_extra_amount', 'driver allowance ₹500', 500)]], ['For the whole trip. Parking is free every day.', [l('driver_allowance_extra_amount', 'For the whole trip', 500, 'trip'), l('parking_included', 'Parking is free every day')]]], 'B', 200],
+    ['"not ₹500 per day" rules the day out', { days: 3 }, 8500,
+      [['₹7800. Driver ₹500 for the whole trip, not ₹500 per day. Everything else included.', [flat(7800), l('driver_allowance_extra_amount', 'Driver ₹500 for the whole trip, not ₹500 per day', 500, 'trip'), all('Everything else included')]]], 'B', 200],
+    ['a small new price is not the toll we asked about', { distanceKm: 90 }, 2300,
+      [['₹2000 all inclusive except toll', [flat(2000), all('all inclusive except toll'), l('toll_extra_unstated', 'except toll')]], ['Actually ₹2500 for the whole trip. Toll included.', [flat(2500, '₹2500 for the whole trip'), l('toll_included', 'Toll included')]]], 'A', 200],
+    ['new package limits apply to a price still being corrected', {}, 8500,
+      [pack400, ['₹200', [flat(200)]], ['Correction, that only covers 300 km, ₹20/km beyond that.', [l('flat_covers_km', '300 km', 300), l('flat_extra_per_km', '₹20/km beyond that', 20, 'km')]], ['No, ₹7700, same package', [flat(7700)]]], 'A', 200],
+    ['"for a one-way drop I bill the empty return too"', drop, 8500,
+      [oneWay, ['Correction, for a one-way drop I bill the empty return too. Tolls included.', [l('return_is_charged', 'for a one-way drop I bill the empty return too'), l('toll_included', 'Tolls included')]]], 'A', 4100],
+    ['"no further charges" keeps a toll named earlier', {}, 8500, [tollLater, ["That's it, no further charges.", [all('no further charges')]]], 'A', 300],
+    ['"nothing extra after that" keeps it too', {}, 8500, [tollLater, ['Nothing extra after that.', [all('Nothing extra after that')]]], 'A', 300],
+    ['a new all-in price replaces an earlier toll', {}, 8500,
+      [tollLater, ['Parking included. Ab sab mila ke ₹7800 final hai, isse ek rupaya zyada mat dena.', [l('parking_included', 'Parking included'), flat(7800), all('Ab sab mila ke ₹7800 final hai, isse ek rupaya zyada mat dena')]]], 'B', 700],
+    ['a spoken price is heard while we ask about the toll', {}, 8500,
+      [exceptToll, ['Actually eight thousand, nine hundred and fifty. Toll included.', [flat(8950, 'eight thousand, nine hundred and fifty'), l('toll_included', 'Toll included')]]], 'A', 450],
   ])('%s', async (_, trip, a, steps, quote, saves) => {
     expect(promptFor(await talk(trip, a, steps))).toMatchObject({ kind: 'winner', quote, savesAtLeast: saves, savesAtMost: saves });
   });
@@ -78,6 +99,20 @@ describe('names no winner while something is open', () => {
     ['"yes, plus 5% GST"', {}, [['₹8200 for the trip', [flat(8200)]], ['Yes, plus 5% GST', [l('agrees_to_total', 'Yes')]]]],
     ['a question about the return is not a charge for it', { type: 'one_way' }, [['₹18/km, minimum zero, all inclusive. Return trip?', [rate(18), l('no_min_km', 'minimum zero'), all(), l('return_not_charged', 'Return trip')], [{ item: 'return_trip', words: 'trip', answer: 'extra' }]]]],
     ['a bare price after the trip changed', {}, [pack, ['₹200', [flat(200)]], ['No'], (t) => editTrip(t, { ...t.trip, distanceKm: 400 }), ['₹7900', [flat(7900)]]]],
+    ['a toll that is extra does not take the parking amount', {}, [exceptToll, ['Toll extra. Parking ₹200 for the whole trip.', [l('toll_extra_unstated', 'Toll extra'), l('parking_extra_amount', 'Parking ₹200 for the whole trip', 200, 'trip')]]]],
+    ['a ₹300 toll is not a 300 km minimum', {}, [['₹18/km all inclusive', [rate(18), all()]], ['Toll 300 for the trip', [l('toll_extra_amount', 'Toll 300 for the trip', 300, 'trip')]]]],
+    ['a toll he would not state is not "the rest"', {}, [exceptToll, ["I can't say the toll yet", [l('refuses_to_answer', "I can't say the toll yet")]], ['I cover the rest.', [all('I cover the rest')]]]],
+    ['"parking we will decide" takes back "all inclusive"', {}, [base, ['Correction, parking we will decide at the gate. The rest is included.', [l('refuses_to_answer', 'parking we will decide at the gate'), all('The rest is included')]]]],
+    ['"इसके अलावा कुछ नहीं मालूम"', {}, [['₹7800, इसके अलावा कुछ नहीं मालूम।', [flat(7800)]]]],
+    ['"uske baad kuch nahi sunai diya"', {}, [['₹7800. Uske baad kuch nahi sunai diya, call cut gayi.', [flat(7800)]]]],
+    ['a hill charge added later', {}, [base, ['Actually, ₹900 hill charge extra. Toll included.', [l('toll_included', 'Toll included')]]]],
+    ['"plus ₹1000 hill charge"', {}, [['₹7800. Driver ₹500 extra for the trip, plus ₹1000 hill charge. Everything else included.', [flat(7800), l('driver_allowance_extra_amount', 'Driver ₹500 extra for the trip', 500, 'trip'), all('Everything else included')]]]],
+    ['a hill charge beside every charge we know', {}, [['₹7800. Driver ₹500 extra for the trip and ₹1000 hill charge extra. Toll, parking, GST, state tax and night charge included.', [flat(7800), l('driver_allowance_extra_amount', 'Driver ₹500 extra for the trip', 500, 'trip'), ...(['toll', 'parking', 'gst', 'state_tax', 'night_charge'] as const).map((x) => l(`${x}_included`, 'Toll, parking, GST, state tax and night charge included'))]]]],
+    ['a total of one extra is not the fare', {}, [base, ['Total hill charge ₹1000 extra. Toll included.', [l('toll_included', 'Toll included')]]]],
+    ['two options, one after the other', {}, [['Two options. ₹18/km with no minimum. Alternatively ₹9000 flat. Both all inclusive.', [rate(18), l('no_min_km', 'no minimum'), flat(9000), all()]]]],
+    ['a "not" about parking does not choose between two cars', {}, [['Small car ₹7800 or SUV ₹9200. Parking is not extra. All inclusive.', [flat(7800), flat(9200), l('parking_included', 'Parking is not extra'), all('All inclusive')]]]],
+    ['"for all three days" does not mean "all"', { days: 3 }, [['₹7800 for all three days', [flat(7800)], [{ item: 'everything_else', words: 'for all three days', answer: 'included' }]]]],
+    ['"return charge?" is a question', drop, [['₹18/km, minimum zero, all inclusive. Return charge?', [rate(18), l('no_min_km', 'minimum zero'), all(), l('return_not_charged', 'Return charge')], [{ item: 'return_trip', words: 'Return charge', answer: 'extra' }]]]],
   ])('%s', async (_, trip, steps) => {
     expect(promptFor(await talk(trip, 8500, steps)).kind).not.toBe('winner');
   });
@@ -86,4 +121,21 @@ describe('names no winner while something is open', () => {
 it('an odd toll waiting for a yes is not wiped out by "I cover the rest"', async () => {
   const t = await talk({}, 8500, [['₹7800, toll ₹20000 for the trip', [flat(7800), l('toll_extra_amount', 'toll ₹20000 for the trip', 20000, 'trip')]], ['I cover the rest.', [all('I cover the rest')]]]);
   expect(promptFor(t).kind).not.toBe('winner');
+});
+
+describe('model mistakes that must not reach the fare', () => {
+  it('"900" is not a quote from "₹8900"', async () => {
+    expect(promptFor(await talk({}, 8500, [['₹8900 all inclusive', [flat(900), all()]]]))).not.toMatchObject({ kind: 'winner', quote: 'B' });
+  });
+
+  it('"now billed" is not a quote from "not billed"', async () => {
+    const t = await talk(drop, 8500, [['₹18/km. The return drive is not billed. No minimum, all inclusive.', [rate(18), l('return_is_charged', 'The return drive is now billed'), l('no_min_km', 'No minimum'), all()]]]);
+    expect(promptFor(t)).not.toMatchObject({ kind: 'winner', quote: 'A' });
+  });
+
+  it('a wrong sum does not hide the driver allowance', async () => {
+    const text = 'Twenty thousand five hundred plus driver bata, that’s five hundred thirty five. Everything else is in the price.';
+    const t = await talk({}, 21100, [[text, [flat(20535, 'Twenty thousand five hundred plus driver bata, that’s five hundred thirty five'), all('Everything else is in the price')]]]);
+    expect(t.quotes.B.driverAllowance).not.toMatchObject({ value: { kind: 'included' } });
+  });
 });

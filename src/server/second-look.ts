@@ -63,15 +63,18 @@ const PRICE_TALK = new Set(
     .split(' ')
     .map((w) => w.normalize('NFC')),
 );
-/** The customer is the one paying. */
-const CUSTOMER = /\b(?:aap(?:ka|ke|ki|ko)?|customer|you|your|party)\b|आप(?:का|के|की|को)?(?![\p{L}\p{M}])|ग्राहक/iu;
+/** "Baaki sab aapka", "aapko dena hai": the customer is the one paying. "Aapka poora kharcha baith gaya" is not that. */
+export const CUSTOMER_PAYS =
+  /(?<!(?:gaya|gayi|gaye|गया|गई|गए)\s+)(?:\baap(?:ka|ke|ki|ko)?|आप(?:का|के|की|को)?|\bcustomer(?: ka)?|\bparty(?: ka)?|ग्राहक(?: का)?)\s*(?:hi|ही)?\s*(?:$|[,.;।!?]|(?:hai|hoga|rahega|de|do|bhar|lag|pay|है|होगा|रहेगा|दे|दो|भर|लग)(?:[a-z]*|[\p{L}\p{M}]*)(?:\s|$|[,.;।!?]))|\byou(?:['’]ll| will| have to| must)? (?:pay|take care)|\byours?\b|\bon you\b/iu;
+/** "For all three days" counts days. It does not say that all is covered. */
+const COUNTED = /\ball (?:of )?(?:the )?(?:\w+ )?(?:days?|nights?|way|trip)\b|\ball in all\b/gi;
 /** "Sab mila ke aapka 9,200": yours is the total, not the charges. */
-const ADDED_UP = /\bmila|\bjod|samet|nipat|includ|shamil|cover|\baa ?ga|मिला|जोड़|शामिल|समेत|आ ?ग[यए]/iu;
+const ADDED_UP = /\bbaith ?g|बैठ|ho ja|हो जा|\bmila|\bjod|samet|nipat|includ|shamil|cover|\baa ?ga|मिला|जोड़|शामिल|समेत|आ ?ग[यए]/iu;
 const NOT_OWED = /nahi|नहीं|\bno\b|\bnot\b|n['’]t|nothing|zero/i;
 
 /** Words that may be saying "all of it is covered". Without one of these, no answer can cover everything. */
 export const MAY_COVER_ALL =
-  /\bsab|सब|सभी|\bsaa?r[aei]\b|सार[ाेी]|(?<!all in )\ball\b(?! in all)|ऑल|every|nothing|\blot\b|\bno (?:other|more|further)\b|kuch|कुछ|baa?ki|बाकी|bach[ae]|बच[ाे]|\brest\b|remaining|\bmila|मिला|\bjod|जो(?:\u0921\u093c?|\u095c)|khar?ch|खर्च|expenses|charges|poora|पूरा|(?:paisa|rupa?i?ya|पैसा|रुपया)\s*(?:bhi|aur|extra|भी|और)/iu;
+  /\bsab|सब|सभी|\bsaa?r[aei]\b|सार[ाेी]|(?<!all in )\ball\b(?! in all)|ऑल|every|nothing|\blot\b|\bno (?:other|more|further)\b|kuch|कुछ|baa?ki|बाकी|bach[ae]|बच[ाे]|\brest\b|remaining|\bmila|मिला|\bjod|जो(?:\u0921\u093c?|\u095c)|khar?ch|ख\u093c?र्च|expenses|charges|poora|पूरा|(?:paisa|rupa?i?ya|पैसा|रुपया)\s*(?:bhi|aur|extra|भी|और)/iu;
 const BILLS_RETURN = /lag|charge|pay|\bde(?:na|nge|ni)|extra|alag|both|dono|bhi|double|लग|देन|देंगे|दोनों|अलग|भी|चार्ज|डबल/i;
 
 /** Accepts "included" only with the driver's own words behind it, and not on a bare price. */
@@ -81,10 +84,12 @@ export function readVerdicts(message: string, items: Item[], answers: unknown): 
   for (const a of answers as { item: Item; words: string; answer: Verdict }[]) {
     if (!items.includes(a.item) || verdicts[a.item]) continue;
     const words = squash(String(a.words ?? ''));
-    const quoted = words !== '' && squash(message).includes(words);
-    const more = words.replace(/\ball in all\b/g, ' ').split(' ').filter(Boolean).filter((w) => !PRICE_TALK.has(w) && figuresIn(w).length === 0);
-    const customerPays = CUSTOMER.test(words) && !NOT_OWED.test(words) && !ADDED_UP.test(words);
-    const proven = quoted && more.length > 0 && !customerPays && (a.item !== 'everything_else' || MAY_COVER_ALL.test(words));
+    // "Return charge?" asks. It does not answer.
+    const asks = message.split(/(?<=[.।!?])\s/).some((x) => x.trim().endsWith('?') && squash(x).includes(words));
+    const quoted = words !== '' && squash(message).includes(words) && !asks;
+    const more = words.replace(COUNTED, ' ').split(' ').filter(Boolean).filter((w) => !PRICE_TALK.has(w) && figuresIn(w).length === 0);
+    const customerPays = CUSTOMER_PAYS.test(words) && !NOT_OWED.test(words) && !ADDED_UP.test(words);
+    const proven = quoted && more.length > 0 && !customerPays && (a.item !== 'everything_else' || MAY_COVER_ALL.test(words.replace(COUNTED, ' ')));
     // An unproven extra only leads to a question, but a billed return raises the fare straight away.
     const billed = a.answer !== 'extra' || a.item !== 'return_trip' || (quoted && BILLS_RETURN.test(words));
     verdicts[a.item] = !billed || (a.answer === 'included' && !proven) ? 'not_said' : a.answer;

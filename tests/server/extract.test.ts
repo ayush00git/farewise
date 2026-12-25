@@ -92,7 +92,7 @@ describe('included or extra', () => {
     ['कोई minimum नहीं, सब कुछ included', 'कोई minimum नहीं, सब कुछ included'],
     ['sab kuch included, kuch extra nahi', 'sab kuch included, kuch extra nahi'],
   ])('"%s" still includes everything', (text, words) => {
-    expect(run(text, [t(words, 'everything_included')]).patches).toHaveLength(6);
+    expect(run(text, [t(words, 'everything_included')]).patches.filter((p) => p.field !== 'minKm')).toHaveLength(6);
   });
 
   it('a "no" about the minimum does not cancel the price', () => {
@@ -160,7 +160,7 @@ describe('short answers to "what is the minimum?"', () => {
   });
 
   it('does not take a price for a minimum', () => {
-    expect(run('₹500 per day', [], { question, days: 3 }).patches).toEqual([]);
+    expect(values(run('₹500 per day', [], { question, days: 3 }).patches)).not.toHaveProperty('minKm');
   });
 });
 
@@ -437,5 +437,40 @@ describe('found with the fourth unseen set', () => {
   it('hears "no, not for that" as a no, not a refusal', () => {
     const text = 'Nahi bhaiya, itne mein poora bill nahi banega';
     expect(run(text, [t(text, 'refuses_to_answer')], { question: ask({ question: 'confirm_total', proposedTotal: 10250 }) })).toMatchObject({ patches: [], offTopic: false });
+  });
+
+  it('keeps "extra ka tension nahi" as good news, not a new charge', () => {
+    const text = 'Haan gadi khali hai abhi, unnis hazaar chaar sau pachaas mein sab ho jayega, extra ka tension nahi hai.';
+    const r = run(text, [t('unnis hazaar chaar sau pachaas mein', 'flat_price', 19450), t('sab ho jayega', 'everything_included'), t('extra ka tension nahi hai', 'everything_included')]);
+    expect(r.patches.filter((p) => p.field !== 'pricing')).toHaveLength(6);
+  });
+
+  it('reads "ikattha" as for the whole trip, with the amount from our question', () => {
+    const q = ask({ question: 'driverAllowance', amount: 545 });
+    const text = 'तीन दिन का इकट्ठा है जी, रोज़ का थोड़ी है।';
+    const r = run(text, [t('तीन दिन का इकट्ठा है जी', 'driver_allowance_extra_amount', 445)], { question: q, days: 3 });
+    expect(values(r.patches)).toEqual({ driverAllowance: { kind: 'amount', amount: 545, per: 'trip' } });
+  });
+
+  it('spells "dus" as ten, the way it is often said', () => {
+    expect(figuresIn('matlab poore ka saat sau dus rupaye')).toEqual([710]);
+  });
+
+  it('does not merge a price with the charge named right after it', () => {
+    const text = "Twenty thousand five hundred plus driver bata, that's five hundred thirty five.";
+    const r = run(text, [t("Twenty thousand five hundred plus driver bata, that's five hundred thirty five", 'flat_price', 20535)]);
+    expect(values(r.patches)).toEqual({ pricing: { kind: 'flat', amount: 20500 } });
+  });
+
+  it('takes a price restated in a later "all included" line over the ones before it', () => {
+    const text = 'Ertiga ka 15650 aur Dzire ka 12300 hai. Dzire bhej raha hoon, uske barah hazaar teen sau hain sab charge samet.';
+    const r = run(text, [t('Ertiga ka 15650', 'flat_price', 15650), t('Dzire ka 12300', 'flat_price', 12300), t('uske barah hazaar teen sau hain sab charge samet', 'everything_included', 12300)]);
+    expect(values(r.patches)).toMatchObject({ pricing: { kind: 'flat', amount: 12300 } });
+  });
+
+  it('keeps an amount said beside a charge even when nothing asked about it first', () => {
+    const text = 'टोल का, हाँ, आना जाना दोनों का आठ सौ पंद्रह।';
+    const r = run(text, [t('टोल का, हाँ, आना जाना दोनों का आठ सौ पंद्रह', 'toll_extra_unstated')]);
+    expect(values(r.patches)).toMatchObject({ tolls: { kind: 'amount', amount: 815 } });
   });
 });

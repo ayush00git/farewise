@@ -11,7 +11,7 @@ import type {
 } from '@/contract';
 import { figuresIn } from './figures';
 import type { LabelledTerm, Per } from './labels';
-import { MAY_COVER_ALL, type Item, type Verdict, type Verdicts } from './second-look';
+import { CUSTOMER_PAYS, MAY_COVER_ALL, type Item, type Verdict, type Verdicts } from './second-look';
 
 /**
  * Turns the model's labels into term patches, trusting none of them.
@@ -21,7 +21,7 @@ import { MAY_COVER_ALL, type Item, type Verdict, type Verdicts } from './second-
  */
 
 const CHARGES: { prefix: Exclude<Item, 'everything_else' | 'return_trip'>; field: ChargeField; named: RegExp }[] = [
-  { prefix: 'driver_allowance', field: 'driverAllowance', named: /driver|ड्राइवर|bh?att?a|भत्त|allowance|\bd\.?a\b/i },
+  { prefix: 'driver_allowance', field: 'driverAllowance', named: /driver|ड्राइवर|\bbh?att?a\b|भत्त|allowance|\bd\.?a\b/i },
   { prefix: 'toll', field: 'tolls', named: /toll|टोल/i },
   { prefix: 'parking', field: 'parking', named: /parking|पार्किंग/i },
   { prefix: 'state_tax', field: 'stateTax', named: /state|border|permit|स्टेट|बॉर्डर|परमिट|(?<!gst )\btax\b|टैक्स/i },
@@ -32,9 +32,9 @@ const CHARGES: { prefix: Exclude<Item, 'everything_else' | 'return_trip'>; field
 const NO = '(?:nahi+n?|nai|नहीं|नही|no|not)';
 const WORD_NO = new RegExp(`(?<![\\p{L}\\p{M}])${NO}(?![\\p{L}\\p{M}])`, 'iu');
 const EVERYTHING =
-  /sab ?ku(?:ch|chh)|सब ?कुछ|everything|all[- ]?in(?:clu\w*)?\b(?! all)|(?:kuch|कुछ|rupa?i?ya|रुपया|paisa|पैसा)\s*(?:bhi|भी)?\s*(?:extra|alag|अलग|एक्स्ट्रा|upar|ऊपर)\s*(?:se|से)?\s*(?:nahi|नहीं)|(?:no|nothing|zero) extra|(?:all|every) (?:other )?(?:costs?|charges?|expenses?)\b|(?:har|हर)\s*(?:cheez|ch?iz|ची\u091c\u093c?|चीज़)/i;
+  /sab ?ku(?:ch|chh)|सब ?कुछ|everything|all[- ]?in(?:clu\w*)?\b(?! all)|(?:kuch|कुछ|rupa?i?ya|रुपया|paisa|पैसा)\s*(?:bhi|भी)?\s*(?:extra|alag|अलग|एक्स्ट्रा|upar|ऊपर)\s*(?:se|से)?\s*(?:nahi|नहीं)|(?:no|nothing|zero) extra|(?:all|every) (?:other )?(?:costs?|charges?|expenses?)\b|n['’]t (?:\w+ ){0,3}pay (?:a thing|anything|any ?more)|(?:\bjo|जो)\s*(?:kuch|कुछ)?\s*(?:bhi|भी)\s*(?:hai|है|kharch|ख\u093c?र्च)|(?:har|हर)\s*(?:cheez|ch?iz|ची\u091c\u093c?|चीज़)/i;
 const NOT_EXTRA = new RegExp(
-  `(?:extra|alag|अलग|एक्स्ट्रा|upar|ऊपर)\\s*(?:se|से)?\\s*(?:(?:kuch|कुछ|koi|कोई|charge|चार्ज|pais[ae]|पैस[ाे]|kharcha|खर्चा|fee)\\s*){0,2}${NO}|(?:no|nothing) extra`,
+  `(?:extra|alag|अलग|एक्स्ट्रा|upar|ऊपर)\\s*(?:se|से)?\\s*(?:(?:ka|ki|का|की|kuch|कुछ|koi|कोई|charge|चार्ज|pais[ae]|पैस[ाे]|kharcha|खर्चा|fee|tension|टेंशन|jhanjhat|झंझट|chakkar|चक्कर)\\s*){0,3}${NO}|(?:no|nothing) extra`,
   'i',
 );
 const NOT_INCLUDED = new RegExp(
@@ -49,7 +49,7 @@ const NOTHING_MORE = /extra|alag|अलग|एक्स्ट्रा|hidden|up
 const NO_MORE = new RegExp(`(?:ek bhi|एक भी|koi(?: bhi)?|कोई(?: भी)?|kisi|किसी|(?:aur|और) (?:kuch|कुछ))[^.।!?]{0,40}${NO}`, 'i');
 const SAB = /\bsab\b|सब/i;
 /** "Toll jod ke", "jod liya hai", "tax samet": already inside the price. */
-const ADDED_IN = /(?:jod|jor|mila|मिला|जो(?:\u0921\u093c?|\u095c))\s*(?:ke|kar|li?y[ae]|diy[ae]|rakh[ae]|chuk[aei]|कर|के|लिय[ाे]|दिय[ाे]|रख[ाे]|चुक[ाेी])(?![\p{L}\p{M}])|\bjud[aei] (?:hu[aei]|hai)|जु(?:\u0921\u093c?|\u095c)[ाेी] (?:हु|है)|samet|समेत|sahit|सहित|\bincluding\b/iu;
+const ADDED_IN = /(?:jod|jor|mila|मिला|जो(?:\u0921\u093c?|\u095c))\s*(?:ke|kar|li?y[ae]|diy[ae]|rakh[ae]|chuk[aei]|कर|के|लिय[ाे]|दिय[ाे]|रख[ाे]|चुक[ाेी]|du|doon|दूँ|दूं)(?![\p{L}\p{M}])|\bjud[aei] (?:hu[aei]|hai)|जु(?:\u0921\u093c?|\u095c)[ाेी] (?:हु|है)|samet|समेत|sahit|सहित|\bincluding\b/iu;
 const SAMET = /samet|समेत|sahit|सहित/i;
 /** "Toll chhod kar sab shamil": everything but the named ones. */
 const EXCEPT = /except|chh?o(?:d|r)\s*(?:kar|ke)|छो(?:\u0921\u093c?|\u095c)\s*(?:कर|के)|(?:ke|के) (?:alawa|अलावा)|\bsiva|सिवा/i;
@@ -73,7 +73,7 @@ const YOU_PAY = /(?:aap|आप)(?:ko|को)?\s*(?:hi|ही)?\s*(?:do ?ge|de ?g
 const MONEY = /₹|\brs\b|rup[ae]|रुप[एय]/i;
 /** "Not every day", "roz ka nahi": a unit the driver has ruled out. */
 const NOT_UNIT = new RegExp(
-  `\\b(?:not|no)\\s+(?:for |a |an |per |every |each |by )*(?:the )?(?:day|daily|night|km|kilomet\\w*|trip)s?|(?:per day|daily|डेली|har din|roz|हर दिन|प्रतिदिन|रोज़?|din|दिन|per night|raat|रात|per km)\\s*(?:ka|ke|ki|का|के|की)?\\s*(?:hisaab se|हिसाब से)?\\s*${NO}(?![\\p{L}\\p{M}])`,
+  `\\b(?:not|no)\\s+(?:₹?\\s*[\\d,]+\\s*(?:rupees?\\s*)?)?(?:for |a |an |per |every |each |by )*(?:the )?(?:day|daily|night|km|kilomet\\w*|trip)s?|(?:per day|daily|डेली|har din|roz|हर दिन|प्रतिदिन|रोज़?|din|दिन|per night|raat|रात|per km)\\s*(?:ka|ke|ki|का|के|की)?\\s*(?:hisaab se|हिसाब से)?\\s*(?:${NO}|tho(?:d|r)i|थो(?:\u0921\u093c?|\u095c)ी)(?![\\p{L}\\p{M}])`,
   'giu',
 );
 /** "Baad mein batayenge", "book first": not an answer, whatever the model makes of it. */
@@ -89,6 +89,7 @@ const PERCENT = /%|per ?cent|प्रतिशत|फ़?ीसदी/i;
 const COVERS = /(?:up ?to|within|till)\s+([\d,]+)\s*(?:km|kilo)|([\d,]+)\s*(?:km|kilomet\w*|किलोमीटर|किमी)\s*(?:tak|तक)/i;
 const EXTRA = /extra|alag|अलग|एक्स्ट्रा|as per actual|upar se|ऊपर से/i;
 /** Words that settle by themselves whether a charge is inside the price. */
+const ADDS = new RegExp(`${EXTRA.source}|\\bplus\\b|\\bfee\\b|surcharge`, 'i');
 const DECIDES = [EXTRA, YOU_PAY, NOT_INCLUDED, NOT_EXTRA, NO_CHARGE, ADDED_IN, /includ|shamil|शामिल|इन्क्लूड|free|फ्री|muft|मुफ़?्त/i];
 const ONE_SIDE = /one[- ]?side|one[- ]?way|(?:sirf|only|सिर्फ़?|केवल|bas|बस)\s*(?:jaa?ne|जाने|ek|एक|drop|the drop)|ek taraf|एक तरफ/i;
 const BOTH_SIDES = /up[- ]?(?:and[- ])?down|both|dono|दोनों|(?:return|वापसी|wapsi|wapas\w*|वापस)\s*(?:ka|का|aane ka|आने का)?\s*(?:bhi|भी)|aa?na[- ]?jaa?na|आना[- ]?जाना/i;
@@ -104,7 +105,7 @@ const UNIT: Record<Exclude<Per, 'not_said'>, RegExp> = {
 
 /** "Lump sum for all three days", "chaaron din ka jod ke": the word "day" is there, but the figure is for the trip. */
 const ALL_DAYS =
-  /\ball (?:of )?(?:the )?(?:\w+ )?(?:days|nights)|(?:whole|entire) (?:\w+ )?(?:days|nights)|(?:dono|teeno|tino|chaa?ro|paa?ncho|sabhi|दोनों|तीनों|चारों|पाँचों|पांचों|सभी)n?\s+(?:din|raat|दिन|रात)|lump ?sum|ek ?mu(?:sh|s)h?t|एक ?मुश्त|(?:dono|both|दोनों)\s*(?:taraf|side|way|तरफ़?|ओर)s?|aa?na[- ]?jaa?na|आना[- ]?जाना|up[- ](?:and[- ])?down/giu;
+  /\ball (?:of )?(?:the )?(?:\w+ )?(?:days|nights)|(?:whole|entire) (?:\w+ )?(?:days|nights)|(?:dono|teeno|tino|chaa?ro|paa?ncho|sabhi|दोनों|तीनों|चारों|पाँचों|पांचों|सभी)n?\s+(?:din|raat|दिन|रात)|(?:\w+\s+)?(?:din|raat|दिन|रात)\s*(?:ka|ke|ki|का|के|की)?\s*(?:i(?:k|kk)att?h[aei]|इकट्ठ[ाेी])|lump ?sum|i(?:k|kk)att?h[aei]|इकट्ठ[ाेी]|ek ?mu(?:sh|s)h?t|एक ?मुश्त|(?:dono|both|दोनों)\s*(?:taraf|side|way|तरफ़?|ओर)s?|aa?na[- ]?jaa?na|आना[- ]?जाना|up[- ](?:and[- ])?down/giu;
 /** "Roz" and "per km" settle the unit by themselves. A bare "day" may only be counting days. */
 const PER = '(?:\\bper|\\bevery|\\beach|\\ba|\\bhar|\\bprati|\\bpar|\\/|हर|पर|प्रति)\\s*';
 const EACH = {
@@ -115,12 +116,12 @@ const EACH = {
 /** "The entire 350 km trip" is a distance and "night halt" a name. Neither is a unit. */
 const NOT_A_UNIT = /(?<!₹\s*|\brs\.?\s*|[\d.,])\d[\d,.]*\s*(?:km|kilomet\w*|किलोमीटर|किमी)|(?:night|raat|नाइट|रात)\s*(?:ka|ke|का|के|mein|में)?\s*(?:halt|charge|stay|driving|rukn\w*|हॉल्ट|चार्ज|रुकन[ाे])/giu;
 /** "Either ₹18 a km or ₹9,000 flat": two offers, not one price. */
-const EITHER = /\bor\b|\bya\b|(?<![\p{L}\p{M}])या(?![\p{L}\p{M}])|warna|वरना|nahi to\b|नहीं तो|otherwise/iu;
+const EITHER = /\bor\b|\bya\b|(?<![\p{L}\p{M}])या(?![\p{L}\p{M}])|warna|वरना|nahi to\b|नहीं तो|otherwise|alternatively|\boptions?\b/iu;
 /** "Uske baad kuch nahi", "iske upar ek rupaya bhi nahi". */
 const NOTHING_AFTER =
-  /(?:uske|iske|उसके|इसके)\s*(?:baad|upar|alawa|बाद|ऊपर|अलावा)\s*(?:se|to|से|तो)?\s*(?:aur|और)?\s*(?:ek|एक)?\s*(?:kuch|कुछ|rupa?i?ya|रुपया|paisa|पैसा)\s*(?:bhi|भी)?\s*(?:nahi+n?|नहीं)(?!\s*(?:bol|bata|pata|keh|kah|बोल|बता|पता|कह))/i;
+  /(?:(?:uske|iske|उसके|इसके)\s*(?:baad|upar|alawa|बाद|ऊपर|अलावा)|baa?ki|बाकी)\s*(?:se|to|से|तो)?\s*(?:aur|और)?\s*(?:ek|एक)?\s*(?:kuch|कुछ|rupa?i?ya|रुपया|paisa|पैसा)\s*(?:bhi|भी)?\s*(?:nahi+n?|नहीं)(?:\s*(?:hai|hain|hoga|lagega|lagta|dena|lena|padega|lunga|lenge|है|हैं|होगा|लगेगा|लगता|देना|लेना|पड़ेगा|लूँगा|लेंगे))*\s*(?:[,.;।!?]|$)/i;
 /** "The rest", "nothing else": everything but what has been named, now or earlier. */
-const THE_REST = /\brest\b|remaining|\bother\b|\belse\b|baa?ki|बाकी|bach[ae]|बच[ाे]|(?:aur|और)\s+(?:kuch|कुछ)|alawa|अलावा|(?:uske|उसके|iske|इसके) (?:baad|बाद|upar|ऊपर)/iu;
+const THE_REST = /\brest\b|\bno (?:further|more|extra|additional)\b|nothing (?:extra|more)|after that|remaining|\bother\b|\belse\b|baa?ki|बाकी|bach[ae]|बच[ाे]|(?:aur|और)\s+(?:kuch|कुछ)|alawa|अलावा|(?:uske|उसके|iske|इसके) (?:baad|बाद|upar|ऊपर)/iu;
 /** Small words that can sit beside "extra" without naming anything. */
 const FILLER = new Set(
   ('extra alag alag-se separate separately upar ऊपर अलग एक्स्ट्रा se से bas बस only just and aur और bhi भी hai hain है हैं he hoga honge होगा होंगे lagega lagenge lagta lagti lagte लगेगा लगेंगे लगता लगती ' +
@@ -128,7 +129,27 @@ const FILLER = new Set(
     'you your we i have pay will be is are it its that this the a an on top of for to charge charges charged चार्ज rupaye rupees rs रुपये रुपए per day night km trip roz daily har din raat रोज़ रोज हर दिन रात ka ke ki का के की ' +
     'actual actuals as mein me में ek एक total kul कुल poori poore पूरी पूरे ट्रिप kharcha खर्चा paisa पैसा dekh lena').split(' ').map((w) => w.normalize('NFC')),
 );
-const clauses = (text: string) => text.split(/[,.](?!\d)|[;।!?\n]|\s(?:and|aur|और|plus|but|lekin|लेकिन)\s/i);
+function clauses(text: string): string[] {
+  const parts = text.split(/([,.](?!\d)|[;।!?\n]|\s(?:and|aur|और|plus|but|lekin|लेकिन)\s)/i);
+  const out = [parts[0]!];
+  for (let i = 1; i < parts.length; i += 2) {
+    const [mark, next] = [parts[i]!, parts[i + 1]!];
+    const last = out.at(-1)!.trim().split(/\s+/).at(-1) ?? '';
+    // "Two hundred and fifty" stays in one piece.
+    if (/\sand\s/i.test(mark) && (figuresIn(last).length || /hundred|thousand/i.test(last)) && figuresIn(next.trim().split(/\s+/)[0] ?? '').length) out.push(out.pop()! + mark + next);
+    else out.push(next);
+  }
+  return out;
+}
+const sentences = (text: string) => text.split(/[.](?!\d)|[।!?\n]/);
+/** The driver is putting himself right, so what he says now replaces what he said before. */
+const TAKES_BACK = /sorry|actually|correction|galti|गलती|mistake/i;
+/** The empty drive back. */
+const RETURNS = /return|wapsi|wapas|वापसी|वापस|khali|खाली|empty/i;
+/** "Bina minimum ke", "zero minimum". */
+const WITHOUT_MINIMUM = /(?:\bbina|बिना|\bwithout|\bzero|\bno)\s+(?:any |kisi |किसी )?(?:minimum|मिनिमम)|(?:minimum|मिनिमम)\s+(?:zero|0)\b/i;
+/** Words around a figure that make it money owed. */
+const OWED = /₹|\brs\b|rup[ae]|रुप|charge|चार्ज|extra|alag|अलग|\bfee|khar?ch|ख\u093c?र्च|\btax|lag(?:ega|enge|ta)|लग(?:ेगा|ेंगे|ता)|dena|देना/i;
 
 /** Only these words can mean "you pay for what you drive". */
 const ABOUT_MINIMUM = /minimum|\bmin\b|मिनिमम|न्यूनतम|kam se kam|कम से कम|jitn[aei]|जितन[ाेी]|utn[aei]|उतन[ाेी]|actual|limit|लिमिट|only (?:for )?(?:the )?(?:km|kilomet)/i;
@@ -145,6 +166,9 @@ const squash = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFC')
+    // "8,900" is one word, or a quote of "900" would seem to match it.
+    .replace(/(\d),(?=\d)/g, '$1')
+    .replace(/(\d)\.(?=\d)/g, '$1·')
     .replace(/[\s।.,!?;:'"“”‘’₹/()-]+/g, ' ')
     .trim();
 
@@ -155,13 +179,17 @@ const squash = (s: string) =>
 function ground(words: string, text: string): string | null {
   const wanted = squash(words);
   if (!wanted) return null;
-  if (squash(text).includes(wanted)) return words;
+  const all = squash(text);
+  const cutsFigure = (i: number) => /^\d.*/.test(wanted) && /[\d·]/.test(all[i - 1] ?? '') || /\d$/.test(wanted) && /[\d·]/.test(all[i + wanted.length] ?? '');
+  for (let i = all.indexOf(wanted); i >= 0; i = all.indexOf(wanted, i + 1)) if (!cutsFigure(i)) return words;
   const target = wanted.split(' ');
   const said = text.split(/\s+/).filter((w) => squash(w));
   if (target.length < 4) return null;
   for (let i = 0; i + target.length <= said.length; i++) {
     const window = said.slice(i, i + target.length);
-    if (window.filter((w, j) => squash(w) === target[j]).length >= target.length * 0.8) return window.join(' ');
+    const differs = window.filter((w, j) => squash(w) !== target[j]);
+    // A changed "not" or a changed figure is a different statement, not a spelling.
+    if (differs.length <= target.length * 0.2 && !differs.some((w) => WORD_NO.test(w) || /n['’]t\b/i.test(w) || figuresIn(w).length)) return window.join(' ');
   }
   return null;
 }
@@ -196,7 +224,8 @@ function locate(evidence: string, words: Word[] | undefined): { start?: number; 
 
 /** `doubts` lists what these rules could not settle. Call again with the second look's verdicts to settle it. */
 export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdicts: Verdicts = {}): UnderstandResponse & { doubts: Item[] } {
-  const { text, question } = req;
+  const { question } = req;
+  const text = req.text.normalize('NFC');
   const said = squash(text);
   const found = new Map<Field, TermPatch>();
   const checks: ValueCheck[] = [];
@@ -209,13 +238,13 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
   const asked = question?.kind === 'ask' ? question : undefined;
   const askedCharge = CHARGES.find((c) => c.field === asked?.question);
   const supported = terms.flatMap((t): LabelledTerm[] => {
-    const words = ground(t.words, text);
+    const words = ground(t.words.normalize('NFC'), text);
     // "I won't say" needs no exact quote: at worst one question is skipped.
     if (words === null) return t.label === 'refuses_to_answer' && asked ? [{ ...t, words: text.trim() }] : [];
     // "GST is 870 for the booking" is the GST, even when labelled as the price.
     if (t.label === 'flat_price' && t.number !== null && t.number <= 3000 && !/kira+ya|किराया|fare|package|पैकेज|gaa?di|गाड़ी|\bcar\b|\bcab\b/i.test(words)) {
       const named = CHARGES.filter((c) => c.named.test(words));
-      const about = named.length === 1 && !saysAll(words) && !/\bwith\b|saath|साथ/i.test(words) ? named[0] : named.length ? undefined : askedCharge;
+      const about = named.length === 1 && !saysAll(words) && !/\bwith\b|saath|साथ/i.test(words) ? named[0] : named.length || terms.some((x) => askedCharge && (x.label === `${askedCharge.prefix}_included` || (x.label === `${askedCharge.prefix}_extra_amount` && x.number !== t.number))) ? undefined : askedCharge;
       if (about) return [{ ...t, words, label: `${about.prefix}_extra_amount` }];
     }
     return [{ ...t, words }];
@@ -227,6 +256,7 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
     found.set(patch.field, patch);
   };
 
+  const names = (x = '') => CHARGES.some((c) => c.named.test(x));
   /** A new price was given but could not be read, so the old one may not stand either. */
   let lostPrice = false;
   /** Puts the patch, or holds it back until the driver confirms the figure. */
@@ -236,7 +266,7 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
     const heard =
       figuresIn(t.words).includes(amount) ||
       // "Eight thousand, nine hundred": the comma split one figure in two.
-      own.some((f, i) => f % 1000 === 0 && own[i + 1]! < 1000 && own[i + 1]! % 100 === 0 && f + own[i + 1]! === amount) ||
+      own.some((f, i) => f % 1000 === 0 && own[i + 1]! < 1000 && f + own[i + 1]! === amount) ||
       // Figures elsewhere in the message only count when the quoted words hold none.
       (own.length === 0 && figuresIn(text).includes(amount)) ||
       (question !== undefined && 'amount' in question && question.amount === amount);
@@ -247,9 +277,14 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
     // "Saadhe aath mein" for 8,500 is common shorthand, so that is read back instead.
     // So is a figure that differs only in its last part, which may be a number word we do not know.
     const nearly = own.some((f) => (patch.field === 'pricing' && f < 100 && f * 1000 === amount) || (f >= 100 && f % 100 === 0 && amount > f && amount < f + 100));
+    // "Twenty thousand five hundred plus driver bata, 535" is not 20,535.
+    const large = own.filter((f) => f >= 1000);
+    if (patch.field === 'pricing' && 'value' in patch && patch.value.kind === 'flat' && !heard && plausible && large.length === 1 && own.length > 1 && names(t.words)) {
+      return put({ ...patch, value: { ...patch.value, amount: large[0]! } });
+    }
     if (!heard && own.length > 0 && !nearly) {
       // The charge itself was mentioned, so it must not disappear with the figure.
-      if (patch.field === 'pricing') lostPrice = askedCharge === undefined;
+      if (patch.field === 'pricing') lostPrice = true;
       else if (CHARGES.some((c) => c.field === patch.field)) put({ field: patch.field, value: { kind: 'extra_unstated' }, evidenceText: patch.evidenceText } as TermPatch);
       return;
     }
@@ -269,12 +304,16 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
     return unit === undefined ? null : unit === 'trip' || !told || told === 'not_said' || told === unit ? unit : 'unclear';
   };
 
+  /** The message without the parts about other charges. */
+  const about = (c?: (typeof CHARGES)[number]) => clauses(text).filter((x) => c?.named.test(x) || !names(x)).join(', ');
+
   /** The unit beside a figure. Elsewhere in the message it counts only where no other term claims it. */
   const spokenUnit = <U extends keyof typeof UNIT>(t: LabelledTerm, units: U[], alone: boolean) => {
     const own = unitIn(t.words, t.per, units);
     if (own !== null || !alone) return own;
     const others = supported.filter((x) => x !== t && x.number !== null && !x.words.includes(t.words));
-    return unitIn(others.reduce((rest, x) => rest.replace(x.words, ' '), text), t.per, units);
+    const c = CHARGES.find((x) => t.label.startsWith(x.prefix));
+    return unitIn(others.reduce((rest, x) => rest.replace(x.words, ' '), about(c)), t.per, units);
   };
 
   const putMinimum = (km: number, t: LabelledTerm) => {
@@ -294,7 +333,7 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
   // A yes to "Rs 1 crore per km, really?" releases the figure that was held back.
   const released = question?.kind === 'check_value' && YES.test(text) && !NEGATIVE.test(text) && !amountsIn(text).length ? question.patch : undefined;
   // A bare "haan" says nothing else. A longer reply may add a term of its own.
-  if (released && said.split(' ').length <= 3 && !EXTRA.test(text) && !CHARGES.some((c) => c.named.test(text))) return { patches: [released], checks: [], offTopic: false, doubts: [] };
+  if (released && said.split(' ').length <= 3 && ![EXTRA, RETURNS, ONE_SIDE, ABOUT_MINIMUM].some((r) => r.test(text)) && !names(text)) return { patches: [released], checks: [], offTopic: false, doubts: [] };
 
   const flat: { amount?: LabelledTerm; km?: number; perKm?: number; unsure?: boolean } = {};
   let refused = false;
@@ -314,14 +353,17 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
   const prices = supported.filter((t) => (t.label === 'flat_price' || t.label === 'rate_per_km') && t.number !== null && !isOld(t) && !around(text, t.words).cancelled);
   const rates = prices.filter((t) => t.label === 'rate_per_km');
   const mixed = rates.length > 0 && rates.length < prices.length;
-  const at = prices.map((t) => text.indexOf(t.words)).sort((x, y) => x - y);
-  const choice = new Set(prices.map((t) => `${t.label}${t.number}`)).size > 1 && !CORRECTS.test(text.replace(OTHER_NO, ' ')) && (!mixed || EITHER.test(text.slice(at[0], at.at(-1))));
+  // Only a "no" or "sorry" said between the prices corrects one of them.
+  const from = Math.min(...prices.map((t) => text.indexOf(t.words)));
+  const upTo = Math.max(...prices.map((t) => text.indexOf(t.words) + t.words.length));
+  const between = text.slice(Math.max(0, from), upTo).replace(OTHER_NO, ' ');
+  const choice = new Set(prices.map((t) => `${t.label}${t.number}`)).size > 1 && !CORRECTS.test(between) && (!mixed || EITHER.test(between));
   // "Seven thousand, er, nine hundred, yes, seven thousand nine hundred" is one price.
   const sum = prices.reduce((n, t) => n + t.number!, 0);
   const spelledOut = choice && !rates.length && figuresIn(text).includes(sum) ? { ...prices[0]!, words: text.trim(), number: sum } : undefined;
 
   // "Small car 4,400, sedan 5,200. You booked the sedan, so yours is 5,200."
-  const chosen = choice ? supported.find((t) => t.label === 'agrees_to_total' && figuresIn(t.words).includes(t.number ?? NaN) && prices.some((p) => p.label === 'flat_price' && p.number === t.number)) : undefined;
+  const chosen = choice ? supported.find((t) => (t.label === 'agrees_to_total' || t.label === 'everything_included') && figuresIn(t.words).includes(t.number ?? NaN) && text.indexOf(t.words) >= upTo && prices.some((p) => p.label === 'flat_price' && p.number === t.number)) : undefined;
 
   for (const t of supported) {
     const n = t.number;
@@ -348,7 +390,8 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
         // "Toll aana-jaana dono ka 815" is about the toll.
         if (askedCharge && supported.some((x) => x.label.startsWith(askedCharge.prefix) && x.words.includes(t.words))) break;
         if (PUTS_OFF.test(t.words)) refused = true;
-        else if (!ONE_SIDE.test(t.words) || BOTH_SIDES.test(t.words)) put({ field: 'returnBilled', value: true, ...evidence(t) });
+        // "For a one-way drop I bill the empty return too."
+        else if (!ONE_SIDE.test(t.words) || BOTH_SIDES.test(t.words) || (RETURNS.test(t.words) && !NEGATIVE.test(t.words))) put({ field: 'returnBilled', value: true, ...evidence(t) });
         break;
       case 'return_not_charged':
         if (PUTS_OFF.test(t.words)) refused = true;
@@ -380,9 +423,15 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
           break;
         }
         const kind = t.label.slice(labelled.prefix.length + 1);
-        if (kind === 'extra_amount' && n !== null && !PERCENT.test(t.words)) {
+        // "Teen din ka ikattha": he gave the unit. The amount is the one in our question, not the model's.
+        const own = amountsIn(t.words);
+        const amount = asked?.question === c.field && asked.amount !== undefined && !amountsIn(text).length ? asked.amount
+          : kind === 'extra_amount' ? n
+          // "Toll ka 815" has an amount even when the label says it has none.
+          : kind === 'extra_unstated' && own.length === 1 && c.named.test(t.words) && own[0] !== flat.amount?.number && !prices.some((p) => p.number === own[0]) && !UNIT.km.test(t.words) ? own[0]! : null;
+        if (amount !== null && !PERCENT.test(t.words)) {
           const per = unitOf(t, c.field === 'nightCharge' ? 'night' : 'unclear');
-          putFigure({ field: c.field, value: { kind: 'amount', amount: n, per }, ...evidence(t) }, n, within(n, PLAUSIBLE.charge), t);
+          putFigure({ field: c.field, value: { kind: 'amount', amount, per }, ...evidence(t) }, amount, within(amount, PLAUSIBLE.charge), t);
           break;
         }
         if (PUTS_OFF.test(t.words) && asked?.question === c.field) {
@@ -415,17 +464,30 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
     // "₹270 toll ka, poori trip ka kul ₹270" is the toll twice, not a new price.
     if (value?.kind === 'amount' && value.amount === flat.amount?.number) flat.amount = undefined;
     // "Toll ka, haan, 815": the figure beside a charge we just asked about is its amount.
-    const beside = amountsIn(text);
+    const beside = amountsIn(about(charge));
     if (value?.kind === 'extra_unstated' && beside.length === 1 && !flat.amount && !PERCENT.test(text) && !supported.some((t) => t.label === 'min_km')) {
       const t = { words: text.trim(), label: `${charge.prefix}_extra_amount` as const, number: beside[0]!, per: 'not_said' as const };
       found.delete(charge.field);
       putFigure({ field: charge.field, value: { kind: 'amount', amount: beside[0]!, per: unitOf(t, charge.field === 'nightCharge' ? 'night' : 'unclear') }, ...evidence(t) }, beside[0]!, within(beside[0]!, PLAUSIBLE.charge), t);
     }
     // "₹420 per day or for the trip?" "Har din ke." The amount is the one we asked about.
-    const per = unitIn(text, supported.find((t) => t.label.startsWith(charge.prefix))?.per, ['day', 'night', 'km', 'trip']);
-    if (asked?.amount !== undefined && per && per !== 'unclear' && !amountsIn(text).length && value?.kind !== 'included') {
+    const per = unitIn(about(charge), supported.find((t) => t.label.startsWith(charge.prefix))?.per, ['day', 'night', 'km', 'trip']);
+    if (asked?.amount !== undefined && per && per !== 'unclear' && !amountsIn(about(charge)).length && value?.kind !== 'included') {
       put({ field: charge.field, value: { kind: 'amount', amount: asked.amount, per }, evidenceText: text.trim() });
     }
+  }
+
+  if (!found.has('minKm') && !checks.some((c) => c.field === 'minKm')) {
+    const none = WITHOUT_MINIMUM.exec(text);
+    if (none) put({ field: 'minKm', value: { km: 0, per: 'trip' }, evidenceText: none[0] });
+  }
+
+  // "6,740 nahi, 6,270... aapka final 5,740 hai": the later total is the price, or else we ask.
+  const total = agreed?.number ?? 0;
+  if (agreed && flat.amount && total !== flat.amount.number && figuresIn(agreed.words).includes(total) && within(total, PLAUSIBLE.flat) && !(asked?.question === 'confirm_total' && total === asked.proposedTotal)) {
+    const extras = [...found.values()].some((x) => 'value' in x && typeof x.value === 'object' && 'kind' in x.value && x.value.kind === 'amount');
+    if (!extras && /final|फाइनल|total|टोटल|\bkul\b|कुल/i.test(agreed.words) && text.indexOf(agreed.words) > text.indexOf(flat.amount.words)) flat.amount = agreed;
+    else flat.unsure = true;
   }
 
   // "₹8,800, sab kuch included" often comes back as one label holding both facts.
@@ -434,8 +496,8 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
   const priced = flat.amount || choice || found.has('pricing') || checks.some((c) => c.field === 'pricing');
   if (!priced) {
     const whole = supported.find((t) => t.label === 'everything_included' && t.number !== null && t.number >= PLAUSIBLE.flat[0] && !UNIT.km.test(t.words));
-    const total = agreed && (!asked || asked.question === 'pricing') && (!YES.test(agreed.words) || FARE.test(agreed.words) || saysAll(agreed.words)) && agreed.number !== null && agreed.number >= PLAUSIBLE.flat[0] ? agreed : undefined;
-    const price = whole ?? total;
+    const bill = agreed && (!asked || asked.question === 'pricing') && (!YES.test(agreed.words) || FARE.test(agreed.words) || saysAll(agreed.words)) && agreed.number !== null && agreed.number >= PLAUSIBLE.flat[0] ? agreed : undefined;
+    const price = whole ?? bill;
     if (price) {
       // The model can slip while copying a spoken figure. One figure in the words themselves settles it.
       const own = amountsIn(price.words);
@@ -443,11 +505,12 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
     }
     else if (!asked || asked.question === 'pricing') {
       // "Chaar din ka kiraya 17,250": one large figure, called a fare, that nothing else has claimed.
-      const large = [...new Set(figuresIn(text).filter((n) => n >= 1000))];
+      // "Total hill charge ₹1,000 extra" is not a fare.
+      const large = [...new Set(clauses(text).filter((x) => !ADDS.test(x.replace(new RegExp(NOT_EXTRA.source, 'gi'), ' '))).flatMap(figuresIn).filter((n) => n >= 1000))];
       const claimed = [...found.values()].some((x) => 'value' in x && typeof x.value === 'object' && Object.values(x.value).includes(large[0]!));
       const t = supported.find((x) => x.number === large[0]) ?? { words: text.trim(), label: 'flat_price' as const, number: large[0]!, per: 'trip' as const };
       if (large.length === 1 && !claimed && !UNIT.km.test(t.words) && (FARE.test(text) || EVERYTHING.test(text))) flat.amount = { ...t, number: large[0]! };
-      else if (large.length === 1 && !claimed && !UNIT.km.test(t.words) && !supported.some((x) => x.number === large[0]) && !PAST.test(text) && !clauses(text).some((x) => figuresIn(x).includes(large[0]!) && CHARGES.some((c) => c.named.test(x)))) {
+      else if (large.length === 1 && !claimed && !UNIT.km.test(t.words) && !supported.some((x) => x.number === large[0]) && !PAST.test(text) && !clauses(text).some((x) => figuresIn(x).includes(large[0]!) && names(x) && !ADDED_IN.test(x))) {
         // Nothing says what the figure is, so read it back.
         flat.unsure = true;
         flat.amount = { ...t, number: large[0]! };
@@ -458,7 +521,7 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
   // A lone figure in reply to "what is the minimum?" is the minimum, whatever the model called it.
   const figures = figuresIn(text);
   const settled = found.has('minKm') || found.has('pricing') || flat.amount || checks.length > 0;
-  if (asked?.question === 'minKm' && !settled && figures.length === 1 && figures[0]! >= 50 && !MONEY.test(text)) {
+  if (asked?.question === 'minKm' && !settled && figures.length === 1 && figures[0]! >= 50 && !MONEY.test(text) && !names(text)) {
     putMinimum(figures[0]!, { words: text.trim(), label: 'min_km', number: figures[0]!, per: 'not_said' });
   }
 
@@ -466,12 +529,12 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
   if (charge && !found.size && !flat.amount && !checks.length) {
     const t: LabelledTerm = { words: text.trim(), label: 'refuses_to_answer', number: null, per: 'not_said' };
     // "Ek baar" and "do you" are not ₹1 and ₹2.
-    const amounts = amountsIn(text);
+    const amounts = amountsIn(about(charge));
     const figure = amounts.length === 1 && !PERCENT.test(text) ? amounts[0]! : null;
     if (YOU_PAY.test(text) && figure === null) put({ field: charge.field, value: { kind: 'extra_unstated' }, ...evidence(t) });
     else if (NOTHING.test(said)) put({ field: charge.field, value: { kind: 'included' }, ...evidence(t) });
     else if (figure !== null && figure > 0 && !refused) {
-      const per = unitIn(text, undefined, ['day', 'night', 'km', 'trip']) ?? (charge.field === 'nightCharge' ? 'night' : 'unclear');
+      const per = unitIn(about(charge), undefined, ['day', 'night', 'km', 'trip']) ?? (charge.field === 'nightCharge' ? 'night' : 'unclear');
       putFigure({ field: charge.field, value: { kind: 'amount', amount: figure, per }, ...evidence(t) }, figure, within(figure, PLAUSIBLE.charge), t);
     }
   }
@@ -509,25 +572,50 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
   }
 
   // "Driver 500 extra and ₹1,000 hill charge extra": the second one fits none of our charges.
-  const names = (x = '') => CHARGES.some((c) => c.named.test(x));
   const stray = clauses(noStrings.replace(new RegExp(NO_MORE.source, 'gi'), ' ')).some(
     // "Except GST, woh alag se add hoga": "woh" is the GST.
-    (x, i, all) => EXTRA.test(x) && !names(x) && !(/^\s*(?:wo|woh|vo|jo|it|that|which|वो|वह|जो)\s/i.test(x) && names(all[i - 1])) && squash(x).split(' ').some((w) => w && !FILLER.has(w) && !/\d/.test(w) && !figuresIn(w).length),
+    (x, i, all) => EXTRA.test(x) && !names(x) && !WORD_NO.test(x) && !/\brates?\b|रेट|limit|लिमिट|\bkm\b|kilomet|किलोमीटर/i.test(x) && !(/^\s*(?:bas |बस )?(?:wo|woh|vo|wahi|jo|it|that|which|वो|वह|वही|जो)\s/i.test(x) && names(all[i - 1])) && squash(x).split(' ').some((w) => w && !FILLER.has(w) && !/\d/.test(w) && !figuresIn(w).length),
   );
-  if (stray && blanket.length) unplaced = true;
+  if (stray && (blanket.length > 0 || !asked)) unplaced = true;
+
+  // Every rupee figure must end up somewhere. "₹1,000 hill charge" has no place, so the quote stays open.
+  const placed = new Set<number>([...supported.map((t) => t.number ?? 0), flat.amount?.number ?? 0, flat.km ?? 0, flat.perKm ?? 0]);
+  // A figure the model misread is already dealt with above.
+  for (const t of supported) if (t.number !== null && !figuresIn(t.words).includes(t.number)) for (const n of amountsIn(t.words)) placed.add(n);
+  if (question && 'amount' in question && question.amount) placed.add(question.amount);
+  if (asked?.proposedTotal) placed.add(asked.proposedTotal);
+  for (const x of [...found.values(), ...checks.map((c) => c.patch)]) if (x && 'value' in x && typeof x.value === 'object') for (const v of Object.values(x.value)) if (typeof v === 'number') placed.add(v);
+  const priceAt = flat.amount ? text.lastIndexOf(flat.amount.words) : -1;
+  const spare = clauses(text.replace(NOT_A_UNIT, ' ')).some((x) => {
+    if (!OWED.test(x) || WORD_NO.test(x) || PAST.test(x)) return false;
+    // "₹9,750... galat jod liya, ₹9,150 final": put right before the price was given.
+    const xAt = text.indexOf(x.trim());
+    if (priceAt > xAt && CORRECTS.test(text.slice(xAt, priceAt).replace(OTHER_NO, ' '))) return false;
+    const own = amountsIn(x);
+    return own.some((n, i) => n >= 50 && !placed.has(n) && !placed.has(n + (own[i + 1] ?? 0)) && !placed.has(n + (own[i - 1] ?? 0)));
+  });
+  if (spare && !choice && !TAKES_BACK.test(between)) unplaced = true;
 
   const rest = new Set<Field>();
+  const theirs = (c: (typeof CHARGES)[number]) =>
+    text.split(/[,.](?!\d)|[;।!?\n]/).some((x) => c.named.test(x) && !WORD_NO.test(x) && ![/includ|shamil|शामिल|इन्क्लूड/i, FREE, ADDED_IN].some((r) => r.test(x)) && [EXTRA, CUSTOMER_PAYS, /\bplus\b|\+/i].some((r) => r.test(x)));
   const include = (c: (typeof CHARGES)[number], t: LabelledTerm) => {
     if (found.has(c.field) || undecided.has(c.field)) return;
+    // "Toll aapka, aur sab jod ke 17,900": the toll is not part of "sab".
+    if (theirs(c)) return put({ field: c.field, value: { kind: 'extra_unstated' }, ...evidence(t) });
     put({ field: c.field, value: { kind: 'included' }, ...evidence(t) });
-    if (THE_REST.test(t.words) && !c.named.test(t.words)) rest.add(c.field);
+    if (c.named.test(t.words) || asked?.question === c.field) return;
+    // Only a new price or an open correction may undo an extra named earlier.
+    if (THE_REST.test(t.words) || !(found.has('pricing') || TAKES_BACK.test(text))) rest.add(c.field);
   };
 
   let settledAll = false;
   let someOnly = false;
   // In "toll aur driver, sab mila ke", "sab" is the two just named. No model answer may stretch it to the rest.
-  const namedIncluded = [...found.values()].some((x) => 'value' in x && typeof x.value === 'object' && 'kind' in x.value && x.value.kind === 'included');
-  const sumsUp = (words: string) => namedIncluded && SAB.test(words) && ADDED_IN.test(words) && ![EVERYTHING, THE_REST, REST_IS_MINE].some((r) => r.test(words));
+  const isIncluded = (x: TermPatch | undefined) => x !== undefined && 'value' in x && typeof x.value === 'object' && 'kind' in x.value && x.value.kind === 'included';
+  const byName = [...found.values()].filter(isIncluded).map((x) => x.evidenceText);
+  const namedBeside = (words: string) => sentences(text).some((x) => x.includes(words.trim()) && byName.some((e) => x.includes(e)));
+  const sumsUp = (words: string) => namedBeside(words) && SAB.test(words) && ADDED_IN.test(words) && ![EVERYTHING, THE_REST, REST_IS_MINE].some((r) => r.test(words));
   for (const t of blanket) {
     if (unplaced) break;
     if (sumsUp(t.words)) {
@@ -536,7 +624,7 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
     }
     const named = CHARGES.filter((c) => c.named.test(t.words));
     // "Toll aur driver sab mila ke" covers those two. "Sab kuch included" and "tax samet sab" cover everything.
-    const all = !named.length || EVERYTHING.test(t.words) || REST_IS_MINE.test(t.words) || (SAB.test(t.words) && (EXCEPT.test(t.words) || SAMET.test(t.words)));
+    const all = !named.length || EVERYTHING.test(t.words) || REST_IS_MINE.test(t.words) || ((SAB.test(t.words) || /\bsaa?r[aei]\b|सार[ाेी]|\ball\b/i.test(t.words)) && (EXCEPT.test(t.words) || SAMET.test(t.words)));
     if (NOT_INCLUDED.test(t.words) || NOT_EVERYTHING.test(t.words)) continue;
     const goodNews = NOTHING_MORE.test(t.words) || NOT_EXTRA.test(t.words);
     const denied = WORD_NO.test(t.words.replace(OTHER_NO, ' ')) || around(text, t.words).negated;
@@ -559,12 +647,14 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
   }
   // The model may give the price and miss "sab mila ke" beside it.
   const priceGiven = found.has('pricing') || checks.some((c) => c.field === 'pricing') || asked?.question === 'confirm_total' || asked?.question === 'what_extra';
-  const maySayAll = clauses(text).some((x) => MAY_COVER_ALL.test(x) && !names(x) && (!namedIncluded || THE_REST.test(x) || EVERYTHING.test(x)));
+  const maySayAll = clauses(text).some((x) => MAY_COVER_ALL.test(x) && !names(x) && (!namedBeside(x) || THE_REST.test(x) || EVERYTHING.test(x)));
   if (!settledAll && !someOnly && !unplaced && !lostPrice && priceGiven && maySayAll && (NOTHING_AFTER.test(text) || secondLook('everything_else') === 'included')) {
     if (stray) unplaced = true;
     else for (const c of CHARGES) include(c, { words: text.trim(), label: 'everything_included', number: null, per: 'not_said' });
   }
-  if (unplaced) for (const c of CHARGES) if (!found.has(c.field)) put({ field: c.field, clear: true, evidenceText: '' } as TermPatch);
+  // "Parking we will decide at the gate" takes back an earlier "parking included".
+  for (const c of CHARGES) if (undecided.has(c.field) && !found.has(c.field) && asked?.question !== c.field && clauses(text).some((x) => c.named.test(x) && PUTS_OFF.test(x))) put({ field: c.field, clear: true, evidenceText: '' } as TermPatch);
+  if (unplaced) for (const c of CHARGES) if (!found.has(c.field) || isIncluded(found.get(c.field))) put({ field: c.field, clear: true, evidenceText: '' } as TermPatch);
 
   if (released && !found.has(released.field)) put(released);
 
@@ -581,7 +671,7 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
 
   // "Nahi, itne mein nahi banega" turns the total down. It does not refuse to answer.
   const turnedDown = asked?.question === 'confirm_total' && NEGATIVE.test(text) && !PUTS_OFF.test(text);
-  if (refused && !turnedDown && !found.size && !checks.length && asked) {
+  if (refused && !turnedDown && ![...found.values()].some((x) => 'value' in x) && !checks.length && asked) {
     const field: Field | null =
       asked.question === 'confirm_total' ? 'confirmedTotal' : asked.question === 'what_extra' ? null : asked.question;
     if (field) put({ field, refused: true, evidenceText: text.trim() } as TermPatch);

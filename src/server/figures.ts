@@ -20,7 +20,7 @@ for (let n = 0; n < 100; n++) {
   if (n < 20 || n % 10 === 0) UNITS.set(money(n, 'en-IN').replace(/ rupees?$/, ''), n);
 }
 /** Roman spellings of the Hindi numbers, by value. A few spellings each; `sound` evens out the rest. */
-const ROMAN_HINDI = `1 ek|2 do|3 teen|4 chaar|5 paanch|6 chhe chhah|7 saat|8 aath|9 nau|10 das|11 gyarah gyara|12 barah bara|13 terah tera
+const ROMAN_HINDI = `1 ek|2 do|3 teen|4 chaar|5 paanch|6 chhe chhah|7 saat|8 aath|9 nau|10 das dus|11 gyarah gyara|12 barah bara|13 terah tera
 14 chaudah chauda|15 pandrah pandra|16 solah sola|17 satrah satra|18 atharah athara|19 unnis|20 bees|21 ikkis|22 baees bais|23 teis|24 chaubis
 25 pachchis pachees|26 chhabbis|27 sattais|28 atthais|29 untis unatis unattis|30 tees|31 ikattis iktis|32 battis|33 taintis tentis|34 chauntis
 35 paintis pentis|36 chhattis|37 saintis sentis|38 adtis artis|39 untalis unchalis|40 chalis|41 iktalis|42 bayalis byalis|43 taintalis tentalis
