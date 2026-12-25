@@ -50,7 +50,7 @@ const cached = {
   label: (text: string, asked: string | null) =>
     remember(`${LABEL_PROMPT}|${asked}|${text}`, () => spaced(1100).then(() => label(text, asked))),
   lookAgain: (text: string, asked: string | null, items: Item[]) =>
-    remember(`${SECOND_LOOK_PROMPT}|${asked}|${text}|${items}`, () => spaced(1100).then(() => lookAgain(text, asked, items))),
+    remember(`second|${SECOND_LOOK_PROMPT}|${asked}|${text}|${items}`, () => spaced(1100).then(() => lookAgain(text, asked, items))),
 };
 
 export const understand = (quote: QuoteId, text: string, question: Question | ValueCheck | undefined, words?: Word[], days = 1) =>
