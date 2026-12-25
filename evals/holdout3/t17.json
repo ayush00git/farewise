@@ -1,0 +1,84 @@
+{
+  "id": "t17",
+  "trip": {
+    "distanceKm": 735,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Aapka number Sharma ji ne diya hai. Return mein apne gaon bhi rukna hai bol rahe the, woh bhi jod liya maine. ₹13,900 mein sab aa gaya.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹12,800 फिक्स है। टोल और पार्किंग आपके होंगे, बाकी सब मेरे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12800
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Toll ka ₹890 poore safar ka.",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 890,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "parking"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "t24",
+  "trip": {
+    "distanceKm": 282,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Direct drop at the hostel, including the gate fee and all other expenses, comes to ₹7,650.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "मेरी सीएनजी है, ₹12.25/km में चला लूँगा। कोई मिनिमम नहीं है और सभी चार्ज रेट में ही हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 12.25
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 741,
+    "savesAtMost": 4195.5
+  }
+}

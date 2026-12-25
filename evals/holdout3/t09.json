@@ -1,0 +1,76 @@
+{
+  "id": "t09",
+  "trip": {
+    "distanceKm": 352,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "गाड़ी का पूरा भाड़ा ग्यारह हज़ार पाँच सौ होगा। रास्ते के सारे खर्चे उसमें शामिल हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹27 a kilometre for the van, every charge included. We don’t have a minimum billing distance.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 27
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "returnBilled"
+  }
+}

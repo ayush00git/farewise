@@ -1,0 +1,87 @@
+{
+  "id": "t11",
+  "trip": {
+    "distanceKm": 824,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹17,050 mein poore chaar din ke liye saare charges included hain.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17050
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "गाड़ी ₹15,500 की पड़ेगी। ड्राइवर का ₹675 भत्ता अलग होगा, बाकी कुछ भी अलग नहीं है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 675,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "नहीं नहीं, पूरी ट्रिप का इकट्ठा है जी।",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 675,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 875,
+    "savesAtMost": 875
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "t03",
+  "trip": {
+    "distanceKm": 278,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹14.50/km kar do. Chhod ke mujhe wapas bhi chalna hai, dono side ki reading lagegi. Toll alag se lagega.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 14.5
+        },
+        "returnBilled": true,
+        "tolls": {
+          "kind": "extra_unstated"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सारे पैसे मिलाकर सात हज़ार सात सौ में छोड़ दूँगा, आप आराम से बैठिए।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7700
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 362,
+    "savesAtMost": null
+  }
+}

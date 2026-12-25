@@ -1,0 +1,68 @@
+{
+  "id": "t13",
+  "trip": {
+    "distanceKm": 534,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "भाईसाहब ₹12,650 से नीचे गुंजाइश ही नहीं है। सारे खर्चे मेरी तरफ़ से होंगे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Aapke liye do din ki booking ₹11,450 fix kar sakte hain.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11450
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Ji, haan, gaadi ka itna hi. Driver ka kharcha ₹690 roz ka alag se rakhiyega.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": "unknown",
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 690,
+          "per": "day"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 180,
+    "savesAtMost": null
+  }
+}

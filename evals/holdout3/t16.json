@@ -1,0 +1,73 @@
+{
+  "id": "t16",
+  "trip": {
+    "distanceKm": 427,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Sir, flat rate ₹9,300 from your address. That includes all charges.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹9,750 सब मिलाकर। अरे रुकिए, गलत जोड़ लिया, ₹9,450, नहीं ₹9,150 ही बनता है। ₹9,150 फाइनल, कुछ एक्स्ट्रा नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9150
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 150,
+    "savesAtMost": 150
+  }
+}

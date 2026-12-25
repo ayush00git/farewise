@@ -1,0 +1,74 @@
+{
+  "id": "t19",
+  "trip": {
+    "distanceKm": 772,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "आपका कुल खर्चा ₹18,050 से एक पैसा भी इधर उधर नहीं होगा। सब शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18050
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Bhaiya tourist gaadi hai, roof carrier mil jayega. Aapka package ₹15,950 bana hai aur driver bhatta ₹825 extra. Uske alawa sab included hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15950
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 825,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "driverAllowance"
+  }
+}

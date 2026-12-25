@@ -1,0 +1,85 @@
+{
+  "id": "t18",
+  "trip": {
+    "distanceKm": 311,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "टैक्सी स्टैंड से बुक करेंगे तो रसीद भी दूँगा। पूरी रकम ₹6,980 रहेगी, सब शामिल करके।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6980
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "12.50 rupees per km, my mistake, that’s last year’s diesel car rate. It’s ₹11.50 per km for this one. Every charge is in that price and we don’t impose any minimum.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 11.5
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Yes, I bill the empty leg home too.",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": true
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 173,
+    "savesAtMost": 173
+  }
+}

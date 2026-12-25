@@ -1,0 +1,73 @@
+{
+  "id": "t12",
+  "trip": {
+    "distanceKm": 518,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "दो दिन में 480 km तक ₹10,450 में टोटल सब कवर है। उससे ज़्यादा गाड़ी चली तो ऊपर का पैसा देना पड़ेगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10450,
+          "includedKm": 480
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "We can agree on ₹11,680, including all charges for both days.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11680
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "pricing"
+  }
+}

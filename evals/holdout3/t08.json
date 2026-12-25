@@ -1,0 +1,82 @@
+{
+  "id": "t08",
+  "trip": {
+    "distanceKm": 202,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "साढ़े उन्नीस रुपये प्रति किलोमीटर बोल रहा हूँ सब कुछ मिलाकर। ज़ीरो मिनिमम।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 19.5
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Pickup aur drop dono point dekh liye, saara kharcha mila ke ₹5,500 loonga.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "ये बाद में डिसाइड करेंगे। अभी इसका जवाब नहीं दे सकता।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

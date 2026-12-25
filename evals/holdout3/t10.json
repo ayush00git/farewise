@@ -1,0 +1,72 @@
+{
+  "id": "t10",
+  "trip": {
+    "distanceKm": 708,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Dekhiye, company ke naam pe invoice chahiye toh bhej denge. Package ₹13,800 ka hai, GST extra hai. GST chhod ke sab kuch isi mein hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "extra_unstated"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "बिल बनवाओ या ना बनवाओ, मेरा तो सब मिलाके ₹14,400 का ही पड़ेगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "gst"
+  }
+}

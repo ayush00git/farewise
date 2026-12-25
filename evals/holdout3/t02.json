@@ -1,0 +1,85 @@
+{
+  "id": "t02",
+  "trip": {
+    "distanceKm": 172,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "I can do a fixed four thousand nine hundred rupees with all the costs covered.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "मेरी इनोवा छब्बीस रुपये किलोमीटर पे चलती है। मिनिमम की चिंता मत करिए, कोई मिनिमम नहीं है। इसमें सभी खर्चे आ जाते हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 26
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "वापसी फ्री है।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": false
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 428,
+    "savesAtMost": 428
+  }
+}

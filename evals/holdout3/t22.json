@@ -1,0 +1,50 @@
+{
+  "id": "t22",
+  "trip": {
+    "distanceKm": 238,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "मैं ₹5,150 लूँगा, इसको ऑल इन मान के चलिए।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5150
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "जी, देख रहा हूँ कोई गाड़ी आपके उधर से निकल रही है क्या। मिलते ही किराया लिख के भेज दूँगा।",
+      "expected": {
+        "pricing": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "need_price",
+    "quote": "B"
+  }
+}

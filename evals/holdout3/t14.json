@@ -1,0 +1,77 @@
+{
+  "id": "t14",
+  "trip": {
+    "distanceKm": 864,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "मेरी एसी वाली गाड़ी मिलेगी आपको। इक्कीस हज़ार चार सौ रुपये में पूरी बुकिंग के सब खर्चे कवर हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 21400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Outstation package is ₹18,600. Pay the state permit fee of ₹1,340 once, and a night charge of ₹375 for each night. Apart from those two, all expenses are included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "amount",
+          "amount": 1340,
+          "per": "trip"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "amount",
+          "amount": 375,
+          "per": "night"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 335,
+    "savesAtMost": 335
+  }
+}

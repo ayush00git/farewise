@@ -1,0 +1,78 @@
+{
+  "id": "t23",
+  "trip": {
+    "distanceKm": 928,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Poora tour hai, toh main ₹18,750 ka de raha hoon sab mila ke. Bacchon ka bag aage rakh denge.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18750
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹17,350 मेरा है। पार्किंग इसमें नहीं है, वो आपको देनी पड़ेगी। उसके अलावा सब शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17350
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Parking pe main kuch commit nahi karunga, wahan pahuncho tab dekhna.",
+      "question": "parking",
+      "expected": {
+        "parking": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "t15",
+  "trip": {
+    "distanceKm": 295,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Subah le jao shaam ko aa jao. Meri taraf se ₹6,600 all inclusive ka pakka hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "नहीं जी पैकेज नहीं रखता, बाईस रुपये पचास पैसे किलोमीटर है। जितना चलोगे वही लगेगा, कोई मिनिमम नहीं है। रेट में सारे चार्ज भी जोड़ दिए हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 22.5
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 37.5,
+    "savesAtMost": 37.5
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "t06",
+  "trip": {
+    "distanceKm": 495,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Eleven thousand nine hundred and fifty rupees, including every expense.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11950
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "10950 flat. Parking poore tour ki 340 fixed alag hai, toll bhi extra hai. Inke siwa sab included hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10950
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "amount",
+          "amount": 340,
+          "per": "trip"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "टोल दोनों तरफ़ मिलाकर कुल ₹660।",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 660,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

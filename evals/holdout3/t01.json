@@ -1,0 +1,71 @@
+{
+  "id": "t01",
+  "trip": {
+    "distanceKm": 448,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "जी वो कल रात को आपका कॉल आया था, मैं उस टाइम सवारी के साथ था। जाने लौटने का पैकेज ₹11,750 बैठेगा। पार्किंग और टोल मेरे ज़िम्मे हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11750
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": "unknown",
+        "gst": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "12690 ka bill dunga, saare charge usi mein rahenge ji.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12690
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "हाँ, इतने में ही बात पक्की समझिए।",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 11750
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 940,
+    "savesAtMost": 940
+  }
+}
