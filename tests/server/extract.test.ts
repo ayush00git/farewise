@@ -215,6 +215,73 @@ describe('an old price mentioned beside the new one', () => {
   });
 });
 
+describe('ways of saying nothing is extra', () => {
+  it.each([
+    'इसके अलावा किसी चीज़ का पैसा नहीं लूँगा',
+    'Ismein ek bhi cheez alag se charge nahi hogi',
+    'koi extra charge nahi hai',
+    'इसमें सब खर्चे आ गए, और कुछ नहीं लूँगा',
+    'टैक्स समेत सब शामिल',
+  ])('"%s"', (words) => {
+    const r = values(run(`₹9,000. ${words}`, [t('₹9,000', 'flat_price', 9000), t(words, 'everything_included')]).patches);
+    expect(r).toMatchObject({ tolls: included, parking: included, nightCharge: included, gst: included });
+  });
+
+  it.each(['sab kuch nahi, toll alag', 'सब कुछ नहीं'])('"%s" is not one of them', (words) => {
+    expect(values(run(words, [t(words, 'everything_included')]).patches).parking).not.toEqual(included);
+  });
+
+  it('leaves out what the driver leaves out', () => {
+    const text = '₹15,100 में टोल छोड़कर सब शामिल है';
+    expect(values(run(text, [t('₹15,100 में', 'flat_price', 15100), t('टोल छोड़कर सब शामिल है', 'everything_included')]).patches)).toMatchObject({ tolls: extra, parking: included, gst: included });
+  });
+
+  it('reads "toll jod ke" as already in the price', () => {
+    expect(values(run('₹4,780 टोल जोड़ के', [t('टोल जोड़ के', 'toll_extra_unstated')]).patches)).toEqual({ tolls: included });
+  });
+
+  it('reads a price and everything included from "sab jod kar"', () => {
+    const text = 'सब जोड़ कर नौ हज़ार दो सौ साठ रुपये';
+    expect(values(run(text, [t(text, 'agrees_to_total', 9260)]).patches)).toMatchObject({ pricing: { kind: 'flat', amount: 9260 }, tolls: included });
+  });
+});
+
+describe('an extra must never vanish', () => {
+  it('goes to the charge the driver named, whatever the label says', () => {
+    const text = 'जी हाँ, बस बॉर्डर परमिट के ₹920 अलग से एक बार देने पड़ेंगे।';
+    expect(values(run(text, [t('बॉर्डर परमिट के ₹920 अलग से एक बार देने पड़ेंगे', 'toll_extra_amount', 920)]).patches)).toEqual({ stateTax: { kind: 'amount', amount: 920, per: 'trip' } });
+  });
+
+  it.each([
+    ['labelled as something else', [t('hill charge 500 alag', 'toll_extra_amount', 500)]],
+    ['not labelled at all', []],
+  ])('cancels "sab kuch included" when it fits no charge and is %s', (_, more) => {
+    const r = values(run('9000, sab kuch included, hill charge 500 alag', [t('9000', 'flat_price', 9000), t('sab kuch included', 'everything_included'), ...more]).patches);
+    expect(Object.values(r)).not.toContainEqual(included);
+    expect(r.pricing).toEqual({ kind: 'flat', amount: 9000 });
+  });
+});
+
+describe('"extra" that is not a surcharge', () => {
+  it('extra distance beyond a package', () => {
+    const text = 'Flat ₹23,000 up to 1,000 km including everything. Extra distance charged separately.';
+    const r = run(text, [t('Flat ₹23,000 up to 1,000 km', 'flat_price', 23000), t('including everything', 'everything_included'), t('Extra distance charged separately', 'flat_extra_per_km')]);
+    expect(values(r.patches)).toMatchObject({ pricing: { amount: 23000, includedKm: 1000 }, tolls: included, gst: included });
+  });
+
+  it('extras the driver pays', () => {
+    const text = '11900 all inclusive, I will pay all the extras';
+    expect(values(run(text, [t('11900 all inclusive', 'everything_included', 11900)]).patches)).toMatchObject({ pricing: { amount: 11900 }, tolls: included });
+  });
+});
+
+describe('a reply about the unit only', () => {
+  const question = { kind: 'ask', quote: 'B', question: 'driverAllowance', amount: 420, distanceKm: 350, why: '' } as const;
+  it.each([['हर दिन के।', 'day'], ['Ek hi baar dena hai, poori booking ka.', 'trip'], ['roz ka nahi, poori trip ka', 'trip']] as const)('"%s"', (text, per) => {
+    expect(values(run(text, [t(text, 'driver_allowance_extra_amount')], { question }).patches)).toEqual({ driverAllowance: { kind: 'amount', amount: 420, per } });
+  });
+});
+
 describe('a yes to the total', () => {
   const question = { kind: 'ask', quote: 'B', question: 'confirm_total', distanceKm: 350, proposedTotal: 8100, why: '' } as const;
   const yes = (text: string, words: string, ...more: Parameters<typeof run>[1]) => values(run(text, [t(words, 'agrees_to_total'), ...more], { question }).patches);

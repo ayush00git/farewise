@@ -48,15 +48,25 @@ npm run eval             # runs written and spoken quotes through the live Sarva
 
 Measured on 25 December 2026 against the live Sarvam API.
 
+**Fair tests: conversations written after the rules, run once**
+
 | Test set | Right | Wrong winner named |
 |---|---|---|
-| 24 written conversations nobody had tuned on, first run | 10 of 24 | 3 |
-| The same 24, after fixing what they exposed | 24 of 24 | 0 |
-| 46 written conversations used during development | 46 of 46 | 0 |
-| 30 short replies used during development | 30 of 30 | 0 |
+| First 24 conversations | 10 of 24 | 3 |
+| Next 24, after fixing what the first exposed | 15 of 24 | 1 |
+
+In 8 of the 9 misses on the second set, Farewise did not name a wrong winner. It asked something it should already have known.
+
+**Checks that nothing broke: these were used to find and fix mistakes, so they say little about new conversations**
+
+| Test set | Right | Wrong winner named |
+|---|---|---|
+| The same 48 conversations today | 48 of 48 | 0 |
+| 46 conversations used during development | 46 of 46 | 0 |
+| 30 short replies | 30 of 30 | 0 |
 | 12 spoken quotes, each clean and as noisy phone audio | 24 of 24 | 0 |
 
-Only the first row is a fair test, because the rest were used to find and fix mistakes. A fresh unseen set has not been run yet. The spoken quotes use macOS voices, not real drivers.
+The spoken quotes use macOS voices, not real drivers.
 
 ## Limits
 
