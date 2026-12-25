@@ -222,6 +222,7 @@ describe('ways of saying nothing is extra', () => {
     'koi extra charge nahi hai',
     'इसमें सब खर्चे आ गए, और कुछ नहीं लूँगा',
     'टैक्स समेत सब शामिल',
+    'सारे खर्चे जोड़ लिए हैं',
   ])('"%s"', (words) => {
     const r = values(run(`₹9,000. ${words}`, [t('₹9,000', 'flat_price', 9000), t(words, 'everything_included')]).patches);
     expect(r).toMatchObject({ tolls: included, parking: included, nightCharge: included, gst: included });
@@ -244,6 +245,12 @@ describe('ways of saying nothing is extra', () => {
     const text = 'सब जोड़ कर नौ हज़ार दो सौ साठ रुपये';
     expect(values(run(text, [t(text, 'agrees_to_total', 9260)]).patches)).toMatchObject({ pricing: { kind: 'flat', amount: 9260 }, tolls: included });
   });
+});
+
+it('does not believe "everything included" when the driver said no such thing', () => {
+  const question = { kind: 'ask', quote: 'B', question: 'tolls', distanceKm: 350, why: '' } as const;
+  const text = 'Paanch sau, poori trip ka';
+  expect(values(run(text, [t(text, 'everything_included')], { question }).patches)).toEqual({ tolls: { kind: 'amount', amount: 500, per: 'trip' } });
 });
 
 describe('an extra must never vanish', () => {

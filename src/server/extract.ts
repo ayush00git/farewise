@@ -54,11 +54,16 @@ const SAMET = /samet|समेत|sahit|सहित/i;
 const EXCEPT = /except|chh?o(?:d|r)\s*(?:kar|ke)|छो(?:\u0921\u093c?|\u095c)\s*(?:कर|के)|(?:ke|के) (?:alawa|अलावा)|\bsiva|सिवा/i;
 /** "I cover the rest", "baaki sab mera". */
 const REST_IS_MINE = /\bI(?:['’]ll| will)? (?:cover|pay|handle|include) (?:all )?(?:the )?(?:rest|extras)\b|the rest (?:is|are) (?:included|covered|on me|mine)|(?:baa?ki|बाकी)\s*(?:sab|सब)\s*(?:kuch|कुछ)?\s*(?:mer[ae]|मेर[ाे]|main|मैं|included|shamil|शामिल)/i;
+/** Without words like these, "everything included" is the model's idea and not the driver's. */
+const SAYS_INCLUDED = /includ|shamil|शामिल|इन्क्लूड|\bincl\b|only extra|package|पैकेज|\bsaa?r[aei]\b|सार[ाेी]|\baa ?ga(?:ya|ye|yi)\b|आ ?ग(?:या|ए|ये|ई|यी)/i;
+const saysAll = (words: string) =>
+  [EVERYTHING, SAB, NOT_EXTRA, NO_MORE, REST_IS_MINE, ADDED_IN, SAYS_INCLUDED].some((r) => r.test(words)) || OTHER_NO_ONCE.test(words);
 /** The driver's next word turns the phrase round: "toll included | nahi hai". It must end the phrase, so "₹18/km, no minimum" is safe. */
 const NO_AFTER = /^\s*(?:(?:mein|में|se|से|hai|है|bhi|भी)\s+)?(?:nahi+n?|नहीं|नही|not)\s*(?:hai|hain|है|हैं)?\s*(?:[,.;।!?₹\d]|$)/iu;
 const NO_BEFORE = /(?:\bnot|n['’]t|\bnever)\s+(?:\p{L}+\s+){0,3}$/iu;
 /** Denials about something else, removed before looking for a "no" that matters. */
 const OTHER_NO = new RegExp(`(?:koi|कोई|no|any)?\\s*(?:minimum|मिनिमम)\\s*(?:km|kilomet\\w*|किलोमीटर)?\\s*${NO}|no minimum|\\bno (?:hidden|extra|additional|other|more|further)\\b`, 'gi');
+const OTHER_NO_ONCE = /\bno (?:hidden|extra|additional|other|more|further)\b/i;
 /** "No night charge", "kuch nahi": there is nothing to pay. */
 const NO_CHARGE = /\bno (?:\w+ ){0,2}(?:charge|allowance|tax|toll|parking|gst|fee)s?\b/i;
 const NOTHING = /^(?:(?:kuch|कुछ)\s*(?:bhi|भी)?\s*(?:nahi+n?|नहीं)|nothing|zero|free|muft|मुफ़?्त)(?:\s*(?:hai|है|lagega|लगेगा))?$/i;
@@ -338,7 +343,8 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest): Unders
   }
 
   const blanket = supported.filter((t) => {
-    if (t.label === 'everything_included' || REST_IS_MINE.test(t.words)) return true;
+    if (t.label === 'everything_included') return saysAll(t.words);
+    if (REST_IS_MINE.test(t.words)) return true;
     // "Sab jod kar 9,260" is a price and an "everything included" at once.
     return t === flat.amount && SAB.test(t.words) && ADDED_IN.test(t.words) && !CHARGES.some((c) => c.named.test(t.words));
   });
