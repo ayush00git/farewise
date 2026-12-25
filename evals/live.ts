@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { say } from '@/phrases';
 import type { Field, Question, QuestionId, QuoteId, QuoteTerms, ValueCheck, Word } from '@/contract';
 import { openQuestion, takeTurn, verdict, type Talk } from '@/components/turn';
-import { toPatches } from '@/server/extract';
 import { LABEL_PROMPT, type LabelledTerm } from '@/server/labels';
-import { label } from '@/server/sarvam';
+import { label, lookAgain } from '@/server/sarvam';
+import { SECOND_LOOK_PROMPT, type Item } from '@/server/second-look';
+import { understand as ask } from '@/server/understand';
 
 try {
   process.loadEnvFile('.env');
@@ -46,14 +46,15 @@ export async function pool<T, R>(items: T[], size: number, work: (item: T) => Pr
 let gate = Promise.resolve();
 const spaced = (ms: number) => (gate = gate.then(() => new Promise((r) => setTimeout(r, ms))));
 
-export async function understand(quote: QuoteId, text: string, question: Question | ValueCheck | undefined, words?: Word[], days = 1) {
-  const asked = question ? say(question, 'hi-IN') : null;
-  const terms = await remember<LabelledTerm[]>(`${LABEL_PROMPT}|${asked}|${text}`, async () => {
-    await spaced(1100);
-    return label(text, asked);
-  });
-  return { terms, ...toPatches(terms, { quote, text, words, question, days }) };
-}
+const cached = {
+  label: (text: string, asked: string | null) =>
+    remember(`${LABEL_PROMPT}|${asked}|${text}`, () => spaced(1100).then(() => label(text, asked))),
+  lookAgain: (text: string, asked: string | null, items: Item[]) =>
+    remember(`${SECOND_LOOK_PROMPT}|${asked}|${text}|${items}`, () => spaced(1100).then(() => lookAgain(text, asked, items))),
+};
+
+export const understand = (quote: QuoteId, text: string, question: Question | ValueCheck | undefined, words?: Word[], days = 1) =>
+  ask({ quote, text, words, question, days }, cached);
 
 export interface Turn {
   quote: QuoteId;

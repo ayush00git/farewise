@@ -1,6 +1,7 @@
 import { SarvamAIClient } from 'sarvamai';
 import type { Lang, ListenResponse } from '@/contract';
 import { LABEL_PROMPT, LABELS, TERMS_SCHEMA, type LabelledTerm } from './labels';
+import { readVerdicts, SECOND_LOOK_PROMPT, SECOND_LOOK_SCHEMA, type Item, type Verdicts } from './second-look';
 
 let shared: SarvamAIClient | undefined;
 
@@ -37,26 +38,35 @@ export async function listen(audio: Blob, filename: string): Promise<ListenRespo
   };
 }
 
-/** Sarvam 105B: names the terms in one message. Its output is checked in extract.ts. */
-export async function label(message: string, question: string | null): Promise<LabelledTerm[]> {
+/** One structured answer from Sarvam 105B. */
+async function ask(system: string, user: string, name: string, schema: object): Promise<Record<string, unknown>> {
   const res = await sarvam().chat.completions(
     {
       model: 'sarvam-105b-conversations',
-      messages: [
-        { role: 'system', content: LABEL_PROMPT },
-        { role: 'user', content: `Question: ${question ? JSON.stringify(question) : '(none)'}\nMessage: ${JSON.stringify(message)}` },
-      ],
+      messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
       temperature: 0.01,
       max_tokens: 900,
-      response_format: { type: 'json_schema', json_schema: { name: 'terms', strict: true, schema: TERMS_SCHEMA } },
+      response_format: { type: 'json_schema', json_schema: { name, strict: true, schema: schema as never } },
     },
     { timeoutInSeconds: 15, maxRetries: 1 },
   );
-  const content = res.choices[0]?.message.content;
-  const parsed: unknown = JSON.parse(content ?? '{}');
-  const terms = (parsed as { terms?: unknown }).terms;
+  return JSON.parse(res.choices[0]?.message.content ?? '{}') as Record<string, unknown>;
+}
+
+const inContext = (message: string, question: string | null) =>
+  `Question: ${question ? JSON.stringify(question) : '(none)'}\nMessage: ${JSON.stringify(message)}`;
+
+/** Names the terms in one message. The result is checked in extract.ts. */
+export async function label(message: string, question: string | null): Promise<LabelledTerm[]> {
+  const { terms } = await ask(LABEL_PROMPT, inContext(message, question), 'terms', TERMS_SCHEMA);
   if (!Array.isArray(terms)) throw new Error('Sarvam 105B returned no terms list');
   return terms.filter(isLabelledTerm);
+}
+
+/** Asks who pays for the charges our own rules could not settle. */
+export async function lookAgain(message: string, question: string | null, items: Item[]): Promise<Verdicts> {
+  const { answers } = await ask(SECOND_LOOK_PROMPT, `${inContext(message, question)}\nItems: ${items.join(', ')}`, 'answers', SECOND_LOOK_SCHEMA);
+  return readVerdicts(message, items, answers);
 }
 
 function isLabelledTerm(t: unknown): t is LabelledTerm {

@@ -313,7 +313,7 @@ describe('units and figures the driver did not mean', () => {
   it('does not let one charge borrow the figure of another', () => {
     const text = 'Toll ₹200 for the trip, parking ₹900 for the trip.';
     const r = run(text, [t('Toll ₹200 for the trip', 'toll_extra_amount', 200, 'trip'), t('parking ₹900 for the trip', 'parking_extra_amount', 200, 'trip')]);
-    expect(values(r.patches)).toEqual({ tolls: { kind: 'amount', amount: 200, per: 'trip' } });
+    expect(values(r.patches)).toEqual({ tolls: { kind: 'amount', amount: 200, per: 'trip' }, parking: { kind: 'extra_unstated' } });
   });
 
   it('does not read "we will settle the return later" as free', () => {
@@ -377,6 +377,64 @@ it.each([
   ['अठारह रुपये, तीन सौ मिनिमम', [18, 300]],
   ['dhai sau, dedh sau, sava do sau', [250, 150, 225]],
   ['16 300', [16, 300]],
+  ['बाईस रुपये पचास पैसे किलोमीटर', [22.5]],
+  ['nau hazaar paanch sau assi mein', [9580]],
+  ['four hundred and eighty five a night', [485]],
+  ['two hundred and fifty, five people', [250, 5]],
+  ['chaar sau bees rupaye', [420]],
+  ['saat hazaar chaar sau pachhattar', [7475]],
+  ['chauraasi sau', [8400]],
+  ['do sau saath', [260]],
+  ['nau hazaar, saath mein toll', [9000]],
+  ['aapke saath do log', [2]],
+  ['paintees sau ninyaanve', [3599]],
+  ['22 rupaye 50 paise', [22.5]],
+  ['18 rupaye, ek paisa extra nahi', [18, 1]],
 ])('finds the figures in "%s"', (text, figures) => {
   expect(figuresIn(text)).toEqual(figures);
+});
+
+describe('found with the fourth unseen set', () => {
+  const askDriver = ask({ question: 'driverAllowance', amount: 465 });
+  it.each([
+    ['One lump sum for all three days, ma\'am.', 'trip'],
+    ['teeno din ka mila ke', 'trip'],
+    ['har din ka', 'day'],
+    ['per day', 'day'],
+  ])('reads the unit in "%s" as %s', (text, per) => {
+    const label = t(text, 'driver_allowance_extra_amount', 465);
+    expect(values(run(text, [label], { question: askDriver }).patches)).toEqual({ driverAllowance: { kind: 'amount', amount: 465, per } });
+  });
+
+  it('does not guess when the words and the model disagree on the unit', () => {
+    const words = 'driver 465, 3 days';
+    expect(values(run(words, [{ ...t(words, 'driver_allowance_extra_amount', 465), per: 'trip' }]).patches)).toEqual({ driverAllowance: { kind: 'amount', amount: 465, per: 'unclear' } });
+  });
+
+  it('needs words about a minimum before it accepts "no minimum"', () => {
+    expect(run('Diesel wali denge', [t('Diesel wali denge', 'no_min_km')]).patches).toEqual([]);
+    expect(values(run('koi minimum nahi', [t('koi minimum nahi', 'no_min_km')]).patches)).toEqual({ minKm: { km: 0, per: 'trip' } });
+  });
+
+  it('reads back a price whose last part we may have missed', () => {
+    const r = run('nau hazaar paanch sau xyz', [t('nau hazaar paanch sau xyz', 'flat_price', 9580)]);
+    expect(r.patches).toEqual([]);
+    expect(r.checks).toMatchObject([{ field: 'pricing', amount: 9580 }]);
+  });
+
+  it('keeps an extra charge even when its figure cannot be trusted', () => {
+    const words = 'night ka 700 alag';
+    expect(values(run(words, [t(words, 'night_charge_extra_amount', 350)]).patches)).toEqual({ nightCharge: { kind: 'extra_unstated' } });
+  });
+
+  it('takes the price for the car the customer booked', () => {
+    const text = 'Small car 4400, sedan 5200. Aapki sedan hai to aapka 5200 hua';
+    const r = run(text, [t('Small car 4400', 'flat_price', 4400), t('sedan 5200', 'flat_price', 5200), t('aapka 5200 hua', 'agrees_to_total', 5200)]);
+    expect(values(r.patches)).toMatchObject({ pricing: { kind: 'flat', amount: 5200 } });
+  });
+
+  it('hears "no, not for that" as a no, not a refusal', () => {
+    const text = 'Nahi bhaiya, itne mein poora bill nahi banega';
+    expect(run(text, [t(text, 'refuses_to_answer')], { question: ask({ question: 'confirm_total', proposedTotal: 10250 }) })).toMatchObject({ patches: [], offTopic: false });
+  });
 });
