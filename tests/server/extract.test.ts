@@ -92,7 +92,7 @@ describe('included or extra', () => {
     ['कोई minimum नहीं, सब कुछ included', 'कोई minimum नहीं, सब कुछ included'],
     ['sab kuch included, kuch extra nahi', 'sab kuch included, kuch extra nahi'],
   ])('"%s" still includes everything', (text, words) => {
-    expect(run(text, [t(words, 'everything_included')]).patches.filter((p) => p.field !== 'minKm')).toHaveLength(6);
+    expect(run(text, [t(words, 'everything_included')]).patches).toHaveLength(6);
   });
 
   it('a "no" about the minimum does not cancel the price', () => {
@@ -160,7 +160,7 @@ describe('short answers to "what is the minimum?"', () => {
   });
 
   it('does not take a price for a minimum', () => {
-    expect(values(run('₹500 per day', [], { question, days: 3 }).patches)).not.toHaveProperty('minKm');
+    expect(run('₹500 per day', [], { question, days: 3 }).patches).toEqual([]);
   });
 });
 
@@ -468,9 +468,9 @@ describe('found with the fourth unseen set', () => {
     expect(values(r.patches)).toMatchObject({ pricing: { kind: 'flat', amount: 12300 } });
   });
 
-  it('keeps an amount said beside a charge even when nothing asked about it first', () => {
+  it('never takes a charge with a figure beside it as included', () => {
     const text = 'टोल का, हाँ, आना जाना दोनों का आठ सौ पंद्रह।';
-    const r = run(text, [t('टोल का, हाँ, आना जाना दोनों का आठ सौ पंद्रह', 'toll_extra_unstated')]);
-    expect(values(r.patches)).toMatchObject({ tolls: { kind: 'amount', amount: 815 } });
+    const r = toPatches([t('टोल का, हाँ, आना जाना दोनों का आठ सौ पंद्रह', 'toll_extra_unstated')], { quote: 'B', text }, { toll: 'included' });
+    expect(values(r.patches)).toMatchObject({ tolls: extra });
   });
 });

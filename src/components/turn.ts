@@ -18,6 +18,8 @@ export interface Talk {
   misses: Record<string, number>;
   /** Limits of a package whose price is open: said on their own, or left by a price taken back. */
   limits: Partial<Record<QuoteId, PackageLimits>>;
+  /** The driver named an extra we have no field for. No "rest is included" settles it: only a total or a new all-in price does. */
+  open: Partial<Record<QuoteId, boolean>>;
 }
 
 export interface Pending {
@@ -40,7 +42,7 @@ const UNKNOWN = { status: 'unknown' } as const;
 const clear = (field: Field) => ({ field, clear: true, evidenceText: '' }) as TermPatch;
 
 export function newTalk(trip: Trip, quotes: Talk['quotes']): Talk {
-  return { trip, quotes, asked: [], pending: [], reprompt: null, misses: {}, limits: {} };
+  return { trip, quotes, asked: [], pending: [], reprompt: null, misses: {}, limits: {}, open: {} };
 }
 
 export const verdict = (t: Talk): Decision => decide(t.trip, t.quotes.A, t.quotes.B, t.asked);
@@ -67,7 +69,11 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
     const term = standing[f];
     return term.status === 'refused' || (term.status === 'known' && typeof term.value === 'object' && 'kind' in term.value && (term.value.kind === 'amount' || term.value.kind === 'extra_unstated'));
   };
-  const patches = answer.patches.filter((p) => !(answer.rest?.includes(p.field) && (isExtra(p.field) || t.pending.some((x) => x.check.quote === quote && x.check.field === p.field))));
+  const included = (p: TermPatch) => 'value' in p && typeof p.value === 'object' && 'kind' in p.value && p.value.kind === 'included';
+  const allIn = answer.patches.some((p) => p.field === 'pricing' && 'value' in p) && CHARGES.every((f) => answer.patches.some((p) => p.field === f && included(p) && !answer.rest?.includes(f)));
+  const settled = allIn || answer.patches.some((p) => p.field === 'confirmedTotal' && 'value' in p);
+  const open = answer.open === true || (t.open[quote] === true && !settled);
+  const patches = answer.patches.filter((p) => !(answer.rest?.includes(p.field) && (t.open[quote] || isExtra(p.field) || t.pending.some((x) => x.check.quote === quote && x.check.field === p.field))));
   const learned = patches.length > 0 || checks.length > 0 || answer.limits !== undefined;
   const touched = new Set<Field>([...patches, ...checks].map((x) => x.field));
   // New limits also belong to a price still waiting for a yes, and to the one it may fall back to.
@@ -89,6 +95,9 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
   // A yes counts from where the figure was said, not from the yes.
   let terms = applyPatch(base, patches.some(isYes) ? [settling!.check.patch!] : [], settling?.turn ?? said);
   terms = applyPatch(terms, patches.filter((p) => !isYes(p)), said);
+
+  // With an extra still open, naming the known charges one by one does not make the total complete.
+  if (open && CHARGES.every((f) => terms[f].status === 'known')) terms = applyPatch(terms, patches.filter(included).map((p) => clear(p.field)), said);
 
   const held = checks.map((check): Pending => {
     const before = terms[check.field];
@@ -133,6 +142,7 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
     reprompt: retry && offTopic ? { kind: 'reprompt', quote, reason: 'off_topic' } : null,
     misses: retry ? { ...others, [key]: missed + 1 } : others,
     limits: { ...t.limits, [quote]: limits },
+    open: { ...t.open, [quote]: open },
   };
 }
 
@@ -157,7 +167,9 @@ export function editTrip(t: Talk, trip: Trip): Talk {
     A: requote(t, 'A', trip),
     B: requote(t, 'B', trip),
   };
-  return newTalk(trip, quotes);
+  // A per-km quote survives the change, and so does an extra it left open.
+  const open = { A: t.open.A && quotes.A.pricing.status === 'known', B: t.open.B && quotes.B.pricing.status === 'known' };
+  return { ...newTalk(trip, quotes), open };
 }
 
 /** What a quote still tells us once the trip has changed. */
@@ -195,6 +207,7 @@ export function removeTerms(t: Talk, quote: QuoteId, fields: Field[]): Talk {
     reprompt: null,
     misses: {},
     limits: all ? { ...t.limits, [quote]: undefined } : t.limits,
+    open: all ? { ...t.open, [quote]: false } : t.open,
   };
 }
 

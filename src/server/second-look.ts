@@ -65,7 +65,7 @@ const PRICE_TALK = new Set(
 );
 /** "Baaki sab aapka", "aapko dena hai": the customer is the one paying. "Aapka poora kharcha baith gaya" is not that. */
 export const CUSTOMER_PAYS =
-  /(?<!(?:gaya|gayi|gaye|गया|गई|गए)\s+)(?:\baap(?:ka|ke|ki|ko)?|आप(?:का|के|की|को)?|\bcustomer(?: ka)?|\bparty(?: ka)?|ग्राहक(?: का)?)\s*(?:hi|ही)?\s*(?:$|[,.;।!?]|(?:hai|hoga|rahega|de|do|bhar|lag|pay|है|होगा|रहेगा|दे|दो|भर|लग)(?:[a-z]*|[\p{L}\p{M}]*)(?:\s|$|[,.;।!?]))|\byou(?:['’]ll| will| have to| must)? (?:pay|take care)|\byours?\b|\bon you\b/iu;
+  /(?<!(?:gaya|gayi|gaye|गया|गई|गए)\s+)(?:\baap(?:ka|ke|ki|ko)?|आप(?:का|के|की|को)?|\bcustomer(?: ka)?|\bparty(?: ka)?|ग्राहक(?: का)?)\s*(?:hi|ही)?\s*(?:$|[,.;।!?]|(?:hai|hoga|rahega|de|do|bhar|lag|pay|है|होगा|रहेगा|दे|दो|भर|लग)(?:[a-z]*|[\p{L}\p{M}]*)(?:\s|$|[,.;।!?]))|\byou(?:['’]ll| will| have to| must)? (?:pay|take care)|\byours\b|\byour (?:side|end|account|pocket|cost|expense)\b|\bon you\b/iu;
 /** "For all three days" counts days. It does not say that all is covered. */
 const COUNTED = /\ball (?:of )?(?:the )?(?:\w+ )?(?:days?|nights?|way|trip)\b|\ball in all\b/gi;
 /** "Sab mila ke aapka 9,200": yours is the total, not the charges. */
@@ -85,7 +85,7 @@ export function readVerdicts(message: string, items: Item[], answers: unknown): 
     if (!items.includes(a.item) || verdicts[a.item]) continue;
     const words = squash(String(a.words ?? ''));
     // "Return charge?" asks. It does not answer.
-    const asks = message.split(/(?<=[.।!?])\s/).some((x) => x.trim().endsWith('?') && squash(x).includes(words));
+    const asks = message.split(/(?<=[.।!?])\s/).some((x) => x.trim().endsWith('?') && squash(x).endsWith(words));
     const quoted = words !== '' && squash(message).includes(words) && !asks;
     const more = words.replace(COUNTED, ' ').split(' ').filter(Boolean).filter((w) => !PRICE_TALK.has(w) && figuresIn(w).length === 0);
     const customerPays = CUSTOMER_PAYS.test(words) && !NOT_OWED.test(words) && !ADDED_UP.test(words);

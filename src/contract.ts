@@ -167,6 +167,8 @@ export interface UnderstandResponse {
   offTopic: boolean;
   /** Fields covered only by "the rest is included". They never undo a charge named earlier. */
   rest?: Field[];
+  /** The driver named an extra that fits none of our charges, such as a hill fee. */
+  open?: true;
   /** Package limits said without a price: "that covers 300 km, 20 a km beyond". */
   limits?: PackageLimits;
 }
