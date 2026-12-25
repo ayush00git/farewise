@@ -59,14 +59,15 @@ Measured on 25 December 2026 against the live Sarvam API.
 | Fifth 24 | 14 of 24 | 0 |
 | Sixth 24 | 19 of 24 | 1 |
 | Seventh 24 | 18 of 24 | 0 |
+| Eighth 24 | 20 of 24 | 0 |
 
-Each set was written after the mistakes in the one before it were fixed. New phrasings still catch it out, so expect it to miss some terms in a real call. Of the 49 misses since the first set, 46 did not name a wrong winner: Farewise asked something it should already have known. The other three named the wrong driver. The latest was a driver who corrected his price twice, where Farewise kept the second figure instead of the final one.
+Each set was written after the mistakes in the one before it were fixed. New phrasings still catch it out, so expect it to miss some terms in a real call. The rules have not changed since the eighth set was run. Of the 53 misses since the first set, 50 did not name a wrong winner: Farewise asked something it should already have known. The other three named the wrong driver. The latest was a driver who corrected his price twice, where Farewise kept the second figure instead of the final one.
 
 **Checks that nothing broke: these were used to find and fix mistakes, so they say little about new conversations**
 
 | Test set | Right | Wrong winner named |
 |---|---|---|
-| The same 168 conversations after fixes | 160 of 168 | 0 |
+| The same 192 conversations after fixes | 180 of 192 | 0 |
 | 46 conversations used during development | 46 of 46 | 0 |
 | 30 short replies | 30 of 30 | 0 |
 | 50 "who pays for this?" questions | 48 of 50 | 0 |
