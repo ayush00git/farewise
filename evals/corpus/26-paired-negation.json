@@ -1,0 +1,72 @@
+{
+  "id": "26-paired-negation",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹8,500 flat for the whole trip, everything included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Flat 6800. Neither parking nor toll is included. Everything else included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6800
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "tolls"
+  }
+}

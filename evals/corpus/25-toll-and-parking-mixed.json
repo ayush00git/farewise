@@ -1,0 +1,61 @@
+{
+  "id": "25-toll-and-parking-mixed",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹8,500 flat for the whole trip, everything included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹17/km, sirf jaane ka. Toll aur parking included nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 17
+        },
+        "returnBilled": false,
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "tolls"
+  }
+}

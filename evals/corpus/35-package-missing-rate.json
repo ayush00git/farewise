@@ -1,0 +1,73 @@
+{
+  "id": "35-package-missing-rate",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "पूरी ट्रिप का ₹8,500। सब कुछ शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹7,000 का पैकेज, 300 km तक। बाकी सब कुछ included।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7000,
+          "includedKm": 300
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "pricing"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "44-toll-refused",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹8,500 flat for the whole trip, everything included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Flat 7800, toll extra, everything else included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7800
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Toll ka abhi nahi bataunga, baad mein dekhna.",
+      "question": "tolls",
+      "expected": {
+        "tolls": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

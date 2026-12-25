@@ -1,0 +1,72 @@
+{
+  "id": "41-gst-percent",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "पूरी ट्रिप का ₹8,500। सब कुछ शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹8,000 flat plus 5 percent GST. Everything else included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8000
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "extra_unstated"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "gst"
+  }
+}

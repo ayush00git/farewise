@@ -1,0 +1,58 @@
+{
+  "id": "10-rate-correction",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "पूरी ट्रिप का ₹8,500। सब कुछ शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹18 नहीं, ₹16/km, पर 300 km minimum हर दिन।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 16
+        },
+        "minKm": {
+          "km": 300,
+          "per": "day"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "returnBilled"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "29-parking-only-extra",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹8,500 flat for the whole trip, everything included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹6800 flat. Toll included, parking is extra.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "parking"
+  }
+}

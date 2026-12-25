@@ -1,0 +1,79 @@
+{
+  "id": "32-minimum-trip",
+  "trip": {
+    "distanceKm": 450,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Do din ka 8000 flat, sab kuch included hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8000
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹12/km, minimum 300 km poore trip ka. Driver 400 roz. Baaki sab kuch included.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 12
+        },
+        "minKm": {
+          "km": 300,
+          "per": "trip"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 400,
+          "per": "day"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 1800,
+    "savesAtMost": 1800
+  }
+}

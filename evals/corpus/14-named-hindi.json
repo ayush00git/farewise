@@ -1,0 +1,64 @@
+{
+  "id": "14-named-hindi",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "पूरी ट्रिप का ₹8,500। सब कुछ शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹7,400 में टोल और ड्राइवर सब मिला के।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "parking": "unknown",
+        "stateTax": "unknown",
+        "gst": "unknown",
+        "nightCharge": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "confirm_total"
+  }
+}

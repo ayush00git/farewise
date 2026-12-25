@@ -1,0 +1,76 @@
+{
+  "id": "31-minimum-day",
+  "trip": {
+    "distanceKm": 450,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Do din ka 8000 flat, sab kuch included hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8000
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹12/km, minimum 300 km per day, driver 400 per day, everything else included.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 12
+        },
+        "minKm": {
+          "km": 300,
+          "per": "day"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 400,
+          "per": "day"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

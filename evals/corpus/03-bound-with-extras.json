@@ -1,0 +1,72 @@
+{
+  "id": "03-bound-with-extras",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹8,500 flat for the whole trip, everything included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹18/km, both ways are billed. No minimum. State tax, GST and night charge are included.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 18
+        },
+        "returnBilled": true,
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "tolls": "unknown",
+        "parking": "unknown",
+        "driverAllowance": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 4100,
+    "savesAtMost": null
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "07-confirmed",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "पूरी ट्रिप का ₹8,500। सब कुछ शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सिर्फ़ जाने का ₹18/km लगेगा, minimum कुछ नहीं है।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 18
+        },
+        "returnBilled": false,
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "हाँ जी, पक्का।",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 6300
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 2200,
+    "savesAtMost": 2200
+  }
+}

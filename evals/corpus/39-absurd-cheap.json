@@ -1,0 +1,57 @@
+{
+  "id": "39-absurd-cheap",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹8,500 flat for the whole trip, everything included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Only ₹1/km.",
+      "expected": {
+        "pricing": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "No, that was wrong.",
+      "expected": {
+        "pricing": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "need_price",
+    "quote": "B"
+  }
+}

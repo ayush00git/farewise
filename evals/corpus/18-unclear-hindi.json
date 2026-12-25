@@ -1,0 +1,59 @@
+{
+  "id": "18-unclear-hindi",
+  "trip": {
+    "distanceKm": 450,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Do din ka 8000 flat, sab kuch included hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8000
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹7,200 का पैकेज है। ड्राइवर का ₹500 अलग से।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7200
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 500,
+          "per": "unclear"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "driverAllowance"
+  }
+}

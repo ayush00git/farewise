@@ -1,0 +1,60 @@
+{
+  "id": "08-declined-total",
+  "trip": {
+    "distanceKm": 350,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹8,500 flat for the whole trip, everything included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8500
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "7000 flat for the trip.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7000
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "No, that does not cover everything.",
+      "question": "confirm_total",
+      "expected": {}
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "what_extra"
+  }
+}
