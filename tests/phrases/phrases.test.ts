@@ -25,6 +25,8 @@ const answers: Sayable[] = [
   { kind: 'check_value', quote: 'A', field: 'minKm', amount: 1700 },
   { kind: 'check_value', quote: 'A', field: 'parking', amount: 20000 },
   { kind: 'counter', quote: 'B', targetTotal: 8400, rivalTotal: 8500 },
+  { kind: 'winner', quote: 'A', savesAtLeast: 250, savesAtMost: null,
+    skipped: [{ quote: 'B', field: 'minKm', reason: 'NEVER READ THIS' }] },
 ];
 
 describe.each<Lang>(['en-IN', 'hi-IN'])('speech in %s', lang => {
@@ -98,9 +100,18 @@ describe.each<Lang>(['hi-IN', 'en-IN'])('on-screen notation in %s', lang => {
     }, lang)).toContain('₹0.75/km');
   });
 
+  const inputs = [...answers, ...questions.map(id => ask(id)), ask('confirm_total', { proposedTotal: 6300 }),
+    ask('driverAllowance', { amount: 500 })];
+
+  it('separates sentences in display and speech', () => {
+    for (const input of inputs) {
+      for (const render of [show, say]) {
+        expect.soft(render(input, lang)).not.toMatch(/[.!?।]\p{L}/u);
+      }
+    }
+  });
+
   it('preserves the wording across speech and display for every outcome', () => {
-    const inputs = [...answers, ...questions.map(id => ask(id)), ask('confirm_total', { proposedTotal: 6300 }),
-      ask('driverAllowance', { amount: 500 })];
     for (const input of inputs) {
       const line = show(input, lang);
       expect(line).not.toMatch(/undefined|NaN|NEVER READ/);

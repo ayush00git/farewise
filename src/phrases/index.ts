@@ -88,11 +88,11 @@ function skippedReason(items: Skipped[], winner: QuoteId, lang: Lang): string {
       const list = new Intl.ListFormat(lang, { type: 'conjunction' }).format(
         hi ? labels.map(label => label === 'ड्राइवर का भत्ता' ? 'ड्राइवर के भत्ते' : label) : labels);
       return hi ? ' दूसरे ड्राइवर से ' + list + ' का खर्च पूछने की ज़रूरत नहीं है। इससे फ़ैसला नहीं बदलेगा।'
-        : 'No need to ask the other driver about ' + list + '. It won’t change which fare is lower.';
+        : ' No need to ask the other driver about ' + list + '. It won’t change which fare is lower.';
     }
   }
   return hi ? ' बाकी शर्तें तय होने पर भी यही किराया सस्ता रहेगा।'
-    : 'The remaining terms cannot change which fare is cheaper.';
+    : ' The remaining terms cannot change which fare is cheaper.';
 }
 
 function check(input: ValueCheck, fmt: Notation): string {
