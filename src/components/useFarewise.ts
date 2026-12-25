@@ -41,7 +41,7 @@ async function post(path: string, body: FormData | object): Promise<Response> {
   }
   if (res.ok) return res;
   const { error } = (await res.json().catch(() => ({}))) as { error?: string };
-  const known: ErrorCode[] = ['too_long', 'not_audio', 'busy', 'out_of_credits'];
+  const known: ErrorCode[] = ['too_long', 'not_audio', 'busy', 'daily_limit', 'out_of_credits'];
   throw new ApiError(known.find((k) => k === error) ?? 'unavailable');
 }
 
@@ -49,7 +49,7 @@ export function useFarewise() {
   const [state, setState] = useState(fresh);
   const [phase, setPhase] = useState<Phase>('idle');
   const [error, setError] = useState<ErrorCode | null>(null);
-  const [lang, setLang] = useState<Lang>('hi-IN');
+  const [lang, switchLang] = useState<Lang>('hi-IN');
   const [muted, setMuted] = useState(false);
   const [picked, setPicked] = useState<QuoteId | null>(null);
   const [heard, setHeard] = useState<string | null>(null);
@@ -178,6 +178,11 @@ export function useFarewise() {
       Object.values(c).forEach(URL.revokeObjectURL);
       return {};
     });
+  }, [hush]);
+
+  const setLang = useCallback((next: Lang) => {
+    hush();
+    switchLang(next);
   }, [hush]);
 
   const toggleMute = useCallback(() => {

@@ -12,12 +12,13 @@ const DAY_MS = 24 * 60 * 60_000;
 
 const hits = new Map<string, number[]>();
 
-function count(key: string, limit: number, now: number): boolean {
+/** Seconds until this key may go again, or 0 after counting the request. */
+function count(key: string, limit: number, now: number): number {
   const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  const ok = recent.length < limit;
-  if (ok) recent.push(now);
   hits.set(key, recent);
-  return ok;
+  if (recent.length >= limit) return Math.ceil((recent[0]! + WINDOW_MS - now) / 1000);
+  recent.push(now);
+  return 0;
 }
 
 let day = { start: 0, total: 0, clients: new Map<string, number>() };
@@ -39,9 +40,18 @@ export function sameSite(headers: Headers): boolean {
   return !origin || URL.parse(origin)?.host === headers.get('host');
 }
 
-export function allow(client: string, now = Date.now()): boolean {
+export interface Refusal {
+  error: 'busy' | 'daily_limit';
+  /** Seconds to wait. */
+  wait: number;
+}
+
+/** Counts a request, or says why it must wait. */
+export function refuse(client: string, now = Date.now()): Refusal | null {
   if (hits.size > 5000) for (const [k, v] of hits) if (now - (v.at(-1) ?? 0) > WINDOW_MS) hits.delete(k);
-  return count(`c:${client}`, PER_CLIENT, now) && count('all', PER_INSTANCE, now) && countDay(client, now);
+  const wait = count(`c:${client}`, PER_CLIENT, now) || count('all', PER_INSTANCE, now);
+  if (wait) return { error: 'busy', wait };
+  return countDay(client, now) ? null : { error: 'daily_limit', wait: Math.ceil((day.start + DAY_MS - now) / 1000) };
 }
 
 export class BadRequest extends Error {
@@ -55,7 +65,8 @@ export function route(handler: (req: Request) => Promise<Response>) {
   return async (req: Request): Promise<Response> => {
     if (!sameSite(req.headers)) return Response.json({ error: 'bad_request' }, { status: 403 });
     const client = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
-    if (!allow(client)) return Response.json({ error: 'busy' }, { status: 429, headers: { 'Retry-After': '30' } });
+    const refusal = refuse(client);
+    if (refusal) return Response.json({ error: refusal.error }, { status: 429, headers: { 'Retry-After': String(refusal.wait) } });
     try {
       return await handler(req);
     } catch (err) {
