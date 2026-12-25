@@ -1,0 +1,78 @@
+{
+  "id": "y18",
+  "trip": {
+    "distanceKm": 642,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Sorry to keep you waiting. The figure including all expenses is thirteen thousand and seventy rupees.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13070
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "बारह हज़ार चार सौ बीस की गाड़ी कर देता हूँ। बॉर्डर पे स्टेट टैक्स आप भरना, बाकी के लिए मैं हूँ।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12420
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "extra_unstated"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "नहीं भैया, स्टेट टैक्स का अमाउंट मुझसे मत पूछो। मैं कोई रकम नहीं बोलूँगा अभी।",
+      "question": "stateTax",
+      "expected": {
+        "stateTax": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

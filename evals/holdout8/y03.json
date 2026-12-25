@@ -1,0 +1,87 @@
+{
+  "id": "y03",
+  "trip": {
+    "distanceKm": 681,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "रुकिए, साइट पे मत देखिए। हमसे सीधे बुक करोगे तो सारे खर्चों के साथ तेरह हज़ार नौ सौ पचास।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13950
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Haan bhaiya, barah hazaar aath sau. Driver ka bata diya tha na, chaar sau bees bhatta uske oopar. Uske siwa koi paisa nahi.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 420,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Woh roz ka likhna, driver ko daily milta hai.",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 420,
+          "per": "day"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 110,
+    "savesAtMost": 110
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "y16",
+  "trip": {
+    "distanceKm": 1026,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Haan ji Lucknow waale. Aapke ₹21,850 se hi sab kharcha niklega, chahe jo driver jaaye.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 21850
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹18 per km. Everything from the toll to my stay is included in that.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 18
+        },
+        "minKm": "unknown",
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Minimum run is twelve hundred kilometres across the whole booking, sir. The four days count as one trip.",
+      "question": "minKm",
+      "expected": {
+        "minKm": {
+          "km": 1200,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 250,
+    "savesAtMost": 250
+  }
+}

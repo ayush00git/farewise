@@ -1,0 +1,64 @@
+{
+  "id": "y14",
+  "trip": {
+    "distanceKm": 573,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "साहब आप गाड़ी का ₹11,700 पकड़िए, पहाड़ी रूट के नौ सौ रुपये अलग से जोड़ना।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11700
+        },
+        "confirmedTotal": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Our Haldwani office can send a car. The whole tour including all charges is twelve thousand four hundred and fifty.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12450
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "अच्छा आप पुराने कस्टमर हैं, चलिए पहाड़ का भी जोड़कर कुल बारह हज़ार दो सौ कर देते हैं। इतने में आपके सारे खर्चे निकल जाएँगे।",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 12200
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 250,
+    "savesAtMost": 250
+  }
+}

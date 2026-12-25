@@ -1,0 +1,72 @@
+{
+  "id": "y09",
+  "trip": {
+    "distanceKm": 354,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "हाँ, कॉलोनी में भी उतार दूँगा। हम ग्यारह बजे तक पहुँचा देंगे। ₹7,850 लगेंगे जी, पूरा खर्च जोड़ लिया मैंने।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7850
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Drop ke ₹7300. Achha aapko beech mein colony mein bhi ghusna hai? Us extra stop ka chaar sau alag se lunga.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7300
+        },
+        "confirmedTotal": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Na bhai, usmein doosra stop thodi hai.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Dono jagah utarwa ke total saat hazaar saat sau dena, aapka aur kuch nahi banega.",
+      "question": "what_extra",
+      "expected": {
+        "confirmedTotal": 7700
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 150,
+    "savesAtMost": 150
+  }
+}

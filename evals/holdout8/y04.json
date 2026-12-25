@@ -1,0 +1,64 @@
+{
+  "id": "y04",
+  "trip": {
+    "distanceKm": 163,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Sir, ₹3,450 to your place. If you want the AC running it's another ₹350.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 3450
+        },
+        "confirmedTotal": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "एसी वाली भेज दूँगा, सामान पीछे आ जाएगा आराम से। मेरा ₹3,720 का पूरा बिल रहेगा, सब कुछ डाल के बता रहा हूँ।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 3720
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "With the AC? Let me give you a better price. ₹3,750 final, that covers everything.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 3750
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 30,
+    "savesAtMost": 30
+  }
+}

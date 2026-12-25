@@ -1,0 +1,84 @@
+{
+  "id": "y10",
+  "trip": {
+    "distanceKm": 469,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "I can arrange a white one, yes. Nine thousand three hundred, but I haven't put in the toll or parking. The rest is covered.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9300
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "दस हज़ार पचास का देख लो भैया, सारे खर्चे हम उठाएँगे। गाड़ी अभी धुलने गई है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10050
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Let me see the FASTag message. Toll is six hundred forty for both directions combined.",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 640,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "parking"
+  }
+}

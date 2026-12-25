@@ -1,0 +1,77 @@
+{
+  "id": "y13",
+  "trip": {
+    "distanceKm": 408,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Drop ka phone aaya tha aapka. ₹9,150 total bana hai, raaste mein kisi cheez ka alag se nahi dena.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9150
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "उन्नीस, अरे नहीं वो बड़ी गाड़ी है। छोटी वाली साढ़े सोलह रुपये एक किलोमीटर के, मिनिमम नहीं रखता मैं। सभी खर्चे उस रेट में हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 16.5
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "returnBilled"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "y21",
+  "trip": {
+    "distanceKm": 257,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "I can do the round trip for ₹5,100. I'll have to charge you another four hundred for waiting at the hospital.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5100
+        },
+        "confirmedTotal": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "भैया डॉक्टर के यहाँ तो समय लगता ही है, कोई बात नहीं। ₹5,350 ले लूँगा पूरे दिन का, सारे खर्चे मेरे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5350
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "You know what, forget the waiting charge. ₹5,100 is the final total, you won't owe me anything else.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 5100
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 250,
+    "savesAtMost": 250
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "y06",
+  "trip": {
+    "distanceKm": 299,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹7,400 में आपको छोड़ दूँगा, उसी में सारे खर्च आ जाएँगे। चाबी मेरे पास ही है, जब बोलो निकल लूँगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Meri gaadi toh pehle station jaayegi. Uske baad khali hoon. ₹14 ka ek kilometre hai, aana jaana dono ka meter lagega. Toll aap bharoge.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 14
+        },
+        "minKm": "unknown",
+        "returnBilled": true,
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": "unknown",
+        "stateTax": "unknown",
+        "gst": "unknown",
+        "driverAllowance": "unknown",
+        "nightCharge": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 972,
+    "savesAtMost": null
+  }
+}

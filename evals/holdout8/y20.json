@@ -1,0 +1,51 @@
+{
+  "id": "y20",
+  "trip": {
+    "distanceKm": 197,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "बड़ा बैग है तो पीछे रख लेंगे। आपका ₹4,380 सारा हिसाब क्लियर, अलग से कोई चार्ज नहीं रखेंगे हम।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4380
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Ji Pankaj bol raha hoon travels se. Abhi rate bataun? Aapki train kab ki hai, subah ki ya shaam ki?",
+      "expected": {
+        "pricing": "unknown",
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "need_price",
+    "quote": "B"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "y11",
+  "trip": {
+    "distanceKm": 764,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Didi jo quotation hai na aapke naam se, ₹16,350 hai. Ismein poora daal diya, ek bhi charge chhoda nahi.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16350
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "पंद्रह हज़ार दो सौ लिख लो आप। हाँ, रात रुकने का प्रति रात पाँच सौ पचहत्तर रुपया ऊपर लगेगा। बचा हुआ सारा खर्च उस रेट में आ गया।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "amount",
+          "amount": 575,
+          "per": "night"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

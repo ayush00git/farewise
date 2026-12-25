@@ -1,0 +1,86 @@
+{
+  "id": "y24",
+  "trip": {
+    "distanceKm": 302,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹6,750 होगा। ठीक सुन रहे हैं आप, हर खर्चे के साथ है ये रेट, रास्ते में बटुआ भी नहीं खोलना पड़ेगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6750
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "I can send my Ertiga. ₹15.25 a kilometre, no minimum distance, all the charges are built into that.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 15.25
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Yes, the meter runs till I'm back at the stand. You pay for the empty return as well.",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": true
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 2461,
+    "savesAtMost": 2461
+  }
+}

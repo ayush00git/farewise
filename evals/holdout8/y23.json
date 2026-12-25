@@ -1,0 +1,73 @@
+{
+  "id": "y23",
+  "trip": {
+    "distanceKm": 343,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹7,600 padenge aapko. Sir, bhej raha hoon breakup, toll aur driver ke paise daal diye usmein.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": "unknown",
+        "stateTax": "unknown",
+        "gst": "unknown",
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "आठ हज़ार तीस रुपये, गाड़ी बुक करने से घर छोड़ने तक का सारा ख़र्चा गिन लिया है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8030
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Haan ji, utne mein hi baat tay hai. Aapko upar se kuch bhi nahi bharna.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 7600
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 430,
+    "savesAtMost": 430
+  }
+}

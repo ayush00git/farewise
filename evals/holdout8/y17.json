@@ -1,0 +1,55 @@
+{
+  "id": "y17",
+  "trip": {
+    "distanceKm": 279,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "हाँ बाईपास वाला रास्ता ही लूँगा। आपका सारा मिलाके छह हज़ार एक सौ चालीस लगेगा, इससे एक रुपया ज़्यादा नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6140
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Sir, airport se ghar ka maine ₹5650 bola tha. Ab raste mein school pe bhi rokna hai toh extra stop ka charge lagega, woh ismein nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5650
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "confirm_total"
+  }
+}

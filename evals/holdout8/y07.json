@@ -1,0 +1,55 @@
+{
+  "id": "y07",
+  "trip": {
+    "distanceKm": 226,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Madam maine map pe dekha, clinic tak ka chakkar ₹4,250 ka hoga. Waiting ka paisa aur lagega, kitni der bithaoge us pe hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4250
+        },
+        "confirmedTotal": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "आपको पर्ची कटवाने में देर भी हुई तो कोई दिक्कत नहीं। साढ़े चार हज़ार में सारा खर्चा मेरा, बस आप बैठो।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "confirm_total"
+  }
+}

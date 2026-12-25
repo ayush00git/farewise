@@ -1,0 +1,56 @@
+{
+  "id": "y12",
+  "trip": {
+    "distanceKm": 213,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "मैं इधर कट पे खड़ा हूँ। पाँच हज़ार में छोड़ दूँगा, एसी चलाओगे तो उसका हिसाब अलग रहेगा, कितनी देर चलाते हो उस पे है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5000
+        },
+        "confirmedTotal": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "I'm free after the airport pickup. I can do ₹4,880 with AC. That's the lot, no money on top.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4880
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 120,
+    "savesAtMost": null
+  }
+}

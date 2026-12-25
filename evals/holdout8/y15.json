@@ -1,0 +1,72 @@
+{
+  "id": "y15",
+  "trip": {
+    "distanceKm": 812,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹15,650 mein de raha hoon, bill pe GST jo aayega woh iske bahar hai. Usko chhod ke saara mera hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "extra_unstated"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "तीन दिन का ब्लॉक कर दूँ? सब चीज़ लगा के ₹16,550 में आपका काम हो जाएगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16550
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "gst"
+  }
+}

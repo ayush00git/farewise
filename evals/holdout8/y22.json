@@ -1,0 +1,87 @@
+{
+  "id": "y22",
+  "trip": {
+    "distanceKm": 865,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Main us area mein chalta hi rehta hoon. ₹17,250 ka poora sauda hai, saare bill main bharunga.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सोलह दो सौ, मतलब सोलह हज़ार दो सौ मेरा है। ड्राइवर का भत्ता छह सौ अलग से है। सिर्फ़ वही बाहर है, बाक़ी सारे खर्चे जोड़ दिए हैं मैंने।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 600,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "नहीं, रोज़ थोड़ी देना है। छह सौ एक बार देना उस पूरे टूर के लिए।",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 600,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 450,
+    "savesAtMost": 450
+  }
+}

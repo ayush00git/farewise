@@ -1,0 +1,86 @@
+{
+  "id": "y01",
+  "trip": {
+    "distanceKm": 244,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "जी बहनजी, बस अड्डे से लेना है ना? ड्रॉप का पूरा हिसाब ₹5,150 है, रास्ते के खर्च समेत।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5150
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Arey mujhe toh udhar se sawaari mil rahi hai. ₹17.50 har kilometre, minimum kuch nahi, sab kharche rate mein aa gaye.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 17.5
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Aapke bill mein bas idhar se udhar tak ka daalunga, lautne ka zero.",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": false
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 880,
+    "savesAtMost": 880
+  }
+}

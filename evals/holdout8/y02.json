@@ -1,0 +1,55 @@
+{
+  "id": "y02",
+  "trip": {
+    "distanceKm": 392,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Mera ₹8,950 padega. Haan jo bhi sightseeing ka aur raaste ka hai, uska bhi poora kharcha jod diya.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8950
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "ऊपर कैंची धाम तक भी जाना है? फिर गाड़ी के बयासी सौ, पहाड़ का चार्ज अलग लगता है वहाँ, वो पूछ के बताऊँगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8200
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "confirm_total"
+  }
+}

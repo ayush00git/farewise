@@ -1,0 +1,77 @@
+{
+  "id": "y08",
+  "trip": {
+    "distanceKm": 936,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "जी, लेने से छोड़ने तक चारों दिन का एक बिल बीस हज़ार तीन सौ है। इसमें आपसे किसी खर्च का पैसा अलग नहीं माँगेंगे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 20300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹19.80 a kilometre for that vehicle. The minimum? Two fifty, that's 250 km a day. All costs are in the rate.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 19.8
+        },
+        "minKm": {
+          "km": 250,
+          "per": "day"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 500,
+    "savesAtMost": 500
+  }
+}
