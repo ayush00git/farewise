@@ -1,0 +1,87 @@
+{
+  "id": "w02",
+  "trip": {
+    "distanceKm": 586,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Friday ki hai na booking, mera toh bhai terah hazaar teen sau hai, kuch bhi uske bahar ka nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Sir, eleven thousand eight fifty, uh, eleven thousand eight hundred and fifty. There’s driver allowance of six hundred eighty five on top, that’s the only extra.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11850
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 685,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Each day, sir. Yeah, each day the car is with you.",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 685,
+          "per": "day"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 80,
+    "savesAtMost": 80
+  }
+}

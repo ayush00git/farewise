@@ -1,0 +1,87 @@
+{
+  "id": "w13",
+  "trip": {
+    "distanceKm": 807,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Haan gadi khali hai abhi, unnis hazaar chaar sau pachaas mein sab ho jayega, extra ka tension nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 19450
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹18,700 के अलावा आपको भत्ता देना है ड्राइवर को, पाँच सौ पैंतालीस। नहीं और कोई मद नहीं है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18700
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 545,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "तीन दिन का इकट्ठा है जी, रोज़ का थोड़ी है।",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 545,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 205,
+    "savesAtMost": 205
+  }
+}

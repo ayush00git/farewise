@@ -1,0 +1,74 @@
+{
+  "id": "w22",
+  "trip": {
+    "distanceKm": 998,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "इक्कीस हज़ार आठ सौ पचास बोला था ना मैंने। वो फाइनल है, एक भी खर्चा बाहर का नहीं है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 21850
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Twenty thousand five hundred plus driver bata, that’s five hundred thirty five. Sorry what, yes, everything else is in the price.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 20500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 535,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "driverAllowance"
+  }
+}

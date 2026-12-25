@@ -1,0 +1,73 @@
+{
+  "id": "w15",
+  "trip": {
+    "distanceKm": 526,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "अच्छा घर से निकलना है, तो भाई ₹11,990 में पूरा ले लूँगा, इसके बाद कुछ देना ही नहीं है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11990
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "जी ग्यारह हज़ार एक सौ का पैकेज है हमारे यहाँ, पाँच सौ पंद्रह km तक सब ख़र्चा जुड़ा हुआ है। उससे ऊपर का जो चलेगा उसका किराया फिर जोड़ेंगे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11100,
+          "includedKm": 515
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "pricing"
+  }
+}

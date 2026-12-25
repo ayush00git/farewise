@@ -1,0 +1,85 @@
+{
+  "id": "w19",
+  "trip": {
+    "distanceKm": 555,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "बारह हज़ार नौ सौ नब्बे में मैंने आपका सारा लगाकर बता दिया है, अब इससे कम कैसे करूँ।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12990
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Sir 12150, uske baad bas do cheez dekh lena aap, toll aur parking dono apne paas se dene hain aapko.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12150
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Toll ka round trip ka ₹915 ban raha hai abhi.",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 915,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 75,
+    "savesAtMost": null
+  }
+}

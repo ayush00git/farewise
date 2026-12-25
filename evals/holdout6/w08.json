@@ -1,0 +1,75 @@
+{
+  "id": "w08",
+  "trip": {
+    "distanceKm": 763,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "ओ हो, आप जो कल दुकान पे मिले थे, हाँ पहचान गया। सब कुछ मिलाकर ₹16,480 जमा करवा देना वापसी पे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16480
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Fifteen thousand two fifty, plus night halt, uh five hundred eighty five per night. Otherwise it’s all covered.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "amount",
+          "amount": 585,
+          "per": "night"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 60,
+    "savesAtMost": 60
+  }
+}

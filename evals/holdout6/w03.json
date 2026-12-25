@@ -1,0 +1,73 @@
+{
+  "id": "w03",
+  "trip": {
+    "distanceKm": 835,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "टोल आपका, पार्किंग भी आपकी। और सब जोड़ दूँ तो, तो सत्रह हज़ार नौ सौ है मेरे को देना।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17900
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Aap ruko, diary mein dekh raha hoon. Haan 17290, saari cheez mila ke hi likha hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17290
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 610,
+    "savesAtMost": null
+  }
+}

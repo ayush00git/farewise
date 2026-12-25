@@ -1,0 +1,73 @@
+{
+  "id": "w24",
+  "trip": {
+    "distanceKm": 582,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "I’ll get the car washed and send it over. It’s twelve thousand six hundred and eighty, you won’t have to pay a thing over that.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12680
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Ertiga ka 15650 aur Dzire ka 12300 hai. Achha chhoti wali, haan toh Dzire bhej raha hoon, uske barah hazaar teen sau hain sab charge samet.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 380,
+    "savesAtMost": 380
+  }
+}

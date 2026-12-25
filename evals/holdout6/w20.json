@@ -1,0 +1,85 @@
+{
+  "id": "w20",
+  "trip": {
+    "distanceKm": 856,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "It was for this weekend, yeah? Fifteen thousand nine eighty for you with everything covered.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15980
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सोलह रुपये चालीस पैसे किलोमीटर, हाँ सोलह चालीस, उसी में सारे पैसे हो गए।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 16.4
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "minKm": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "जितना मीटर दिखाए बस उतना, मिनिमम वाला कोई हिसाब नहीं।",
+      "question": "minKm",
+      "expected": {
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 1941.6,
+    "savesAtMost": 1941.6
+  }
+}

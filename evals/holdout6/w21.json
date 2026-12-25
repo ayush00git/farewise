@@ -1,0 +1,73 @@
+{
+  "id": "w21",
+  "trip": {
+    "distanceKm": 283,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹5,930 लेना है कुल, हाँ उसी में सब है, आप तो बस टाइम कन्फर्म कर दो।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5930
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Ek minute ek minute, 6740 nahi, 6270, arre main ulta page dekh raha hoon. Aapka final paanch hazaar saat sau chaalis hai sab kuch mila ke.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5740
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 190,
+    "savesAtMost": 190
+  }
+}

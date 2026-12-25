@@ -1,0 +1,85 @@
+{
+  "id": "w04",
+  "trip": {
+    "distanceKm": 497,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "अच्छा वो, नौ हज़ार आठ सौ पचास का है जी, टोल छोड़ के सारा मेरा है। टोल आपको भरना है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9850
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "My guy will be at the hotel itself. Ten thousand four hundred, including all expenses, okay madam?",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Jaate aate ka, matlab poore ka saat sau dus rupaye.",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 710,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 160,
+    "savesAtMost": 160
+  }
+}

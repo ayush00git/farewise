@@ -1,0 +1,65 @@
+{
+  "id": "w23",
+  "trip": {
+    "distanceKm": 451,
+    "type": "one_way",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Raat wahin rukenge, achha, toh ₹13,350 pakka kar lo, uske baad aapka koi kharcha nahi.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13350
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "भाई साहब सुनो, मेरा ₹15.40/km लगेगा और लौटने में सवारी हो न हो, आना जाना दोनों का लगेगा। ड्राइवर का कवर है।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 15.4
+        },
+        "returnBilled": true,
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": "unknown",
+        "parking": "unknown",
+        "tolls": "unknown",
+        "stateTax": "unknown",
+        "minKm": "unknown",
+        "gst": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 540.8,
+    "savesAtMost": null
+  }
+}

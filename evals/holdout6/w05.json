@@ -1,0 +1,86 @@
+{
+  "id": "w05",
+  "trip": {
+    "distanceKm": 363,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "आठ हज़ार दो सौ पचास बस, इसके बाद मैं कोई पैसा नहीं माँगूँगा आपसे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Sorry bhai, network gaya tha. ₹16.80/km lagaunga, sab paid hai usmein. Poore trip ka minimum 290 km.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 16.8
+        },
+        "minKm": {
+          "km": 290,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "वो भी बिल होगा जी, खाली वापस तो लाना पड़ेगा ना।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": true
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 3946.8,
+    "savesAtMost": 3946.8
+  }
+}

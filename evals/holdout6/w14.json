@@ -1,0 +1,72 @@
+{
+  "id": "w14",
+  "trip": {
+    "distanceKm": 389,
+    "type": "round_trip",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Eight thousand seven hundred and ninety, that’s all in. Yes, yes, right up to the return drop.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8790
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Aath hazaar chaar sau saath. State tax reh gaya isme, wo trip ka teen sau tees aur, phir khatam, aur kuch nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8460
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "amount",
+          "amount": 330,
+          "per": "trip"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

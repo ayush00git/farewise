@@ -1,0 +1,83 @@
+{
+  "id": "w09",
+  "trip": {
+    "distanceKm": 224,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Aap ko agle chowk pe utarna hai, achha achha, toh 4650 pakdo sab mila ke.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "जी ₹13.90 एक किलोमीटर का, ऊपर नीचे का सब उसी में है। मिनिमम कुछ भी नहीं रखते हम।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 13.9
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "वापसी का, अरे उसका हिसाब अभी नहीं बता सकता मैं।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

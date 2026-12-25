@@ -1,0 +1,75 @@
+{
+  "id": "w06",
+  "trip": {
+    "distanceKm": 1268,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Twenty five four, sorry, twenty five thousand four hundred for the whole thing. You don’t pay anything else to the driver or on the way.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 25400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "वो बड़ी डिक्की वाली है ना, ₹24,300 में बारह सौ पचास किलोमीटर तक पैकेज है। उसी में सब है। आगे अगर चलती है तो छत्तीस रुपये हर किलोमीटर के।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 24300,
+          "includedKm": 1250,
+          "extraPerKm": 36
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 452,
+    "savesAtMost": 452
+  }
+}

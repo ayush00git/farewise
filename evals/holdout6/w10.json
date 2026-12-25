@@ -1,0 +1,73 @@
+{
+  "id": "w10",
+  "trip": {
+    "distanceKm": 607,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "With everything put in, sir, just under fifteen, fourteen thousand nine hundred ninety. No extras at all.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14990
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "हाँ जी लिखिए, चौदह हज़ार दो सौ अस्सी, जो ड्राइवर का है और टोल है वो दोनों डाल दिए।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14280
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "nightCharge": "unknown",
+        "stateTax": "unknown",
+        "parking": "unknown",
+        "gst": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Haan utna hi final karo, aur kuch na lena hai.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 14280
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 710,
+    "savesAtMost": 710
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "w12",
+  "trip": {
+    "distanceKm": 216,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Madam I’m just outside the terminal, yeah, five thousand three twenty is all you’ll need to pay, taxes and everything.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5320
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "वो, चार हज़ार सात सौ साठ कैश का रेट है। आपको पक्का बिल चाहिए तो जीएसटी ऊपर से है। अच्छा बिल चाहिए, तो फिर बस वही अलग, बाकी कुछ नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4760
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "extra_unstated"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "gst"
+  }
+}

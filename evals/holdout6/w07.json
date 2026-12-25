@@ -1,0 +1,72 @@
+{
+  "id": "w07",
+  "trip": {
+    "distanceKm": 478,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "गाड़ी दरवाज़े पे मिलेगी, जी वहीं। ग्यारह हज़ार तीन सौ कहा था, उसी में आपका हर खर्चा आ गया।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11300
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Toll aur parking, haan vo jod ke ₹10,480.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10480
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": "unknown",
+        "stateTax": "unknown",
+        "gst": "unknown",
+        "driverAllowance": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Nahi yaar, itne mein kahan poora hoga.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "what_extra"
+  }
+}

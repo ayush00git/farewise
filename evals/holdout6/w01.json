@@ -1,0 +1,86 @@
+{
+  "id": "w01",
+  "trip": {
+    "distanceKm": 306,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "हाँ भाई, लोकेशन आ गई। छह हज़ार चार सौ पचास, उसमें आपका पूरा खर्च बैठ गया।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6450
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "एक मिनट, गाड़ी साइड लगा लूँ। हाँ बोलिए, रेट अपना ₹14.90 किलोमीटर है, मिनिमम नहीं है। सारे खर्चे इसी में निकलेंगे।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 14.9
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Naa naa, lautne ka aap se nahi lunga.",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": false
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 1890.6,
+    "savesAtMost": 1890.6
+  }
+}

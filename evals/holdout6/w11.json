@@ -1,0 +1,77 @@
+{
+  "id": "w11",
+  "trip": {
+    "distanceKm": 693,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹14,490 में क्या क्या है, अरे उसमें तो सब है, सब है सर।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14490
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Chale kam ya zyada, roz minimum do sau paintis kilometre likhenge. Rate hai ₹18.90/km, aur aapka saara kharcha usi rate mein ho jaata hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 18.9
+        },
+        "minKm": {
+          "km": 235,
+          "per": "day"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 1165.5,
+    "savesAtMost": 1165.5
+  }
+}

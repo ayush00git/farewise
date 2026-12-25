@@ -1,0 +1,77 @@
+{
+  "id": "w18",
+  "trip": {
+    "distanceKm": 323,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Sir hello, can you hear me now? Five thousand nine hundred and twenty rupees, all charges taken care of.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5920
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Haan bolo, haan ab sun raha hoon. Bina minimum ke ₹15.80 kilometre, poora kharcha isi mein aa raha hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 15.8
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "returnBilled"
+  }
+}
