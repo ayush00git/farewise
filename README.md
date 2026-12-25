@@ -42,7 +42,7 @@ npm run eval:audio       # macOS only: speaks the test quotes, clean and as nois
 npm run eval             # runs written and spoken quotes through the live Sarvam API
 ```
 
-`npm test` includes a stress test: thousands of random half-known quotes, each completed in many possible ways and priced by a second, separately written calculator. No completed bill may ever overturn a winner Farewise has named.
+`npm test` includes a stress test: thousands of random half-known quotes, each completed in many possible ways and priced by a second, separately written calculator. No completed bill may ever overturn a winner Farewise has named. It also replays the conversations in `tests/integration/replies.test.ts`, each of which once ended in a wrong or unproven winner.
 
 ## How accurate is it?
 
@@ -56,16 +56,18 @@ Measured on 25 December 2026 against the live Sarvam API.
 | Second 24 | 15 of 24 | 1 |
 | Third 24 | 15 of 24 | 0 |
 | Fourth 24 | 14 of 24 | 1 |
+| Fifth 24 | 14 of 24 | 0 |
 
-Each set was written after the mistakes in the one before it were fixed. New phrasings still catch it out, so expect it to miss some terms in a real call. Of the 28 misses since the first set, 26 only cost an extra question. The other two named the wrong driver. The latest was a "lump sum for all three days" read as a daily charge.
+Each set was written after the mistakes in the one before it were fixed. New phrasings still catch it out, so expect it to miss some terms in a real call. Of the 38 misses since the first set, 36 did not name a wrong winner: Farewise asked something it should already have known. The other two named the wrong driver. The latest was a "lump sum for all three days" read as a daily charge.
 
 **Checks that nothing broke: these were used to find and fix mistakes, so they say little about new conversations**
 
 | Test set | Right | Wrong winner named |
 |---|---|---|
-| The same 96 conversations after fixes | 96 of 96 | 0 |
+| The same 120 conversations after fixes | 118 of 120 | 0 |
 | 46 conversations used during development | 46 of 46 | 0 |
 | 30 short replies | 30 of 30 | 0 |
+| 50 "who pays for this?" questions | 48 of 50 | 0 |
 | 12 spoken quotes, each clean and as noisy phone audio | 24 of 24 | 0 |
 
 The spoken quotes use macOS voices, not real drivers.
