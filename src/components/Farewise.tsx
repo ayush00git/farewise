@@ -13,7 +13,8 @@ import { useRecorder } from './useRecorder';
 const QUOTES: QuoteId[] = ['A', 'B'];
 
 /** Things a visitor can say next, so nobody faces a blank microphone. */
-function samples(prompt: { kind: string; question?: string }): string[] {
+function samples(prompt: { kind: string; quote?: QuoteId; question?: string }): string[] {
+  if (prompt.kind === 'need_price' && prompt.quote === 'A') return ['Saadhe aath hazaar, sab kuch included, koi extra nahi'];
   if (prompt.kind === 'need_price')
     return ['₹18 per km, toll driver sab kuch included, koi minimum nahi', '₹14/km, driver ka 500 alag se, toll extra', '₹9,000 total, parking alag'];
   if (prompt.kind === 'ask' && prompt.question === 'returnBilled') return ['Sirf jaane ka', 'Aana-jaana dono ka lagega'];
@@ -47,7 +48,7 @@ export function Farewise() {
   const { prompt } = f;
 
   const line =
-    prompt.kind === 'need_price' ? (prompt.quote === 'A' ? s.startA : f.sample ? s.startB : show(prompt, f.lang)) : show(prompt, f.lang);
+    prompt.kind === 'need_price' && prompt.quote === 'A' ? s.startA : show(prompt, f.lang);
   const offer = f.offer && show(f.offer, f.lang);
 
   const send = (text: string) => {
@@ -222,7 +223,6 @@ export function Farewise() {
               key={id}
               id={id}
               terms={f.quotes[id]}
-              sample={id === 'A' && f.sample}
               disabled={busy}
               lang={f.lang}
               clips={f.clips}

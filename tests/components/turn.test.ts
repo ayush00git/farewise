@@ -80,9 +80,9 @@ describe('changing the trip', () => {
     expect(verdict(editTrip(settled(), longer)).kind).toBe('need_price');
   });
 
-  it('keeps the example quote, and a price per km', () => {
-    const t = editTrip(newTalk(trip, { A: quote(flat(8500), ...allIn), B: quote(perKm(18), ...allIn) }, true), longer);
-    expect(t.quotes.A.pricing.status).toBe('known');
+  it('forgets a flat price for the old trip, and keeps a price per km', () => {
+    const t = editTrip(newTalk(trip, { A: quote(flat(8500), ...allIn), B: quote(perKm(18), ...allIn) }), longer);
+    expect(t.quotes.A.pricing.status).toBe('unknown');
     expect(t.quotes.B.pricing).toMatchObject({ value: { kind: 'per_km', rate: 18 } });
   });
 
@@ -106,9 +106,8 @@ describe('changing the trip', () => {
 });
 
 describe('unclear answers', () => {
-  it('leaves the example quote alone when Driver A says nothing useful', () => {
-    const t = takeTurn(newTalk(trip, { A: quote(flat(8500), ...allIn), B: emptyTerms() }, true), 'A', said('t1', 'hello'), answer([], [], true));
-    expect(t.sample).toBe(true);
+  it('leaves a quote alone when its driver says nothing useful', () => {
+    const t = takeTurn(newTalk(trip, { A: quote(flat(8500), ...allIn), B: emptyTerms() }), 'A', said('t1', 'hello'), answer([], [], true));
     expect(t.quotes.A.pricing.status).toBe('known');
   });
 
@@ -221,4 +220,11 @@ it('never loops or names a loser, whatever order things happen in', () => {
     }
     expect(openQuestion(t)).toBeUndefined();
   }
+});
+
+it('starts with nobody\'s price, and asks Driver A and then Driver B', () => {
+  let t = newTalk(trip, { A: emptyTerms(), B: emptyTerms() });
+  expect(promptFor(t)).toMatchObject({ kind: 'need_price', quote: 'A' });
+  t = takeTurn(t, 'A', said('t1'), answer([flat(8500), ...allIn]));
+  expect(promptFor(t)).toMatchObject({ kind: 'need_price', quote: 'B' });
 });

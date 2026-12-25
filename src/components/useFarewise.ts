@@ -1,26 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Field, Lang, ListenResponse, QuoteId, QuoteTerms, Sayable, Trip, UnderstandRequest, UnderstandResponse } from '@/contract';
-import { applyPatch, counterOffer, emptyTerms, priceRange } from '@/engine';
+import type { Field, Lang, ListenResponse, QuoteId, Sayable, Trip, UnderstandRequest, UnderstandResponse } from '@/contract';
+import { counterOffer, emptyTerms, priceRange } from '@/engine';
 import { say } from '@/phrases';
 import type { ErrorCode } from './strings';
-import { CHARGES, editTrip, heardNothing, newTalk, openQuestion, promptFor, removeTerms, takeTurn } from './turn';
+import { editTrip, heardNothing, newTalk, openQuestion, promptFor, removeTerms, takeTurn } from './turn';
 
 export type Phase = 'idle' | 'listening' | 'thinking';
 
 const TRIP: Trip = { distanceKm: 350, type: 'one_way', days: 1, nights: 0 };
-const SAMPLE_TEXT = 'साढ़े आठ हज़ार, सब कुछ included, कोई extra नहीं';
 
-/** Driver A starts filled in so a visitor can go straight to playing Driver B. */
-function sampleQuote(): QuoteTerms {
-  const included = CHARGES.map((field) => ({ field, value: { kind: 'included' as const }, evidenceText: 'सब कुछ included' }));
-  return applyPatch(
-    emptyTerms(),
-    [{ field: 'pricing', value: { kind: 'flat', amount: 8500 }, evidenceText: 'साढ़े आठ हज़ार' }, ...included],
-    { turnId: 'sample', text: SAMPLE_TEXT },
-  );
-}
-
-const fresh = () => newTalk(TRIP, { A: sampleQuote(), B: emptyTerms() }, true);
+const fresh = () => newTalk(TRIP, { A: emptyTerms(), B: emptyTerms() });
 
 class ApiError extends Error {
   constructor(readonly code: ErrorCode) {

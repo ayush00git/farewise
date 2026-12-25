@@ -11,7 +11,6 @@ const en = {
   noPrice: 'No price yet',
   orMore: 'or more',
   startA: 'What did Driver A quote?',
-  startB: 'You are Driver B. Quote a price for this trip, in your own words.',
   speak: 'Speak',
   stop: 'Stop',
   listening: 'Writing down what you said…',
@@ -35,7 +34,6 @@ const en = {
   offer: 'Send this to the driver',
   copy: 'Copy',
   copied: 'Copied',
-  sampleQuote: 'Sample quote',
   errors: {
     mic: 'The microphone is blocked. Allow it in your browser, or type the quote.',
     too_long: 'That is too long. Keep it under 30 seconds.',
@@ -82,7 +80,6 @@ const hi: Strings = {
   noPrice: 'अभी दाम नहीं बताया',
   orMore: 'या ज़्यादा',
   startA: 'Driver A ने क्या दाम बताया?',
-  startB: 'आप Driver B हैं। इस trip का दाम अपने शब्दों में बताइए।',
   speak: 'बोलिए',
   stop: 'रोकिए',
   listening: 'आपकी बात लिख रहे हैं…',
@@ -106,7 +103,6 @@ const hi: Strings = {
   offer: 'Driver को यह भेजिए',
   copy: 'Copy',
   copied: 'Copy हो गया',
-  sampleQuote: 'नमूना quote',
   errors: {
     mic: 'Microphone बंद है। Browser में चालू कीजिए, या लिखकर बताइए।',
     too_long: 'यह बहुत लंबा है। 30 second से कम रखिए।',

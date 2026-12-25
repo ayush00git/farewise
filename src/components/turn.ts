@@ -16,8 +16,6 @@ export interface Talk {
   reprompt: Reprompt | null;
   /** How often each open question has gone unanswered, by driver and question. */
   misses: Record<string, number>;
-  /** Driver A is still the example quote. */
-  sample: boolean;
 }
 
 export interface Pending {
@@ -39,8 +37,8 @@ const SAYS_NO = /(?:^|[\s,.।])(?:nahi+n?|nai|no|nope|not|wrong|galat|नही
 const UNKNOWN = { status: 'unknown' } as const;
 const clear = (field: Field) => ({ field, clear: true, evidenceText: '' }) as TermPatch;
 
-export function newTalk(trip: Trip, quotes: Talk['quotes'], sample = false): Talk {
-  return { trip, quotes, asked: [], pending: [], reprompt: null, misses: {}, sample };
+export function newTalk(trip: Trip, quotes: Talk['quotes']): Talk {
+  return { trip, quotes, asked: [], pending: [], reprompt: null, misses: {} };
 }
 
 export const verdict = (t: Talk): Decision => decide(t.trip, t.quotes.A, t.quotes.B, t.asked);
@@ -63,7 +61,6 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
   const { patches, checks, offTopic } = answer;
   const learned = patches.length > 0 || checks.length > 0;
   const touched = new Set<Field>([...patches, ...checks].map((x) => x.field));
-  const replacesSample = t.sample && quote === 'A' && learned;
   const own = t.pending.filter((p) => p.check.quote === quote);
 
   // The odd figure this driver was just asked to confirm.
@@ -72,7 +69,7 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
   const confirmed = patches.some(isYes);
   const rejected = settling !== undefined && !confirmed && (touched.has(settling.check.field) || SAYS_NO.test(said.text));
 
-  let base = replacesSample ? emptyTerms() : t.quotes[quote];
+  let base = t.quotes[quote];
   for (const { check, before } of own) {
     // A correction builds on the term as it stood before the odd figure, so a package keeps its limits.
     const corrected = [...patches.filter((p) => 'value' in p && !isYes(p)), ...checks].some((x) => x.field === check.field);
@@ -108,7 +105,6 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
   return {
     ...t,
     quotes: { ...t.quotes, [quote]: terms },
-    sample: t.sample && !replacesSample,
     asked,
     pending: [...t.pending.filter((p) => (p === settling ? !confirmed && !dropped : p.check.quote !== quote || !touched.has(p.check.field))), ...held],
     reprompt: retry && offTopic ? { kind: 'reprompt', quote, reason: 'off_topic' } : null,
@@ -119,10 +115,10 @@ export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: Understand
 /** Answers given for the old trip may not settle the new one, so questions may be asked again. */
 export function editTrip(t: Talk, trip: Trip): Talk {
   const quotes = {
-    A: t.sample ? t.quotes.A : requote(t, 'A', trip),
+    A: requote(t, 'A', trip),
     B: requote(t, 'B', trip),
   };
-  return { ...newTalk(trip, quotes, t.sample) };
+  return newTalk(trip, quotes);
 }
 
 /** What a quote still tells us once the trip has changed. */

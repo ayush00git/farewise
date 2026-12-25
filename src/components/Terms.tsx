@@ -4,7 +4,6 @@ import { describe, FIELDS, STRINGS } from './strings';
 interface Props {
   id: QuoteId;
   terms: QuoteTerms;
-  sample: boolean;
   disabled: boolean;
   lang: Lang;
   clips: Record<string, string>;
@@ -13,7 +12,7 @@ interface Props {
 }
 
 /** Every term beside the driver's own words, so nothing has to be taken on trust. */
-export function Terms({ id, terms, sample, disabled, lang, clips, onPlay, onRemove }: Props) {
+export function Terms({ id, terms, disabled, lang, clips, onPlay, onRemove }: Props) {
   const s = STRINGS[lang];
   const flat = terms.pricing.status === 'known' && terms.pricing.value.kind === 'flat';
   const shown = FIELDS.filter((f) => {
@@ -33,7 +32,6 @@ export function Terms({ id, terms, sample, disabled, lang, clips, onPlay, onRemo
     <section aria-label={`${s.driver} ${id}`}>
       <h3 className="border-b border-ink pb-2 text-lg font-semibold">
         {s.driver} {id}
-        {sample && <span className="ml-2 text-base font-normal text-muted">{s.sampleQuote}</span>}
       </h3>
       <dl>
         {rows.map(({ fields }) => {
@@ -55,11 +53,9 @@ export function Terms({ id, terms, sample, disabled, lang, clips, onPlay, onRemo
                         {s.heard}
                       </button>
                     )}
-                    {!sample && (
-                      <button disabled={disabled} className="underline underline-offset-2" onClick={() => onRemove(fields)}>
-                        {f === 'pricing' ? s.clearQuote : s.remove}
-                      </button>
-                    )}
+                    <button disabled={disabled} className="underline underline-offset-2" onClick={() => onRemove(fields)}>
+                      {f === 'pricing' ? s.clearQuote : s.remove}
+                    </button>
                   </span>
                 )}
               </dd>
