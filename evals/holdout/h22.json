@@ -1,0 +1,94 @@
+{
+  "id": "h22",
+  "trip": {
+    "distanceKm": 510,
+    "days": 2,
+    "nights": 1,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹10,000 for the whole booking with everything covered.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹9,200 ka package hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9200
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "It would be nice if it did! No, that only covers the car.",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": "unknown",
+        "tolls": "unknown",
+        "parking": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Toll is ₹550 for the trip, parking ₹300 for the whole trip. The rest is included.",
+      "question": "what_extra",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 550,
+          "per": "trip"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "amount",
+          "amount": 300,
+          "per": "trip"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 50,
+    "savesAtMost": 50
+  }
+}

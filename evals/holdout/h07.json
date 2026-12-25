@@ -1,0 +1,51 @@
+{
+  "id": "h07",
+  "trip": {
+    "distanceKm": 410,
+    "days": 2,
+    "nights": 1,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹8,800 में सब कुछ, जी।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Oh sure, I drive for free and the toll people give us money too! Seriously though, I still have to get you a rate.",
+      "expected": {
+        "pricing": "unknown",
+        "tolls": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "need_price",
+    "quote": "B"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "h20",
+  "trip": {
+    "distanceKm": 830,
+    "days": 4,
+    "nights": 3,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "चार दिन का किराया ₹17,250 होगा, सब कुछ मिलाकर।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 17250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹16 per km with a 950 km minimum for the entire trip. ₹1.50 per km extra for state tax. Everything else included.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 16
+        },
+        "minKm": {
+          "km": 950,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "amount",
+          "amount": 1.5,
+          "per": "km"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 625,
+    "savesAtMost": 625
+  }
+}

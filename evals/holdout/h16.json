@@ -1,0 +1,63 @@
+{
+  "id": "h16",
+  "trip": {
+    "distanceKm": 680,
+    "days": 3,
+    "nights": 2,
+    "type": "one_way"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Flat ₹15,000. We cover everything.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "जी मैं ही चलूँगा, कोई दिक्कत नहीं है। रेट ₹14/km होगा।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 14
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "अपना तो अप डाउन ही रहता है साहब, वापसी का भी पूरा लगेगा।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": true
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 4040,
+    "savesAtMost": null
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "h11",
+  "trip": {
+    "distanceKm": 560,
+    "days": 2,
+    "nights": 1,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Twelve thousand all inclusive.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Sir, ₹9,900 up to 500 kilometres, and then ₹21 for every additional kilometre. I have included everything else.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9900,
+          "includedKm": 500,
+          "extraPerKm": 21
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 840,
+    "savesAtMost": 840
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "h08",
+  "trip": {
+    "distanceKm": 590,
+    "days": 3,
+    "nights": 2,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "All costs covered in the 13,500 package.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Two options, sir. Sedan for ₹11,800 or the bigger car for ₹15,600, both all inclusive. Which one are you looking for?",
+      "expected": {
+        "pricing": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "need_price",
+    "quote": "B"
+  }
+}

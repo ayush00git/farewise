@@ -1,0 +1,82 @@
+{
+  "id": "h04",
+  "trip": {
+    "distanceKm": 475,
+    "days": 2,
+    "nights": 1,
+    "type": "one_way"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "दो दिन के पैकेज का ₹9,800, सब कुछ मिलाकर।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Drop ka ₹15/km hai. Minimum nahi rakhte hum, sab kuch covered hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 15
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "अरे गाड़ी पहले बुक तो करिए। वापसी का हिसाब बाद में बताएँगे।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

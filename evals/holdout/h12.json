@@ -1,0 +1,67 @@
+{
+  "id": "h12",
+  "trip": {
+    "distanceKm": 760,
+    "days": 3,
+    "nights": 2,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "मैडम, 800 किलोमीटर तक का पैकेज ₹15,700 का है। सब कुछ शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15700,
+          "includedKm": 800
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹14,000 for all three days plus parking and toll at actuals. State tax and GST included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14000
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "tolls"
+  }
+}

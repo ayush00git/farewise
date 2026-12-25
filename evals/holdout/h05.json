@@ -1,0 +1,83 @@
+{
+  "id": "h05",
+  "trip": {
+    "distanceKm": 705,
+    "days": 3,
+    "nights": 2,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "No hidden charges. Total for this booking including everything is ₹14,600.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Ji, gaadi ka rate fixed hai. 13200 poori trip ka.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13200
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Yes yes, absolutely, just add 650 per day for the driver on top. Everything else is included.",
+      "question": "confirm_total",
+      "expected": {
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 650,
+          "per": "day"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 550,
+    "savesAtMost": 550
+  }
+}

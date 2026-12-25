@@ -1,0 +1,85 @@
+{
+  "id": "h15",
+  "trip": {
+    "distanceKm": 395,
+    "days": 2,
+    "nights": 1,
+    "type": "one_way"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹22/km for the actual distance, no minimum. Everything included.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 22
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹11,400. Fixed drop charge with everything included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "पहले तो दोनों तरफ़ का लेते थे। आपके लिए सिर्फ़ जाने का लेंगे।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": false
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 2710,
+    "savesAtMost": 2710
+  }
+}

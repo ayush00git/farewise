@@ -1,0 +1,65 @@
+{
+  "id": "h06",
+  "trip": {
+    "distanceKm": 840,
+    "days": 4,
+    "nights": 3,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "पूरी गाड़ी के ₹18,000 हैं। होटल की बुकिंग आप देख लीजिए।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18000
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "My final lump sum is 19000. Nothing extra.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 19000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "हाँ जी, बस पार्किंग अपनी तरफ़ से दे दीजिएगा।",
+      "question": "confirm_total",
+      "expected": {
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "confirmedTotal": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "parking"
+  }
+}

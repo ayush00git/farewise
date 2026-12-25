@@ -1,0 +1,84 @@
+{
+  "id": "h14",
+  "trip": {
+    "distanceKm": 470,
+    "days": 3,
+    "nights": 2,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹10,500, all charges included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Nine thousand for three days, everything except the driver allowance. Add five hundred for him.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 500,
+          "per": "unclear"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "रोज़ का है जी। छुट्टी वाले दिन भी देना पड़ता है।",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 500,
+          "per": "day"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

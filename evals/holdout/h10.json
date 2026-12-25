@@ -1,0 +1,77 @@
+{
+  "id": "h10",
+  "trip": {
+    "distanceKm": 980,
+    "days": 4,
+    "nights": 3,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "All four days together, twenty one thousand rupees, all inclusive.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 21000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "पूरी ट्रिप का ₹18,500। रोज़ ड्राइवर का भत्ता ₹600 और हर रात का ₹400 अलग। बाकी सब कुछ शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 18500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 600,
+          "per": "day"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "amount",
+          "amount": 400,
+          "per": "night"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 1100,
+    "savesAtMost": 1100
+  }
+}

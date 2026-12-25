@@ -1,0 +1,87 @@
+{
+  "id": "h13",
+  "trip": {
+    "distanceKm": 520,
+    "days": 2,
+    "nights": 1,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹10,200 फाइनल। सब कुछ मिलाकर ही बोल रहा हूँ।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Gadi 9500 ki hai, baaki sab kuch included hai, bas driver ke 450 upar se.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 450,
+          "per": "unclear"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "No no, only once for the entire trip, not every day.",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 450,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 250,
+    "savesAtMost": 250
+  }
+}

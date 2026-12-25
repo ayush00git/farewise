@@ -1,0 +1,70 @@
+{
+  "id": "h03",
+  "trip": {
+    "distanceKm": 530,
+    "days": 2,
+    "nights": 1,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Hello sir. Our office is closed tomorrow but we can leave tonight. You can keep your bags in the car. It will be nine thousand five hundred for everything, no extra charges.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "पहले दस हज़ार बोले थे। अभी बात हुई है, नौ हज़ार पाँच सौ में सब कुछ कर देंगे।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9500
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

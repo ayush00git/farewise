@@ -1,0 +1,63 @@
+{
+  "id": "h21",
+  "trip": {
+    "distanceKm": 605,
+    "days": 3,
+    "nights": 2,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "नमस्ते, गाड़ी तो मिल जाएगी। पूरी ट्रिप का पैकेज ₹12,700 है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12700
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹13,100 including everything.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13100
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "हाँ, बिलकुल। उतने में ही कर देंगे, एक पैसा भी ऊपर नहीं लगेगा।",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 12700
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 400,
+    "savesAtMost": 400
+  }
+}

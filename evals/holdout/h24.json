@@ -1,0 +1,84 @@
+{
+  "id": "h24",
+  "trip": {
+    "distanceKm": 1150,
+    "days": 4,
+    "nights": 3,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Hello, good afternoon. We will send the car to the airport. It is a flat ₹23,000 for your family, up to 1,000 km including everything. Extra distance charged separately.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 23000,
+          "includedKm": 1000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "पूरे चार दिन का ₹26,000, सब कुछ शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 26000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Right, let me read the package again. It is ₹23,000 for the first 1,000 km, then ₹20/km above that.",
+      "question": "pricing",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 23000,
+          "includedKm": 1000,
+          "extraPerKm": 20
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

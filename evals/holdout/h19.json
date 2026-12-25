@@ -1,0 +1,78 @@
+{
+  "id": "h19",
+  "trip": {
+    "distanceKm": 665,
+    "days": 3,
+    "nights": 2,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Base is 11900, no minimum or anything like that, and I will pay all the extras. 11900 all inclusive.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11900
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹10,800 flat. Parking is included but toll is not. All other charges are included.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10800
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "I don’t have the toll slips with me. Let us settle that after the journey.",
+      "question": "tolls",
+      "expected": {
+        "tolls": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

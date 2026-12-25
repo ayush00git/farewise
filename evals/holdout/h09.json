@@ -1,0 +1,63 @@
+{
+  "id": "h09",
+  "trip": {
+    "distanceKm": 615,
+    "days": 3,
+    "nights": 2,
+    "type": "round_trip"
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Hello ji, meri white car service mein hai, doosri bhej dunga. Rate 12400 rahega. Isme driver bhatta aur toll aa gaya.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12400
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": "unknown",
+        "gst": "unknown",
+        "stateTax": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹13,000 total, it includes everything.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13000
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "A",
+    "question": "confirm_total"
+  }
+}
