@@ -1,7 +1,7 @@
 import { SarvamAIClient } from 'sarvamai';
 import type { Lang, ListenResponse } from '@/contract';
 import { LABEL_PROMPT, LABELS, TERMS_SCHEMA, type LabelledTerm } from './labels';
-import { readVerdicts, SECOND_LOOK_PROMPT, SECOND_LOOK_SCHEMA, type Item, type Verdicts } from './second-look';
+import { SECOND_LOOK_PROMPT, SECOND_LOOK_SCHEMA, type Item } from './second-look';
 
 let shared: SarvamAIClient | undefined;
 
@@ -63,10 +63,10 @@ export async function label(message: string, question: string | null): Promise<L
   return terms.filter(isLabelledTerm);
 }
 
-/** Asks who pays for the charges our own rules could not settle. */
-export async function lookAgain(message: string, question: string | null, items: Item[]): Promise<Verdicts> {
+/** Asks who pays for the charges our own rules could not settle. The answers are checked in second-look.ts. */
+export async function lookAgain(message: string, question: string | null, items: Item[]): Promise<unknown> {
   const { answers } = await ask(SECOND_LOOK_PROMPT, `${inContext(message, question)}\nItems: ${items.join(', ')}`, 'answers', SECOND_LOOK_SCHEMA);
-  return readVerdicts(message, items, answers);
+  return answers;
 }
 
 function isLabelledTerm(t: unknown): t is LabelledTerm {

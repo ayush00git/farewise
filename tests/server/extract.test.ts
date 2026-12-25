@@ -18,13 +18,13 @@ describe('evidence', () => {
     expect(values(r.patches)).toEqual({ pricing: { kind: 'per_km', rate: 18 } });
   });
 
-  it('drops a figure the driver did not say', () => {
-    expect(run('₹18/km', [t('₹18/km', 'rate_per_km', 8, 'km')]).patches).toEqual([]);
+  it('drops a figure the driver did not say, and any older price with it', () => {
+    expect(values(run('₹18/km', [t('₹18/km', 'rate_per_km', 8, 'km')]).patches)).toEqual({ pricing: 'clear' });
   });
 
   it('accepts a figure said in words', () => {
     expect(values(run('Sixty rupees per kilometre', [t('Sixty rupees per kilometre', 'rate_per_km', 60, 'km')]).patches)).toEqual({ pricing: { kind: 'per_km', rate: 60 } });
-    expect(run('Sixty rupees per kilometre', [t('Sixty rupees per kilometre', 'rate_per_km', 16, 'km')]).patches).toEqual([]);
+    expect(values(run('Sixty rupees per kilometre', [t('Sixty rupees per kilometre', 'rate_per_km', 16, 'km')]).patches)).toEqual({ pricing: 'clear' });
   });
 
   it('ignores a figure taken back in the next word', () => {
@@ -198,7 +198,7 @@ describe('a price and "everything included" in one breath', () => {
 
   it('uses neither of two prices offered as a choice', () => {
     const r = run('Sedan 11,800 or the bigger car 15,600', [t('Sedan 11,800', 'flat_price', 11800), t('bigger car 15,600', 'flat_price', 15600)]);
-    expect(values(r.patches)).toEqual({});
+    expect(values(r.patches)).toEqual({ pricing: 'clear' });
   });
 });
 
@@ -380,6 +380,7 @@ it.each([
   ['बाईस रुपये पचास पैसे किलोमीटर', [22.5]],
   ['nau hazaar paanch sau assi mein', [9580]],
   ['four hundred and eighty five a night', [485]],
+  ['twelve thousand eight fifty', [12850]],
   ['two hundred and fifty, five people', [250, 5]],
   ['chaar sau bees rupaye', [420]],
   ['saat hazaar chaar sau pachhattar', [7475]],

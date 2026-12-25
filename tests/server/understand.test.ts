@@ -10,7 +10,7 @@ const kinds = (patches: TermPatch[]) => Object.fromEntries(patches.map((p) => [p
 async function hear(text: string, terms: LabelledTerm[], verdicts: Verdicts | Error = {}) {
   const lookAgain = vi.fn(async () => {
     if (verdicts instanceof Error) throw verdicts;
-    return verdicts;
+    return Object.entries(verdicts).map(([item, answer]) => ({ item, words: text, answer }));
   });
   const result = await understand({ quote: 'B', text }, { label: async () => terms, lookAgain });
   return { ...result, lookAgain };
@@ -51,6 +51,31 @@ describe('proof for "included"', () => {
     ['a bare price', 'Paanch sau, poori trip ka', 'Paanch sau, poori trip ka'],
     ['words he never said', '₹9,000 lagega', 'sab kuch included'],
     ['no words at all', '₹9,000 lagega', ''],
+    ['a figure of speech', 'Full trip ka 8000, all in all achhi deal hai', 'all in all achhi deal hai'],
     ['the customer paying', 'Baaki sab aapka', 'Baaki sab aapka'],
   ])('does not accept %s', (_, message, words) => expect(read(message, words)).toBe('not_said'));
+});
+
+describe('"sab" beside named charges', () => {
+  const bold: Verdicts = { everything_else: 'included' };
+  it.each([
+    ['7200 flat, toll aur driver sab mila ke.', [t('7200 flat', 'flat_price', 7200), t('toll aur driver sab mila ke', 'everything_included')]],
+    ['₹7,400 में टोल और ड्राइवर सब मिला के।', [t('₹7,400 में', 'flat_price', 7400), t('टोल और ड्राइवर सब मिला के', 'everything_included')]],
+    ['Toll aur driver, sab mila ke 7400', [t('sab mila ke 7400', 'flat_price', 7400), t('Toll', 'toll_included'), t('driver', 'driver_allowance_included')]],
+  ])('"%s" covers only those, even if the model says otherwise', async (text, terms) => {
+    const got = kinds((await hear(text, terms, { ...bold, toll: 'included', driver_allowance: 'included' })).patches);
+    expect(got.gst).toBeUndefined();
+    expect(got.parking).toBeUndefined();
+  });
+
+  it('covers everything when the model missed "sab mila ke" beside the price', async () => {
+    const got = await hear('Saara mila ke 24500 laga lo', [t('24500', 'flat_price', 24500)], bold);
+    expect(kinds(got.patches)).toMatchObject({ pricing: 'flat', gst: 'included', tolls: 'included' });
+  });
+
+  it('knows "uske baad kuch nahi" without asking', async () => {
+    const r = await hear('17100, night ka 565 har raat ka. Bas, uske baad kuch nahi.', [t('17100', 'flat_price', 17100), t('night ka 565 har raat ka', 'night_charge_extra_amount', 565)]);
+    expect(kinds(r.patches)).toMatchObject({ nightCharge: 'amount', tolls: 'included' });
+    expect(r.lookAgain).not.toHaveBeenCalled();
+  });
 });

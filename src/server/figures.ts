@@ -116,6 +116,12 @@ export function figuresIn(text: string): number[] {
       shift = SHIFTS.get(token)!;
     } else if (unit !== undefined) {
       // "Twenty five" joins up; "16 300" and "sixteen three" are two figures.
+      // "Twelve thousand eight fifty" is 12,850.
+      if (digits === undefined && last === 1000 && part !== null && part >= 1 && part < 10 && Number.isInteger(part) && unit >= 10 && unit < 100) {
+        part = part * 100 + unit;
+        openTens = unit >= 20 && unit % 10 === 0;
+        continue;
+      }
       const joins = digits === undefined && part !== null && part >= 20 && part < 100 && part % 10 === 0 && unit > 0 && unit < 10;
       if (joins) part = part! + unit;
       else {

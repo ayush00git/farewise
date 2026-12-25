@@ -8,6 +8,6 @@ export const POST = route(async (req) => {
   const text = body.text.trim();
   if (!text) throw new BadRequest('no_text');
   if (text.length > 800) throw new BadRequest('too_long', 413);
-  const { patches, checks, offTopic } = await understand({ ...body, text });
-  return Response.json({ patches, checks, offTopic });
+  const { terms: _, ...answer } = await understand({ ...body, text });
+  return Response.json(answer);
 });
