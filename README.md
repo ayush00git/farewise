@@ -75,7 +75,7 @@ The spoken quotes use macOS voices, not real drivers.
 
 ## Limits
 
-- No real driver's voice has been tested yet.
+- Only one real voice has been tested, on one quote, and it was read correctly. No real driver's call has been tested yet.
 - It covers one-way and round trips priced per km, as a flat price or as a package. It does not know real toll rates or distances: you enter the distance, and the driver states the charges.
 - A price for the whole trip is forgotten when you change the trip, because it was quoted for the old one.
 - Request limits are kept in memory, so on a host with several servers each one counts separately.
