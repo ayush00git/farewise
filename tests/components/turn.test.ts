@@ -122,3 +122,103 @@ describe('unclear answers', () => {
     expect(promptFor(t).kind).toBe('conditional');
   });
 });
+
+describe('odd sequences found in review', () => {
+  const packaged = (): Talk => newTalk(trip, {
+    A: quote(flat(8500), ...allIn),
+    B: quote({ field: 'pricing', value: { kind: 'flat', amount: 7800, includedKm: 300, extraPerKm: 20 }, evidenceText: '' }, ...allIn),
+  });
+  const misheard = () => takeTurn(packaged(), 'B', said('t1', '200'), answer([], [check(flat(200), 200)]));
+
+  it('keeps the package limits when an odd price is corrected instead of confirmed', () => {
+    const t = misheard();
+    const next = takeTurn(t, 'B', said('t2', 'No, I meant 7,700, same package'), answer([flat(7700)]), openQuestion(t));
+    expect(next.quotes.B.pricing).toMatchObject({ value: { amount: 7700, includedKm: 300, extraPerKm: 20 } });
+    expect(verdict(next)).toMatchObject({ kind: 'winner', quote: 'A', savesAtLeast: 200 });
+  });
+
+  it('forgets a flat quote when the trip changes while its price is in doubt', () => {
+    let t = editTrip(misheard(), { ...trip, distanceKm: 400 });
+    expect(t.quotes.B).toEqual(emptyTerms());
+    t = takeTurn(t, 'A', said('t2'), answer([flat(8500), ...allIn]));
+    expect(verdict(takeTurn(t, 'B', said('t3'), answer([flat(7900)]))).kind).not.toBe('winner');
+  });
+
+  it('forgets the return leg when the trip type changes', () => {
+    const t = newTalk({ ...trip, type: 'round_trip' }, { A: emptyTerms(), B: quote(perKm(16), { field: 'returnBilled', value: true, evidenceText: 'return bhi' }) });
+    expect(editTrip(t, trip).quotes.B.returnBilled.status).toBe('unknown');
+    expect(editTrip(t, { ...t.trip, distanceKm: 400 }).quotes.B.returnBilled.status).toBe('known');
+  });
+
+  it('asks about an odd figure again when the reply is about something else, but only once', () => {
+    let t = takeTurn(settled(), 'B', said('t1', 'toll 20000'), answer([], [check(oddToll, 20000)]));
+    t = takeTurn(t, 'B', said('t2', 'Can you say that again?'), answer([], [], true), openQuestion(t));
+    expect(promptFor(t)).toMatchObject({ kind: 'check_value', amount: 20000 });
+    t = takeTurn(t, 'B', said('t3', 'Hello?'), answer([], [], true), openQuestion(t));
+    expect(promptFor(t).kind).not.toBe('check_value');
+    expect(verdict(t).kind).not.toBe('winner');
+  });
+
+  const askingReturn = (): Talk => newTalk(trip, { A: quote(flat(8500), ...allIn), B: quote(perKm(18), ...allIn, { field: 'minKm', value: { km: 0, per: 'trip' }, evidenceText: '' }) });
+
+  it('still asks its question after the driver corrects something else', () => {
+    const t = askingReturn();
+    const next = takeTurn(t, 'B', said('t1', 'make that 17'), answer([perKm(17)]), openQuestion(t));
+    expect(promptFor(next)).toMatchObject({ kind: 'ask', question: 'returnBilled' });
+  });
+
+  it('counts unclear answers separately for each driver', () => {
+    let t = askingReturn();
+    t = takeTurn(t, 'A', said('t1'), answer([], [], true));
+    t = takeTurn(t, 'B', said('t2'), answer([], [], true), openQuestion(t));
+    expect(promptFor(t).kind).toBe('reprompt');
+    expect(verdict(t).kind).toBe('ask');
+  });
+
+  it('repeats the plain request for a price after two unclear replies', () => {
+    let t = newTalk(trip, { A: quote(flat(8500), ...allIn), B: emptyTerms() });
+    t = takeTurn(t, 'B', said('t1'), answer([], [], true));
+    t = takeTurn(t, 'B', said('t2'), answer([], [], true));
+    expect(promptFor(t).kind).toBe('need_price');
+  });
+
+  it('points each term at its own recording when a yes comes with something new', () => {
+    const t = takeTurn(settled(), 'B', said('t1', 'toll 20000'), answer([], [check(oddToll, 20000)]));
+    const parking: TermPatch = { field: 'parking', value: { kind: 'included' }, evidenceText: 'parking included' };
+    const { B } = takeTurn(t, 'B', said('t2', 'haan, parking included'), answer([t.pending[0]!.check.patch!, parking]), openQuestion(t)).quotes;
+    expect(B.tolls).toMatchObject({ evidence: { turnId: 't1' } });
+    expect(B.parking).toMatchObject({ evidence: { turnId: 't2' } });
+  });
+});
+
+it('never loops or names a loser, whatever order things happen in', () => {
+  let seed = 11;
+  const rnd = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+  const items: TermPatch[] = [flat(7000), flat(9500), perKm(14), perKm(26), ...allIn, oddToll,
+    { field: 'returnBilled', value: true, evidenceText: '' }, { field: 'returnBilled', value: false, evidenceText: '' },
+    { field: 'minKm', value: { km: 0, per: 'trip' }, evidenceText: '' }, { field: 'gst', value: { kind: 'extra_unstated' }, evidenceText: '' }];
+  for (let run = 0; run < 400; run++) {
+    let t = newTalk(trip, { A: quote(flat(8500), ...allIn), B: emptyTerms() });
+    for (let step = 0; step < 12; step++) {
+      const id = rnd(3) ? 'B' : 'A';
+      const open = openQuestion(t);
+      const q = open?.quote === id ? open : undefined;
+      const p = items[rnd(items.length)]!;
+      const kind = rnd(6);
+      if (kind === 0) t = takeTurn(t, id, said(`s${step}`), answer([], [], true), q);
+      else if (kind === 1) t = takeTurn(t, id, said(`s${step}`), answer([], [{ ...check(p, 1), quote: id }]), q);
+      else if (kind === 2) t = editTrip(t, { ...trip, distanceKm: 300 + rnd(200) });
+      else if (kind === 3) t = removeTerms(t, id, [p.field]);
+      else t = takeTurn(t, id, said(`s${step}`), answer([p]), q);
+      // A figure in doubt is never part of a quote.
+      for (const x of t.pending) expect(t.quotes[x.check.quote][x.check.field].status).toBe('unknown');
+    }
+    // However unhelpful the drivers are, the questions run out.
+    for (let i = 0; i < 60; i++) {
+      const open = openQuestion(t);
+      if (!open) break;
+      t = takeTurn(t, open.quote, said('x'), answer([], [], true), open);
+    }
+    expect(openQuestion(t)).toBeUndefined();
+  }
+});

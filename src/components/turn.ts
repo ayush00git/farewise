@@ -14,8 +14,8 @@ export interface Talk {
   /** Unusual figures waiting for a yes, oldest first. Until then the term counts as unknown. */
   pending: Pending[];
   reprompt: Reprompt | null;
-  /** Unclear answers in a row to the same question. */
-  misses: number;
+  /** How often each open question has gone unanswered, by driver and question. */
+  misses: Record<string, number>;
   /** Driver A is still the example quote. */
   sample: boolean;
 }
@@ -24,6 +24,8 @@ export interface Pending {
   check: ValueCheck;
   /** The turn the figure was said in, so its evidence points at the right recording. */
   turn: Said;
+  /** The term as it stood before the odd figure. */
+  before: QuoteTerms[Field];
 }
 
 export interface Said {
@@ -33,11 +35,12 @@ export interface Said {
 
 export const CHARGES = ['driverAllowance', 'tolls', 'parking', 'stateTax', 'nightCharge', 'gst'] as const;
 const SAYS_DAILY = /\bdin\b|\bday|daily|\broz|दिन|रोज/i;
+const SAYS_NO = /(?:^|[\s,.।])(?:nahi+n?|nai|no|nope|not|wrong|galat|नहीं|नही|गलत|ग़लत)(?=$|[\s,.।!])/i;
 const UNKNOWN = { status: 'unknown' } as const;
 const clear = (field: Field) => ({ field, clear: true, evidenceText: '' }) as TermPatch;
 
 export function newTalk(trip: Trip, quotes: Talk['quotes'], sample = false): Talk {
-  return { trip, quotes, asked: [], pending: [], reprompt: null, misses: 0, sample };
+  return { trip, quotes, asked: [], pending: [], reprompt: null, misses: {}, sample };
 }
 
 export const verdict = (t: Talk): Decision => decide(t.trip, t.quotes.A, t.quotes.B, t.asked);
@@ -59,58 +62,80 @@ export function heardNothing(t: Talk, quote: QuoteId): Talk {
 export function takeTurn(t: Talk, quote: QuoteId, said: Said, answer: UnderstandResponse, question?: Question | ValueCheck): Talk {
   const { patches, checks, offTopic } = answer;
   const learned = patches.length > 0 || checks.length > 0;
+  const touched = new Set<Field>([...patches, ...checks].map((x) => x.field));
   const replacesSample = t.sample && quote === 'A' && learned;
-  const base = replacesSample ? emptyTerms() : t.quotes[quote];
+  const own = t.pending.filter((p) => p.check.quote === quote);
 
-  // A yes to "₹1 crore per km, really?" counts from where the figure was said, not from the yes.
-  const settled = question?.kind === 'check_value' ? t.pending.find((p) => same(p.check, question)) : undefined;
-  const confirmed = settled?.check.patch !== undefined && patches.length === 1 && same(patches[0], settled.check.patch);
-  let terms = applyPatch(base, patches, confirmed ? settled!.turn : said);
+  // The odd figure this driver was just asked to confirm.
+  const settling = question?.kind === 'check_value' ? own.find((p) => same(p.check, question)) : undefined;
+  const isYes = (p: TermPatch) => settling?.check.patch !== undefined && same(p, settling.check.patch);
+  const confirmed = patches.some(isYes);
+  const rejected = settling !== undefined && !confirmed && (touched.has(settling.check.field) || SAYS_NO.test(said.text));
+
+  let base = replacesSample ? emptyTerms() : t.quotes[quote];
+  for (const { check, before } of own) {
+    // A correction builds on the term as it stood before the odd figure, so a package keeps its limits.
+    const corrected = [...patches.filter((p) => 'value' in p && !isYes(p)), ...checks].some((x) => x.field === check.field);
+    if (corrected) base = { ...base, [check.field]: before };
+  }
+  // A yes counts from where the figure was said, not from the yes.
+  let terms = applyPatch(base, patches.filter(isYes), settling?.turn ?? said);
+  terms = applyPatch(terms, patches.filter((p) => !isYes(p)), said);
 
   const held = checks.map((check): Pending => {
-    // Worked out before the old term is cleared, so a price keeps the package it corrects.
-    const term = check.patch && applyPatch(terms, [check.patch], said)[check.field];
-    const patch = check.patch && term?.status === 'known' ? ({ ...check.patch, value: term.value } as TermPatch) : check.patch;
-    return { check: { ...check, patch }, turn: said };
+    const before = terms[check.field];
+    const merged = check.patch && applyPatch(terms, [check.patch], said)[check.field];
+    const patch = check.patch && merged?.status === 'known' ? ({ ...check.patch, value: merged.value } as TermPatch) : check.patch;
+    return { check: { ...check, patch }, turn: said, before };
   });
   terms = applyPatch(terms, checks.map((c) => clear(c.field)), said);
 
-  const touched = new Set<Field>([...patches, ...checks].map((x) => x.field));
-  const pending = [...t.pending.filter((p) => p !== settled && !(p.check.quote === quote && touched.has(p.check.field))), ...held];
+  // Ask an unanswered question once more, then move on rather than nag.
+  const key = `${quote}|${question?.kind === 'ask' ? question.question : (question?.field ?? 'price')}`;
+  const resolved =
+    question === undefined ? learned || !offTopic
+    : question.kind === 'check_value' ? confirmed || rejected
+    : question.question === 'confirm_total' || question.question === 'what_extra' ? learned || !offTopic
+    : touched.has(question.question) || (!learned && !offTopic);
+  const { [key]: missed = 0, ...others } = t.misses;
+  const retry = !resolved && missed < 1;
 
-  // Ask an unclear question once more, then move on rather than nag.
-  const answered = question?.kind === 'ask' ? question : undefined;
-  const unclear = offTopic && question?.kind !== 'check_value';
-  const again = unclear && !(answered && t.misses >= 1);
-  let asked = answered && !again ? [...t.asked, { quote: answered.quote, question: answered.question }] : t.asked;
+  let asked = question?.kind === 'ask' && !retry ? [...t.asked, { quote: question.quote, question: question.question }] : t.asked;
+  const dropped = settling !== undefined && !confirmed && !retry;
   // A figure the driver took back leaves its question open again.
-  if (settled && !confirmed) asked = asked.filter((a) => !(a.quote === settled.check.quote && a.question === settled.check.field));
+  if (dropped) asked = asked.filter((a) => !(a.quote === quote && a.question === settling.check.field));
 
   return {
     ...t,
     quotes: { ...t.quotes, [quote]: terms },
     sample: t.sample && !replacesSample,
     asked,
-    pending,
-    reprompt: again ? { kind: 'reprompt', quote, reason: 'off_topic' } : null,
-    misses: again ? t.misses + 1 : 0,
+    pending: [...t.pending.filter((p) => (p === settling ? !confirmed && !dropped : p.check.quote !== quote || !touched.has(p.check.field))), ...held],
+    reprompt: retry && offTopic ? { kind: 'reprompt', quote, reason: 'off_topic' } : null,
+    misses: retry ? { ...others, [key]: missed + 1 } : others,
   };
 }
 
 /** Answers given for the old trip may not settle the new one, so questions may be asked again. */
 export function editTrip(t: Talk, trip: Trip): Talk {
   const quotes = {
-    A: t.sample ? t.quotes.A : requote(t.quotes.A, t.trip, trip),
-    B: requote(t.quotes.B, t.trip, trip),
+    A: t.sample ? t.quotes.A : requote(t, 'A', trip),
+    B: requote(t, 'B', trip),
   };
   return { ...newTalk(trip, quotes, t.sample) };
 }
 
 /** What a quote still tells us once the trip has changed. */
-function requote(q: QuoteTerms, from: Trip, to: Trip): QuoteTerms {
+function requote(t: Talk, id: QuoteId, to: Trip): QuoteTerms {
+  const q = t.quotes[id];
+  const from = t.trip;
+  const held = t.pending.filter((p) => p.check.quote === id && p.check.field === 'pricing');
+  const prices = [q.pricing, ...held.map((p) => p.before)].flatMap((x) => (x.status === 'known' ? [x.value] : [])).concat(held.flatMap((p) => (p.check.patch && 'value' in p.check.patch ? [p.check.patch.value] : [])));
   // "₹8,500 for everything" was the price of the old trip and says nothing about this one.
-  if (q.pricing.status === 'known' && q.pricing.value.kind === 'flat') return emptyTerms();
+  if (prices.some((p) => typeof p === 'object' && 'kind' in p && p.kind === 'flat')) return emptyTerms();
   const next: QuoteTerms = { ...q, confirmedTotal: UNKNOWN };
+  // "Return bhi lagega" meant something else on a round trip.
+  if (from.type !== to.type) next.returnBilled = UNKNOWN;
   for (const f of CHARGES) {
     const c = next[f];
     // "Toll ₹400 for the trip": still extra, but no longer ₹400.
@@ -133,7 +158,7 @@ export function removeTerms(t: Talk, quote: QuoteId, fields: Field[]): Talk {
     asked: t.asked.filter((a) => a.quote !== quote),
     pending: t.pending.filter((p) => p.check.quote !== quote || (!all && !fields.includes(p.check.field))),
     reprompt: null,
-    misses: 0,
+    misses: {},
   };
 }
 
