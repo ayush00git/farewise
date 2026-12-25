@@ -1,0 +1,72 @@
+{
+  "id": "s16",
+  "trip": {
+    "distanceKm": 365,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "कल सुबह सोसाइटी के मेन गेट पे मिलूँगा। किराया ₹8,650 है, सब कुछ शामिल करके।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "7970 mein toll bhi included hai. Parking ka payment alag rahega, sirf parking. Baaki saare kharche hum dekhenge.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7970
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "extra_unstated"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "parking"
+  }
+}

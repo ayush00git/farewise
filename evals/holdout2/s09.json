@@ -1,0 +1,84 @@
+{
+  "id": "s09",
+  "trip": {
+    "distanceKm": 460,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "लिख लो सर, सब जोड़ कर नौ हज़ार दो सौ साठ रुपये।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9260
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Gaadi ₹8420 fixed hai, driver allowance ₹420 aur lagega. Baaki sab kuch usi mein covered hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8420
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 420,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "हर दिन के।",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 420,
+          "per": "day"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "tie"
+  }
+}

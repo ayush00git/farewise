@@ -1,0 +1,64 @@
+{
+  "id": "s15",
+  "trip": {
+    "distanceKm": 260,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Mere se karwaoge toh 5360 mein sab ho jayega, literally all inclusive.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 5360
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹4,780 बता रहा हूँ टोल और ड्राइवर का भत्ता जोड़ के।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4780
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "parking": "unknown",
+        "stateTax": "unknown",
+        "nightCharge": "unknown",
+        "gst": "unknown"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "confirm_total"
+  }
+}

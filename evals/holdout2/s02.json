@@ -1,0 +1,85 @@
+{
+  "id": "s02",
+  "trip": {
+    "distanceKm": 328,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "साढ़े तेरह रुपये प्रति किलोमीटर। खर्चे सारे शामिल हैं, कोई मिनिमम किलोमीटर नहीं है।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 13.5
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Pickup se leke aapke ghar tak 7950 fixed, saari cheezein included hain.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 7950
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "लौटने का भी लगेगा जी।",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": true
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 906,
+    "savesAtMost": 906
+  }
+}

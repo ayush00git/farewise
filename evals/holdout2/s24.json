@@ -1,0 +1,101 @@
+{
+  "id": "s24",
+  "trip": {
+    "distanceKm": 336,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Bhaiya ye dekho, pehle app pe kuch aur dikha raha tha. Maine owner se pooch liya, direct booking karoge toh 6700 mein sab kuch, ek bhi extra charge nahi.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6700
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "आपको ड्रॉप के लिए ₹6,120 का भाव दे रहा हूँ, सब शामिल है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6120
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "अरे माफ़ कीजिए, मेरी ज़ुबान फिसल गई, सही दाम छह हज़ार तीन सौ अस्सी रुपये फाइनल है। उस रकम में सब आ गया।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6380
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 320,
+    "savesAtMost": 320
+  }
+}

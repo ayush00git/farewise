@@ -1,0 +1,74 @@
+{
+  "id": "s19",
+  "trip": {
+    "distanceKm": 1005,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Madam ek kaam karo, fixed rakh lo ₹22,850 all inclusive. Tension khatam.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 22850
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "I’ve sent the itinerary to the driver. Up to 1,050 kilometres we can offer ₹22,360, all charges included. Ring me if you change the pickup point.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 22360,
+          "includedKm": 1050
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 490,
+    "savesAtMost": 490
+  }
+}

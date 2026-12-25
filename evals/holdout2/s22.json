@@ -1,0 +1,83 @@
+{
+  "id": "s22",
+  "trip": {
+    "distanceKm": 904,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "No minimum mileage. ₹17.25 per km, plus a night charge of ₹315 each night. No other extras.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 17.25
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "amount",
+          "amount": 315,
+          "per": "night"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "अपनी गाड़ी का रेट ₹18.25 किलोमीटर है। मीटर की रीडिंग से ही पैसे बनेंगे, कोई मिनिमम नहीं है। ये रेट सब मिलाकर ही है।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 18.25
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 41,
+    "savesAtMost": 41
+  }
+}

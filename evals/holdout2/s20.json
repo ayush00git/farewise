@@ -1,0 +1,90 @@
+{
+  "id": "s20",
+  "trip": {
+    "distanceKm": 248,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "कहीं रुकना हो तो बता देना, कोई जल्दी नहीं है। छह हज़ार चार सौ में सब कुछ कर दूँगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "One way hi bill karunga, ₹25 per km, minimum distance zero. Toll is extra. I cover the rest.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 25
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        },
+        "returnBilled": false
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹270 लगेगा टोल का, पूरी ट्रिप का कुल ₹270।",
+      "question": "tolls",
+      "expected": {
+        "tolls": {
+          "kind": "amount",
+          "amount": 270,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 70,
+    "savesAtMost": 70
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "s12",
+  "trip": {
+    "distanceKm": 823,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Four days, ₹16,400 door to door, including every charge.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16400
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹15,100 में टोल छोड़कर सब शामिल है, टोल आपको अलग से देना है।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15100
+        },
+        "tolls": {
+          "kind": "extra_unstated"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "रसीद मिलेगी तो पता चल जाएगा, पहले से रकम नहीं बताऊँगा।",
+      "question": "tolls",
+      "expected": {
+        "tolls": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

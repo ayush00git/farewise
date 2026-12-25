@@ -1,0 +1,87 @@
+{
+  "id": "s17",
+  "trip": {
+    "distanceKm": 720,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Package ₹14,950 for 695 kilometres. It’s ₹28 per additional kilometre. All expenses included in those rates.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14950,
+          "includedKm": 695,
+          "extraPerKm": 28
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "पूरा ₹15,430 पड़ेगा। इसमें सब खर्चे आ गए, और कुछ नहीं लूँगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15430
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Spoke to the office, they’ve reduced the package price to ₹14,450. The kilometre limit and extra rate stay the same.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14450,
+          "includedKm": 695,
+          "extraPerKm": 28
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 280,
+    "savesAtMost": 280
+  }
+}

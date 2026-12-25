@@ -1,0 +1,85 @@
+{
+  "id": "s01",
+  "trip": {
+    "distanceKm": 214,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "भैया मैसेज अभी देखा, मैं हाईवे पे था। गेट से उठाऊँगा और सीधा होटल तक छोड़ दूँगा। छह हज़ार दो सौ पचास रुपये में मेरा सारा खर्च आ गया, ऊपर से कुछ नहीं देना।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Meri cab ka ₹23 kilometre hai. Koi minimum nahi hai aur sab kharche isi mein aa gaye.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 23
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Nahi ji, bas jahan tak aap baithoge wahin tak.",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": false
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 1328,
+    "savesAtMost": 1328
+  }
+}

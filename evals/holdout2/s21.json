@@ -1,0 +1,72 @@
+{
+  "id": "s21",
+  "trip": {
+    "distanceKm": 570,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "दस हज़ार छह सौ का पक्का बिल दे दूँगा, टैक्स समेत सब शामिल।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10600
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹9350 basic. Baaki har cheez included hai except GST, woh bill pe alag se add hoga.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 9350
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "extra_unstated"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "gst"
+  }
+}

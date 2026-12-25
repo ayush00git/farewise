@@ -1,0 +1,87 @@
+{
+  "id": "s10",
+  "trip": {
+    "distanceKm": 732,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹14,650 पैकेज का है और ₹750 ऊपर से ड्राइवर का भत्ता है। बाकी सब खर्चे मेरे हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 14650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 750,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "All charges put together I can close it for sixteen thousand two hundred and fifty.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16250
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "Ek hi baar dena hai, poori booking ka.",
+      "question": "driverAllowance",
+      "expected": {
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 750,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 850,
+    "savesAtMost": 850
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "s23",
+  "trip": {
+    "distanceKm": 532,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Ji sir mini ka 10900 hai aur badi waali loge toh 14150. Dono ke rate saare kharche mila kar hain, aap kaunsi waali bol rahe the?",
+      "expected": {
+        "pricing": "unknown"
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹12,200 का रेट है हमारा, सब मिलाकर।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12200
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "need_price",
+    "quote": "A"
+  }
+}

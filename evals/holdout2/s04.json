@@ -1,0 +1,76 @@
+{
+  "id": "s04",
+  "trip": {
+    "distanceKm": 382,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "For the drop I can give you an all-in price of eight thousand one hundred rupees.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8100
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "नमस्कार, मैं टैक्सी स्टैंड से बोल रहा हूँ। आपके होटल वाले ने नंबर दिया था। किराया ₹17.50/km रहेगा। मिनिमम नहीं रखूँगा और इसमें टोल वगैरह सब कुछ आ गया।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 17.5
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "returnBilled"
+  }
+}

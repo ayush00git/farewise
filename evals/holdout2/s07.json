@@ -1,0 +1,79 @@
+{
+  "id": "s07",
+  "trip": {
+    "distanceKm": 612,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "तेरह हज़ार छह सौ पचास में सारी चीज़ें शामिल करके बता रहा हूँ।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Ji rate ₹16.75/km hai. Minimum har din 240 km ginte hain. Driver ko ₹540 roz alag se de dena, uske alawa koi bhi extra nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 16.75
+        },
+        "minKm": {
+          "km": 240,
+          "per": "day"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 540,
+          "per": "day"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 30,
+    "savesAtMost": 30
+  }
+}

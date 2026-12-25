@@ -1,0 +1,68 @@
+{
+  "id": "s14",
+  "trip": {
+    "distanceKm": 670,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "Haan ji, pahadon pe bhi chalegi, abhi wahin se laaya hoon. Saare kharche mila ke 13750 mein de dunga.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 13750
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "गाड़ी का पूरा पैकेज ₹12,950।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 12950
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "जी हाँ, बस बॉर्डर परमिट के ₹920 अलग से एक बार देने पड़ेंगे।",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": "unknown",
+        "stateTax": {
+          "kind": "amount",
+          "amount": 920,
+          "per": "trip"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 120,
+    "savesAtMost": null
+  }
+}

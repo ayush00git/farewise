@@ -1,0 +1,73 @@
+{
+  "id": "s18",
+  "trip": {
+    "distanceKm": 472,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹10,350 mein full trip, koi extra charge nahi hai.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10350
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "सर ₹8,950 वाले पैकेज में 430 किलोमीटर तक सब खर्चे शामिल हैं। उससे ऊपर जितना चलाओगे उसका अलग हिसाब बनेगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 8950,
+          "includedKm": 430
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "pricing"
+  }
+}

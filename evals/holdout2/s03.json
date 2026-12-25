@@ -1,0 +1,56 @@
+{
+  "id": "s03",
+  "trip": {
+    "distanceKm": 191,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹4,530 ka bill katega sir, all inclusive.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 4530
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "अरे जी मेरा हिसाब तो सीधा है। तेरह रुपये किलोमीटर, खाली वापस आना पड़ेगा तो आने और जाने दोनों का जोड़ूँगा। खाली ही आना है इस बार।",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 13
+        },
+        "returnBilled": true
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 436,
+    "savesAtMost": null
+  }
+}

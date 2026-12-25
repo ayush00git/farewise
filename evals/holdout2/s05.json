@@ -1,0 +1,82 @@
+{
+  "id": "s05",
+  "trip": {
+    "distanceKm": 316,
+    "type": "one_way",
+    "days": 1,
+    "nights": 0
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹6,970 में कर दूँगा। इसके अलावा किसी चीज़ का पैसा नहीं लूँगा।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 6970
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Rate ₹15.50/km padega. Saara kharcha included, minimum km ka scene nahin hai.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 15.5
+        },
+        "minKm": {
+          "km": 0,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Arre abhi uska kuch nahi bol sakta, udhar se koi doosri booking aayi to dekhenge.",
+      "question": "returnBilled",
+      "expected": {
+        "returnBilled": "refused"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "conditional"
+  }
+}

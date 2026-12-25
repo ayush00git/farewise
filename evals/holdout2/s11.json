@@ -1,0 +1,74 @@
+{
+  "id": "s11",
+  "trip": {
+    "distanceKm": 805,
+    "type": "round_trip",
+    "days": 3,
+    "nights": 2
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "₹16,650 लगेंगे, सारे खर्चे जोड़ लिए हैं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 16650
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "Bhai main gaadi ghar bhej doonga. Wahi driver aayega jo pichhli baar aaya tha, unke paas location hai. ₹15,350 total gaadi ka aur unka bhatta ₹525 alag hai. Baaki kuch bhi extra nahi lagega.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 15350
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "amount",
+          "amount": 525,
+          "per": "unclear"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ask",
+    "quote": "B",
+    "question": "driverAllowance"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "s13",
+  "trip": {
+    "distanceKm": 589,
+    "type": "round_trip",
+    "days": 2,
+    "nights": 1
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "आपका व्हाट्सऐप आ गया। इस रूट का पैकेज ₹10,750 का बनेगा जी।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 10750
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "₹11,290. Ismein ek bhi cheez alag se charge nahi hogi.",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 11290
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "A",
+      "text": "बिलकुल, यही कुल रकम है।",
+      "question": "confirm_total",
+      "expected": {
+        "confirmedTotal": 10750
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "A",
+    "savesAtLeast": 540,
+    "savesAtMost": 540
+  }
+}

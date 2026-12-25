@@ -1,0 +1,79 @@
+{
+  "id": "s08",
+  "trip": {
+    "distanceKm": 886,
+    "type": "round_trip",
+    "days": 4,
+    "nights": 3
+  },
+  "turns": [
+    {
+      "quote": "A",
+      "text": "आपने जो जगहें भेजी हैं वो सब देख ली हैं मैंने। बड़ा वाला रास्ता ही लेना सही रहेगा, दूसरा अभी टूटा पड़ा है। सब मिलाकर ₹19,850 फाइनल रखिए, कुछ अलग से नहीं।",
+      "expected": {
+        "pricing": {
+          "kind": "flat",
+          "amount": 19850
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "included"
+        }
+      }
+    },
+    {
+      "quote": "B",
+      "text": "The rate is ₹18.50 a kilometre. There is a minimum of 960 km for the entire booking. Night charge is ₹620 per night on top. That’s the only extra.",
+      "expected": {
+        "pricing": {
+          "kind": "per_km",
+          "rate": 18.5
+        },
+        "minKm": {
+          "km": 960,
+          "per": "trip"
+        },
+        "tolls": {
+          "kind": "included"
+        },
+        "parking": {
+          "kind": "included"
+        },
+        "stateTax": {
+          "kind": "included"
+        },
+        "gst": {
+          "kind": "included"
+        },
+        "driverAllowance": {
+          "kind": "included"
+        },
+        "nightCharge": {
+          "kind": "amount",
+          "amount": 620,
+          "per": "night"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "kind": "winner",
+    "quote": "B",
+    "savesAtLeast": 230,
+    "savesAtMost": 230
+  }
+}
