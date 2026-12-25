@@ -227,7 +227,7 @@ export function Farewise() {
               lang={f.lang}
               clips={f.clips}
               onPlay={f.play}
-              onRemove={(field) => f.removeTerm(id, field)}
+              onRemove={(fields) => f.remove(id, fields)}
             />
           ))}
         </div>

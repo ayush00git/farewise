@@ -2,6 +2,8 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { expect, it } from 'vitest';
 import type { Decision, Field, QuestionId, QuoteId, Trip } from '@/contract';
+import { newTalk } from '@/components/turn';
+import { emptyTerms } from '@/engine';
 import { converse, pool, valueOf } from './live';
 
 interface Conversation {
@@ -11,8 +13,8 @@ interface Conversation {
   decision: { kind: Decision['kind']; quote?: QuoteId; question?: QuestionId };
 }
 
-/** EVAL_SET=holdout runs the conversations nobody tuned against. */
-const SET = process.env.EVAL_SET === 'holdout' ? 'holdout' : 'corpus';
+/** EVAL_SET=holdout or holdout2 runs conversations written after the rules they test. */
+const SET = process.env.EVAL_SET ?? 'corpus';
 const DIR = `evals/${SET}`;
 const corpus = readdirSync(DIR)
   .filter((f) => f.endsWith('.json'))
@@ -22,7 +24,7 @@ const corpus = readdirSync(DIR)
 it('written conversations', async () => {
   const lines: string[] = [];
   const results = await pool(corpus, 8, async (c) => {
-    const { decision, log } = await converse(c.trip, c.turns);
+    const { decision, log } = await converse(newTalk(c.trip, { A: emptyTerms(), B: emptyTerms() }), c.turns);
     const notes: string[] = [];
     c.turns.forEach((turn, i) => {
       for (const [field, want] of Object.entries(turn.expected) as [Field, unknown][]) {

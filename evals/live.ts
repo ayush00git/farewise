@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { say } from '@/phrases';
-import type { Asked, Decision, Field, Question, QuestionId, QuoteId, QuoteTerms, Trip, ValueCheck, Word } from '@/contract';
-import { applyPatch, decide, emptyTerms } from '@/engine';
+import type { Field, Question, QuestionId, QuoteId, QuoteTerms, ValueCheck, Word } from '@/contract';
+import { openQuestion, takeTurn, verdict, type Talk } from '@/components/turn';
 import { toPatches } from '@/server/extract';
 import { LABEL_PROMPT, type LabelledTerm } from '@/server/labels';
 import { label } from '@/server/sarvam';
@@ -62,29 +62,22 @@ export interface Turn {
   words?: Word[];
 }
 
-/** Plays a whole conversation the way the app does. */
-export async function converse(trip: Trip, turns: Turn[]) {
-  const quotes: Record<QuoteId, QuoteTerms> = { A: emptyTerms(), B: emptyTerms() };
-  const asked: Asked = [];
-  let check: ValueCheck | undefined;
-  const log: { terms: LabelledTerm[]; quotes: Record<QuoteId, QuoteTerms>; checks: ValueCheck[] }[] = [];
+/** Plays a whole conversation through the same code as the page. */
+export async function converse(start: Talk, turns: Turn[]) {
+  let talk = start;
+  const log: { terms: LabelledTerm[]; quotes: Talk['quotes']; checks: ValueCheck[] }[] = [];
   for (const [i, turn] of turns.entries()) {
-    const open = decide(trip, quotes.A, quotes.B, asked);
-    let question: Question | ValueCheck | undefined = check;
-    if (!question && turn.question) {
-      question =
-        open.kind === 'ask' && open.quote === turn.quote && open.question === turn.question
-          ? open
-          : { kind: 'ask', quote: turn.quote, question: turn.question, distanceKm: trip.distanceKm, why: '' };
+    const open = openQuestion(talk);
+    let question = open?.quote === turn.quote ? open : undefined;
+    // A script may answer a question the engine would not have chosen.
+    if (question?.kind !== 'check_value' && turn.question && question?.question !== turn.question) {
+      question = { kind: 'ask', quote: turn.quote, question: turn.question, distanceKm: talk.trip.distanceKm, why: '' };
     }
-    const r = await understand(turn.quote, turn.text, question, turn.words, trip.days);
-    quotes[turn.quote] = applyPatch(quotes[turn.quote], r.patches, { turnId: `t${i}`, text: turn.text });
-    if (question?.kind === 'ask') asked.push({ quote: question.quote, question: question.question });
-    check = r.checks[0];
-    log.push({ terms: r.terms, quotes: { ...quotes }, checks: r.checks });
+    const r = await understand(turn.quote, turn.text, question, turn.words, talk.trip.days);
+    talk = takeTurn(talk, turn.quote, { turnId: `t${i}`, text: turn.text }, r, question);
+    log.push({ terms: r.terms, quotes: talk.quotes, checks: r.checks });
   }
-  const decision: Decision | ValueCheck = check ?? decide(trip, quotes.A, quotes.B, asked);
-  return { quotes, decision, log };
+  return { talk, decision: talk.pending[0]?.check ?? verdict(talk), log };
 }
 
 export function valueOf(terms: QuoteTerms, field: Field): unknown {

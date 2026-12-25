@@ -55,6 +55,8 @@ const NOT_UNIT = new RegExp(
 );
 /** "Baad mein batayenge", "book first": not an answer, whatever the model makes of it. */
 const PUTS_OFF = /baad (?:mein|me)\b|बाद में|\blater\b|book (?:first|to ka)|pehle book|पहले बुक|dekh(?:te|enge|a jaye)|देखते|देखेंगे|देखा जाए|not sure|\bdepends\b|(?:bata|बता)(?:unga|yenge|enge|ऊँगा|ऊंगा|एँगे|एंगे|येंगे)/i;
+/** "Pehle das hazaar bole the": an old price, said only for comparison. */
+const PAST = /(?:pehle|पहले).{0,40}(?:bol|बोल|bata|बता|kah|कह|\btha|\bthe\b|था|थे)|\bearlier\b|\bpreviously\b|\bused to\b/i;
 const FREE = /free|muft|मुफ़?्त|includ|shamil|शामिल|जितना|jitna|only|sirf|सिर्फ|bas\b|बस/i;
 const FARE = /kira+ya|किराया|भाड़ा|bhada|fare|total|टोटल|price|package|पैकेज|quote|daam|दाम|charge for|cost/i;
 /** The driver is putting an earlier figure right, not offering a choice. */
@@ -173,18 +175,24 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest): Unders
   let refused = false;
   let agreed: LabelledTerm | undefined;
 
+  // "Pehle 20 kaha tha, ab 19": the figure after the old one is the new price.
+  const isOld = (t: LabelledTerm) => {
+    const own = figuresIn(t.words);
+    return PAST.test(t.words) && !(own.length > 1 && own.at(-1) === t.number);
+  };
+
   // Two prices in one breath, "11,800 or 15,600", is a choice, not a quote. Neither may be used.
-  const prices = supported.filter((t) => (t.label === 'flat_price' || t.label === 'rate_per_km') && t.number !== null && !around(text, t.words).cancelled);
+  const prices = supported.filter((t) => (t.label === 'flat_price' || t.label === 'rate_per_km') && t.number !== null && !isOld(t) && !around(text, t.words).cancelled);
   const choice = new Set(prices.map((t) => `${t.label}${t.number}`)).size > 1 && !CORRECTS.test(text.replace(OTHER_NO, ' ')) && !prices.some((t) => t.label === 'rate_per_km' && prices.some((x) => x.label === 'flat_price'));
 
   for (const t of supported) {
     const n = t.number;
     switch (t.label) {
       case 'rate_per_km':
-        if (n !== null && !choice) putFigure({ field: 'pricing', value: { kind: 'per_km', rate: n }, ...evidence(t) }, n, within(n, PLAUSIBLE.rate), t);
+        if (n !== null && prices.includes(t) && !choice) putFigure({ field: 'pricing', value: { kind: 'per_km', rate: n }, ...evidence(t) }, n, within(n, PLAUSIBLE.rate), t);
         break;
       case 'flat_price':
-        if (n !== null && !choice && !around(text, t.words).cancelled) flat.amount = t;
+        if (prices.includes(t) && !choice) flat.amount = t;
         break;
       case 'flat_covers_km':
         if (n !== null && figuresIn(text).includes(n)) flat.km = n;

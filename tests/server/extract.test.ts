@@ -202,6 +202,19 @@ describe('a price and "everything included" in one breath', () => {
   });
 });
 
+describe('an old price mentioned beside the new one', () => {
+  it('uses only the new one, labelled apart', () => {
+    const r = run('पहले दस हज़ार बोले थे। अभी नौ हज़ार पाँच सौ में कर देंगे।', [t('पहले दस हज़ार बोले थे', 'flat_price', 10000), t('नौ हज़ार पाँच सौ में कर देंगे', 'flat_price', 9500)]);
+    expect(values(r.patches)).toEqual({ pricing: { kind: 'flat', amount: 9500 } });
+  });
+
+  it('uses only the new one, labelled together', () => {
+    const text = 'पहले ₹20/km कहा था, अब ₹19/km कर देंगे';
+    expect(values(run(text, [t(text, 'rate_per_km', 19, 'km')]).patches)).toEqual({ pricing: { kind: 'per_km', rate: 19 } });
+    expect(values(run(text, [t(text, 'rate_per_km', 20, 'km')]).patches)).toEqual({});
+  });
+});
+
 describe('a yes to the total', () => {
   const question = { kind: 'ask', quote: 'B', question: 'confirm_total', distanceKm: 350, proposedTotal: 8100, why: '' } as const;
   const yes = (text: string, words: string, ...more: Parameters<typeof run>[1]) => values(run(text, [t(words, 'agrees_to_total'), ...more], { question }).patches);

@@ -9,7 +9,7 @@ interface Props {
   lang: Lang;
   clips: Record<string, string>;
   onPlay: (src: string, from?: number, to?: number) => void;
-  onRemove: (field: Field) => void;
+  onRemove: (fields: Field[]) => void;
 }
 
 /** Every term beside the driver's own words, so nothing has to be taken on trust. */
@@ -56,8 +56,8 @@ export function Terms({ id, terms, sample, disabled, lang, clips, onPlay, onRemo
                       </button>
                     )}
                     {!sample && (
-                      <button disabled={disabled} className="underline underline-offset-2" onClick={() => fields.forEach(onRemove)}>
-                        {s.remove}
+                      <button disabled={disabled} className="underline underline-offset-2" onClick={() => onRemove(fields)}>
+                        {f === 'pricing' ? s.clearQuote : s.remove}
                       </button>
                     )}
                   </span>

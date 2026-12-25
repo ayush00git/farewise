@@ -1,37 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type {
-  Asked, Field, Lang, ListenResponse, Question, QuoteId, QuoteTerms, Reprompt, Sayable, TermPatch, Trip,
-  UnderstandRequest, UnderstandResponse, ValueCheck,
-} from '@/contract';
-import { applyPatch, counterOffer, decide, emptyTerms, priceRange } from '@/engine';
-import { retrip } from './retrip';
+import type { Field, Lang, ListenResponse, QuoteId, QuoteTerms, Sayable, Trip, UnderstandRequest, UnderstandResponse } from '@/contract';
+import { applyPatch, counterOffer, emptyTerms, priceRange } from '@/engine';
+import { say } from '@/phrases';
 import type { ErrorCode } from './strings';
+import { CHARGES, editTrip, heardNothing, newTalk, openQuestion, promptFor, removeTerms, takeTurn } from './turn';
 
 export type Phase = 'idle' | 'listening' | 'thinking';
-type Quotes = Record<QuoteId, QuoteTerms>;
-
-interface State {
-  trip: Trip;
-  quotes: Quotes;
-  asked: Asked;
-  /** An unusual figure waiting for a yes. */
-  check: ValueCheck | null;
-  reprompt: Reprompt | null;
-  /** Unclear answers in a row to the same question. */
-  misses: number;
-  sample: boolean;
-}
 
 const TRIP: Trip = { distanceKm: 350, type: 'one_way', days: 1, nights: 0 };
 const SAMPLE_TEXT = 'साढ़े आठ हज़ार, सब कुछ included, कोई extra नहीं';
 
 /** Driver A starts filled in so a visitor can go straight to playing Driver B. */
 function sampleQuote(): QuoteTerms {
-  const included = (['driverAllowance', 'tolls', 'parking', 'stateTax', 'nightCharge', 'gst'] as const).map((field) => ({
-    field,
-    value: { kind: 'included' as const },
-    evidenceText: 'सब कुछ included',
-  }));
+  const included = CHARGES.map((field) => ({ field, value: { kind: 'included' as const }, evidenceText: 'सब कुछ included' }));
   return applyPatch(
     emptyTerms(),
     [{ field: 'pricing', value: { kind: 'flat', amount: 8500 }, evidenceText: 'साढ़े आठ हज़ार' }, ...included],
@@ -39,15 +20,7 @@ function sampleQuote(): QuoteTerms {
   );
 }
 
-const fresh = (): State => ({
-  trip: TRIP,
-  quotes: { A: sampleQuote(), B: emptyTerms() },
-  asked: [],
-  check: null,
-  reprompt: null,
-  misses: 0,
-  sample: true,
-});
+const fresh = () => newTalk(TRIP, { A: sampleQuote(), B: emptyTerms() }, true);
 
 class ApiError extends Error {
   constructor(readonly code: ErrorCode) {
@@ -72,17 +45,6 @@ async function post(path: string, body: FormData | object): Promise<Response> {
   throw new ApiError(known.find((k) => k === error) ?? 'unavailable');
 }
 
-function promptFor(s: State): Sayable {
-  return s.check ?? s.reprompt ?? decide(s.trip, s.quotes.A, s.quotes.B, s.asked);
-}
-
-/** What the driver is being asked right now, if anything. */
-function openQuestion(s: State): Question | ValueCheck | undefined {
-  if (s.check) return s.check;
-  const d = decide(s.trip, s.quotes.A, s.quotes.B, s.asked);
-  return d.kind === 'ask' ? d : undefined;
-}
-
 export function useFarewise() {
   const [state, setState] = useState(fresh);
   const [phase, setPhase] = useState<Phase>('idle');
@@ -100,8 +62,13 @@ export function useFarewise() {
   /** Bumped on every new turn or reset, so late replies are ignored. */
   const run = useRef(0);
   const player = useRef<HTMLAudioElement | null>(null);
+  /** Bumped whenever playback stops, so a line that was still loading stays silent. */
+  const voice = useRef(0);
+  /** Lines already spoken, so repeating one costs nothing. */
+  const lines = useRef(new Map<string, Promise<string>>());
 
   const hush = useCallback(() => {
+    voice.current++;
     player.current?.pause();
     player.current = null;
   }, []);
@@ -116,16 +83,24 @@ export function useFarewise() {
     audio.play().catch(() => {});
   }, [hush]);
 
-  const speak = useCallback(async (say: Sayable) => {
-    const id = run.current;
+  const speak = useCallback(async (line: Sayable) => {
+    hush();
+    const id = voice.current;
+    const { lang } = live.current;
+    const key = `${lang}|${say(line, lang)}`;
+    let audio = lines.current.get(key);
+    if (!audio) {
+      audio = post('/api/speak', { say: line, lang }).then(async (res) => URL.createObjectURL(await res.blob()));
+      lines.current.set(key, audio);
+    }
     try {
-      const res = await post('/api/speak', { say, lang: live.current.lang });
-      const url = URL.createObjectURL(await res.blob());
-      if (run.current === id) play(url);
+      const url = await audio;
+      if (voice.current === id) play(url);
     } catch {
       // Speech is a convenience: the same line is already on screen.
+      lines.current.delete(key);
     }
-  }, [play]);
+  }, [hush, play]);
 
   const prompt = useMemo(() => promptFor(state), [state]);
   const target: QuoteId =
@@ -155,9 +130,9 @@ export function useFarewise() {
         setHeard(said.text || null);
         const before = live.current.state;
         if (!said.text) {
-          const reprompt: Reprompt = { kind: 'reprompt', quote, reason: 'no_speech' };
-          setState({ ...before, reprompt });
-          if (!live.current.muted) void speak(reprompt);
+          const next = heardNothing(before, quote);
+          setState(next);
+          if (!live.current.muted) void speak(next.reprompt!);
           return;
         }
 
@@ -165,26 +140,10 @@ export function useFarewise() {
         const open = openQuestion(before);
         const question = open?.quote === quote ? open : undefined;
         const req: UnderstandRequest = { quote, text: said.text, words: said.words, question, days: before.trip.days };
-        const { patches, checks, offTopic } = (await (await post('/api/understand', req)).json()) as UnderstandResponse;
+        const answer = (await (await post('/api/understand', req)).json()) as UnderstandResponse;
         if (!current()) return;
 
-        const answered = question?.kind === 'ask' ? question : undefined;
-        const unclear = offTopic && question?.kind !== 'check_value';
-        // Ask an unclear question once more, then move on rather than nag.
-        const giveUp = unclear && answered !== undefined && before.misses >= 1;
-        const firstOwnQuote = before.sample && quote === 'A';
-        const base = firstOwnQuote ? emptyTerms() : before.quotes[quote];
-        const next: State = {
-          ...before,
-          sample: before.sample && quote !== 'A',
-          quotes: { ...before.quotes, [quote]: applyPatch(base, patches, { turnId, text: said.text }) },
-          asked: answered && (!unclear || giveUp)
-            ? [...before.asked, { quote: answered.quote, question: answered.question }]
-            : before.asked,
-          check: checks[0] ?? null,
-          reprompt: unclear && !giveUp ? { kind: 'reprompt', quote, reason: 'off_topic' } : null,
-          misses: unclear && !giveUp ? before.misses + 1 : 0,
-        };
+        const next = takeTurn(before, quote, { turnId, text: said.text }, answer, question);
         setState(next);
         setPicked(null);
         if (!live.current.muted) void speak(promptFor(next));
@@ -198,22 +157,14 @@ export function useFarewise() {
   );
 
   const setTrip = useCallback((trip: Trip) => {
-    // Answers given for the old trip may not settle the new one, so questions may be asked again.
-    setState((s) => ({
-      ...s, trip, asked: [], check: null, reprompt: null, misses: 0,
-      quotes: { A: retrip(s.quotes.A, s.trip, trip), B: retrip(s.quotes.B, s.trip, trip) },
-    }));
-  }, []);
+    hush();
+    setState((s) => editTrip(s, trip));
+  }, [hush]);
 
-  const removeTerm = useCallback((quote: QuoteId, field: Field) => {
-    setState((s) => ({
-      ...s,
-      check: null,
-      reprompt: null,
-      asked: s.asked.filter((a) => a.quote !== quote),
-      quotes: { ...s.quotes, [quote]: applyPatch(s.quotes[quote], [{ field, clear: true, evidenceText: '' } as TermPatch], { turnId: '', text: '' }) },
-    }));
-  }, []);
+  const remove = useCallback((quote: QuoteId, fields: Field[]) => {
+    hush();
+    setState((s) => removeTerms(s, quote, fields));
+  }, [hush]);
 
   const reset = useCallback(() => {
     run.current++;
@@ -223,6 +174,10 @@ export function useFarewise() {
     setError(null);
     setHeard(null);
     setPicked(null);
+    setClips((c) => {
+      Object.values(c).forEach(URL.revokeObjectURL);
+      return {};
+    });
   }, [hush]);
 
   const toggleMute = useCallback(() => {
@@ -250,7 +205,7 @@ export function useFarewise() {
     setError,
     toggleMute,
     submit,
-    removeTerm,
+    remove,
     reset,
     speak,
     play,
