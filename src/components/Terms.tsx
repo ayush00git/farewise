@@ -49,11 +49,11 @@ export function Terms({ id, terms, disabled, lang, clips, onPlay, onRemove }: Pr
                   <span className="mt-0.5 flex flex-wrap items-baseline gap-x-3 text-sm text-muted">
                     <q>{evidence.text}</q>
                     {clip && (
-                      <button className="underline underline-offset-2" onClick={() => onPlay(clip, evidence.start, evidence.end)}>
+                      <button className="tap underline underline-offset-2 pointer-coarse:-my-2.5" onClick={() => onPlay(clip, evidence.start, evidence.end)}>
                         {s.heard}
                       </button>
                     )}
-                    <button disabled={disabled} className="underline underline-offset-2" onClick={() => onRemove(fields)}>
+                    <button disabled={disabled} className="tap underline underline-offset-2 pointer-coarse:-my-2.5" onClick={() => onRemove(fields)}>
                       {f === 'pricing' ? s.clearQuote : s.remove}
                     </button>
                   </span>

@@ -1,7 +1,7 @@
 import type { Lang, Trip } from '@/contract';
 import { STRINGS } from './strings';
 
-const field = 'border-b border-ink bg-transparent text-center outline-offset-4';
+const field = 'border-b border-ink bg-transparent text-center outline-offset-4 pointer-coarse:pt-4 pointer-coarse:pb-0.5';
 
 function Count({ value, min, max, width, label, onChange }: {
   value: number; min: number; max: number; width: string; label: string; onChange: (n: number) => void;

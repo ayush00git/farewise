@@ -69,7 +69,7 @@ export function Farewise() {
               lang={l}
               aria-pressed={f.lang === l}
               onClick={() => f.setLang(l)}
-              className={f.lang === l ? 'underline decoration-taxi decoration-3 underline-offset-6' : 'text-muted'}
+              className={`tap ${f.lang === l ? 'underline decoration-taxi decoration-3 underline-offset-6' : 'text-muted'}`}
             >
               {l === 'hi-IN' ? 'हिन्दी' : 'English'}
             </button>
@@ -77,7 +77,7 @@ export function Farewise() {
         </div>
       </header>
 
-      <div className="mt-8">
+      <div className="mt-8 pointer-coarse:mt-3">
         <TripLine trip={f.trip} lang={f.lang} disabled={busy} onChange={f.setTrip} />
       </div>
 
@@ -108,7 +108,7 @@ export function Farewise() {
           <p className="mt-1 text-lg text-alert" role="alert">
             {s.errors[f.error]}
             {f.retry && (
-              <button className="ml-3 text-ink underline underline-offset-4" onClick={f.retry}>
+              <button className="tap ml-3 text-ink underline underline-offset-4" onClick={f.retry}>
                 {s.tryAgain}
               </button>
             )}
@@ -137,7 +137,7 @@ export function Farewise() {
                 aria-pressed={f.speaker === id}
                 disabled={busy || recorder.recording}
                 onClick={() => f.setPicked(id)}
-                className={`text-lg ${f.speaker === id ? 'underline decoration-taxi decoration-3 underline-offset-6' : 'text-muted'}`}
+                className={`tap text-lg ${f.speaker === id ? 'underline decoration-taxi decoration-3 underline-offset-6' : 'text-muted'}`}
               >
                 {s.driver} {id}
               </button>
@@ -146,7 +146,7 @@ export function Farewise() {
         </div>
 
         <form
-          className="mt-6 flex max-w-xl items-end gap-4"
+          className="mt-6 flex max-w-xl items-baseline gap-4"
           onSubmit={(e) => {
             e.preventDefault();
             send(draft);
@@ -160,7 +160,7 @@ export function Farewise() {
             onChange={(e) => setDraft(e.target.value)}
             className="min-w-0 flex-1 border-b border-ink bg-transparent py-1.5 text-lg placeholder:text-muted focus:shadow-[0_2px_0_var(--color-ink)] focus:outline-none"
           />
-          <button disabled={busy || !draft.trim()} className="py-1.5 text-lg underline underline-offset-4 disabled:text-muted disabled:no-underline">
+          <button disabled={busy || !draft.trim()} className="tap py-1.5 text-lg underline underline-offset-4 disabled:text-muted disabled:no-underline">
             {s.send}
           </button>
         </form>
@@ -168,10 +168,10 @@ export function Farewise() {
         {samples(prompt).length > 0 && (
           <div className="mt-5">
             <p className="text-muted">{s.samples}</p>
-            <ul className="mt-1 space-y-1">
+            <ul className="mt-1 space-y-1 pointer-coarse:mt-0 pointer-coarse:space-y-0">
               {samples(prompt).map((text) => (
                 <li key={text}>
-                  <button disabled={busy} onClick={() => send(text)} className="text-left text-lg underline decoration-line underline-offset-4 hover:decoration-ink">
+                  <button disabled={busy} onClick={() => send(text)} className="tap text-left text-lg underline decoration-line underline-offset-4 hover:decoration-ink">
                     {text}
                   </button>
                 </li>
@@ -180,14 +180,14 @@ export function Farewise() {
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-muted">
-          <button className="underline underline-offset-4" onClick={() => void f.speak(prompt)}>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-muted pointer-coarse:mt-3 pointer-coarse:gap-y-0">
+          <button className="tap underline underline-offset-4" onClick={() => void f.speak(prompt)}>
             {s.replay}
           </button>
-          <button className="underline underline-offset-4" aria-pressed={f.muted} onClick={f.toggleMute}>
+          <button className="tap underline underline-offset-4" aria-pressed={f.muted} onClick={f.toggleMute}>
             {f.muted ? s.unmute : s.mute}
           </button>
-          <label className="cursor-pointer underline underline-offset-4 focus-within:outline-2">
+          <label className="tap cursor-pointer underline underline-offset-4 focus-within:outline-2">
             {s.upload}
             <input
               type="file"
@@ -201,7 +201,7 @@ export function Farewise() {
               }}
             />
           </label>
-          <button className="underline underline-offset-4" onClick={f.reset}>
+          <button className="tap underline underline-offset-4" onClick={f.reset}>
             {s.startOver}
           </button>
         </div>
@@ -212,7 +212,7 @@ export function Farewise() {
           <h2 className="text-muted">{s.offer}</h2>
           <p className="mt-1 max-w-prose text-xl">{offer}</p>
           <button
-            className="mt-3 underline underline-offset-4"
+            className="tap mt-3 underline underline-offset-4 pointer-coarse:mt-1"
             onClick={() => void navigator.clipboard.writeText(offer).then(() => setCopied(true), () => {})}
           >
             {copied ? s.copied : s.copy}

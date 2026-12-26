@@ -9,6 +9,13 @@
   --color-alert: #b3261e;
 }
 
+/* Room for a finger around small text buttons, only on touch screens. */
+@utility tap {
+  @media (pointer: coarse) {
+    padding-block: 0.625rem;
+  }
+}
+
 @layer base {
   html {
     color-scheme: light;
