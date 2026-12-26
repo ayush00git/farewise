@@ -107,6 +107,11 @@ export function Farewise() {
         {f.error && (
           <p className="mt-1 text-lg text-alert" role="alert">
             {s.errors[f.error]}
+            {f.retry && (
+              <button className="ml-3 text-ink underline underline-offset-4" onClick={f.retry}>
+                {s.tryAgain}
+              </button>
+            )}
           </p>
         )}
 

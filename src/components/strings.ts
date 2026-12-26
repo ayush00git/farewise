@@ -41,8 +41,9 @@ const en = {
     busy: 'Too many requests. Try again in a minute.',
     daily_limit: 'You have reached today’s limit for this demo. Try again tomorrow.',
     out_of_credits: 'The demo has run out of Sarvam credits.',
-    unavailable: 'Sarvam did not respond. Try again.',
+    unavailable: 'Sarvam did not respond.',
   },
+  tryAgain: 'Try again',
   fields: {
     pricing: 'Price',
     returnBilled: 'Empty return',
@@ -110,8 +111,9 @@ const hi: Strings = {
     busy: 'बहुत सारे सवाल आ गए। एक minute बाद कोशिश कीजिए।',
     daily_limit: 'आज की limit पूरी हो गई। कल फिर कोशिश कीजिए।',
     out_of_credits: 'Demo के Sarvam credits ख़त्म हो गए हैं।',
-    unavailable: 'Sarvam से जवाब नहीं आया। फिर कोशिश कीजिए।',
+    unavailable: 'Sarvam से जवाब नहीं आया।',
   },
+  tryAgain: 'फिर कोशिश कीजिए',
   fields: {
     pricing: 'दाम',
     returnBilled: 'ख़ाली वापसी',

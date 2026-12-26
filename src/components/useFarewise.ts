@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Field, Lang, ListenResponse, QuoteId, Sayable, Trip, UnderstandRequest, UnderstandResponse } from '@/contract';
 import { counterOffer, emptyTerms, priceRange } from '@/engine';
 import { say } from '@/phrases';
+import { ApiError, post } from './post';
 import type { ErrorCode } from './strings';
 import { editTrip, heardNothing, newTalk, openQuestion, promptFor, reliable, removeTerms, takeTurn } from './turn';
 
@@ -11,33 +12,13 @@ const TRIP: Trip = { distanceKm: 350, type: 'one_way', days: 1, nights: 0 };
 
 const fresh = () => newTalk(TRIP, { A: emptyTerms(), B: emptyTerms() });
 
-class ApiError extends Error {
-  constructor(readonly code: ErrorCode) {
-    super(code);
-  }
-}
-
-async function post(path: string, body: FormData | object): Promise<Response> {
-  let res: Response;
-  try {
-    res = await fetch(path, body instanceof FormData ? { method: 'POST', body } : {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-  } catch {
-    throw new ApiError('unavailable');
-  }
-  if (res.ok) return res;
-  const { error } = (await res.json().catch(() => ({}))) as { error?: string };
-  const known: ErrorCode[] = ['too_long', 'not_audio', 'busy', 'daily_limit', 'out_of_credits'];
-  throw new ApiError(known.find((k) => k === error) ?? 'unavailable');
-}
+/** One thing a visitor said, kept so it can be sent again. */
+type Input = { text: string } | { clip: Blob | null };
 
 export function useFarewise() {
   const [state, setState] = useState(fresh);
   const [phase, setPhase] = useState<Phase>('idle');
-  const [error, setError] = useState<ErrorCode | null>(null);
+  const [problem, setProblem] = useState<{ code: ErrorCode; unsent?: { input: Input; quote: QuoteId } } | null>(null);
   const [lang, switchLang] = useState<Lang>('hi-IN');
   const [muted, setMuted] = useState(false);
   const [picked, setPicked] = useState<QuoteId | null>(null);
@@ -99,11 +80,11 @@ export function useFarewise() {
   const speaker = picked ?? target;
 
   const submit = useCallback(
-    async (input: { text: string } | { clip: Blob | null }, quote: QuoteId) => {
+    async (input: Input, quote: QuoteId) => {
       const id = ++run.current;
       const current = () => run.current === id;
       hush();
-      setError(null);
+      setProblem(null);
       try {
         let said: Pick<ListenResponse, 'text' | 'words'> = { text: 'text' in input ? input.text.trim() : '', words: [] };
         const turnId = `t${id}`;
@@ -137,7 +118,8 @@ export function useFarewise() {
         setPicked(null);
         if (!live.current.muted) void speak(promptFor(next));
       } catch (err) {
-        if (current()) setError(err instanceof ApiError ? err.code : 'unavailable');
+        const code = err instanceof ApiError ? err.code : 'unavailable';
+        if (current()) setProblem({ code, unsent: code === 'unavailable' || code === 'busy' ? { input, quote } : undefined });
       } finally {
         if (current()) setPhase('idle');
       }
@@ -147,11 +129,13 @@ export function useFarewise() {
 
   const setTrip = useCallback((trip: Trip) => {
     hush();
+    setProblem(null);
     setState((s) => editTrip(s, trip));
   }, [hush]);
 
   const remove = useCallback((quote: QuoteId, fields: Field[]) => {
     hush();
+    setProblem(null);
     setState((s) => removeTerms(s, quote, fields));
   }, [hush]);
 
@@ -160,7 +144,7 @@ export function useFarewise() {
     hush();
     setState(fresh());
     setPhase('idle');
-    setError(null);
+    setProblem(null);
     setHeard(null);
     setPicked(null);
     setClips((c) => {
@@ -184,7 +168,9 @@ export function useFarewise() {
     prompt,
     speaker,
     phase,
-    error,
+    error: problem?.code ?? null,
+    /** Sends the last words again. Gone once the trip or a term changes, because they may then answer another question. */
+    retry: problem?.unsent ? () => void submit(problem.unsent!.input, problem.unsent!.quote) : null,
     lang,
     muted,
     heard,
@@ -196,7 +182,7 @@ export function useFarewise() {
     setLang,
     setPicked,
     setTrip,
-    setError,
+    setError: (code: ErrorCode | null) => setProblem(code && { code }),
     toggleMute,
     submit,
     remove,
