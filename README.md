@@ -10,6 +10,8 @@
 >
 > Same ₹18. One phrase decides it.
 
+![Farewise on a phone: it asks Driver B about the empty return, names the cheaper driver with a counter-offer to copy, and shows the words behind every term](docs/screens.png)
+
 Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), **Save More Money** track.
 
 ## How it works
@@ -63,17 +65,20 @@ Measured on 25 December 2026 against the live Sarvam API.
 | Seventh 24 | 18 of 24 | 0 |
 | Eighth 24 | 20 of 24 | 0 |
 
-Each set was written after the mistakes in the one before it were fixed. New phrasings still catch it out, so expect it to miss some terms in a real call. The rules have not changed since the eighth set was run. Of the 53 misses since the first set, 50 did not name a wrong winner: Farewise asked something it should already have known. The other three named the wrong driver. The latest was a driver who corrected his price twice, where Farewise kept the second figure instead of the final one.
+Each set was written after the mistakes in the one before it were fixed. New phrasings still catch it out, so expect it to miss some terms in a real call. Three rules have been tightened since the eighth set was run: "included in the fare" now settles only the charge that was asked about, a refusal to answer is never read as a "no", and "nahi bata sakta" (can't say) is no longer taken for the driver's bata. Of the 53 misses since the first set, 50 did not name a wrong winner: Farewise asked something it should already have known. The other three named the wrong driver. The latest was a driver who corrected his price twice, where Farewise kept the second figure instead of the final one.
 
 **Checks that nothing broke: these were used to find and fix mistakes, so they say little about new conversations**
 
 | Test set | Right | Wrong winner named |
 |---|---|---|
-| The same 192 conversations after fixes | 180 of 192 | 0 |
+| The same 192 conversations after fixes, with fresh model answers | 168 of 192 | 0 |
 | 46 conversations used during development | 46 of 46 | 0 |
-| 30 short replies | 30 of 30 | 0 |
+| 32 short replies | 32 of 32 | 0 |
+| 74 suggestion bubbles, Hindi and English, each settling its question | 74 of 74 | 0 |
 | 50 "who pays for this?" questions | 48 of 50 | 0 |
 | 12 spoken quotes, each clean and as noisy phone audio | 24 of 24 | 0 |
+
+The model does not answer the same way every time: the 192 conversations scored 180 on an earlier run and 168 on 26 December. That later run first named one wrong driver, which led to the rule about refusals. In the "who pays?" questions, one of the two misses said that everything was included when only two charges were. The rules around it catch that one, so it does not reach the fare.
 
 The spoken quotes use macOS voices, not real drivers.
 
@@ -91,5 +96,6 @@ The spoken quotes use macOS voices, not real drivers.
 | `src/engine` | Fare ranges, the decision, which question to ask, the counter-offer |
 | `src/server` | Sarvam calls, and the checks between the model and the maths |
 | `src/phrases` | Every line Farewise says, in Hindi and English |
-| `src/components` | The page, and the rules for what happens after each reply (`turn.ts`) |
+| `src/chat` | The conversation shown on screen, as plain data |
+| `src/components` | The chat page, and the rules for what happens after each reply (`turn.ts`) |
 | `evals` | Conversations and spoken quotes used to measure accuracy |
