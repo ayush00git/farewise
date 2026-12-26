@@ -23,6 +23,8 @@ const CASES: [QuestionId, string, Partial<Record<Field, unknown>> | null][] = [
   ['minKm', 'koi minimum nahi hai', { minKm: { km: 0, per: 'trip' } }],
   ['minKm', 'नहीं, जितना चलेगा उतना', { minKm: { km: 0, per: 'trip' } }],
   ['tolls', 'included hai', { tolls: included }],
+  ['tolls', 'Included in the fare', { tolls: included }],
+  ['stateTax', 'किराये में शामिल है', { stateTax: included }],
   ['tolls', 'नहीं, अलग से', { tolls: extra }],
   ['tolls', '400 lagega', { tolls: amount(400, 'unclear') }],
   ['tolls', 'around 600 total', { tolls: amount(600, 'trip') }],

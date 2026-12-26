@@ -268,3 +268,11 @@ describe('an extra we have no field for', () => {
     expect(promptFor(await talk({}, 8500, [hill, ['Nahi, total ₹8800', [flat(8800)]]]))).toMatchObject({ kind: 'winner', quote: 'A', savesAtLeast: 300 });
   });
 });
+
+it.each(['Included in the fare', 'It’s included for the whole trip', 'सिर्फ वही पैकेज में शामिल है', 'extra nahi hai'])('"%s" about one charge does not hide the others', async (words) => {
+  const t = await talk({}, 8500, [['₹7800', [flat(7800)]], (t) => ({ ...t, asked: [{ quote: 'B', question: 'confirm_total' }, { quote: 'B', question: 'what_extra' }] })]);
+  const about = openQuestion(t);
+  expect(about).toMatchObject({ kind: 'ask', quote: 'B', question: 'driverAllowance' });
+  const answer = await understand({ quote: 'B', text: words, question: about }, { label: async () => [all(words)], lookAgain: async () => [] });
+  expect(promptFor(takeTurn(t, 'B', { turnId: 'x', text: words }, answer, about))).not.toMatchObject({ kind: 'winner', quote: 'B' });
+});

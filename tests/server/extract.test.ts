@@ -53,6 +53,19 @@ describe('evidence', () => {
 });
 
 describe('included or extra', () => {
+  it.each([
+    'Included in the fare', 'किराये में शामिल है', 'included hai', 'wo cover ho jayega, included',
+    'That one is included in the package', 'It’s included for the whole trip', 'सिर्फ वही पैकेज में शामिल है', 'poore package mein included hai',
+    'extra nahi hai', 'अलग से नहीं लगेगा', 'uska saara kharcha included',
+  ])('"%s" settles only the charge we asked about', (text) => {
+    expect(values(run(text, [t(text, 'everything_included')], { question: ask({ question: 'tolls' }) }).patches)).toEqual({ tolls: included });
+  });
+
+  it.each(['sab included hai', 'सब शामिल है', 'all included', 'baaki sab included', 'everything is included in the fare', 'aur kuch nahi, included hai', 'kuch extra nahi', 'extra kuch nahi lagega', 'koi extra charge nahi', 'no extra charges'])('"%s" still settles every charge', (text) => {
+    expect(values(run(text, [t(text, 'everything_included')], { question: ask({ question: 'tolls' }) }).patches)).toEqual(
+      { tolls: included, driverAllowance: included, parking: included, stateTax: included, nightCharge: included, gst: included });
+  });
+
   it('"toll aur driver sab mila ke" covers only those two', () => {
     const text = '₹18 किलोमीटर लगेगा, toll और driver सब मिला के।';
     expect(values(run(text, [t('toll और driver सब मिला के', 'everything_included')]).patches)).toEqual({ tolls: included, driverAllowance: included });
@@ -473,4 +486,46 @@ describe('found with the fourth unseen set', () => {
     const r = toPatches([t('टोल का, हाँ, आना जाना दोनों का आठ सौ पंद्रह', 'toll_extra_unstated')], { quote: 'B', text }, { toll: 'included' });
     expect(values(r.patches)).toMatchObject({ tolls: extra });
   });
+});
+
+describe('a refusal the model also labels as an answer', () => {
+  const words = 'देखो वापसी का ना, वो मैं अभी नहीं बताने वाला, पहले पार्टी से बात होगी';
+  it.each([
+    ['return_not_charged', words, words],
+    ['return_not_charged', 'वापसी का ना', 'वो मैं अभी नहीं बताने वाला'],
+    ['return_is_charged', words, words],
+  ] as const)('%s «%s» does not count beside «%s»', (label, said, refusal) => {
+    const r = run(words, [t(said, label), t(refusal, 'refuses_to_answer')], { question: ask({ question: 'returnBilled' }) });
+    expect(r.patches).toMatchObject([{ field: 'returnBilled', refused: true }]);
+  });
+
+  it('holds for a charge we asked about', () => {
+    const text = 'toll ka na, wo main abhi nahi bata sakta';
+    const r = run(text, [t('toll ka na', 'toll_included'), t('wo main abhi nahi bata sakta', 'refuses_to_answer')], { question: ask({ question: 'tolls' }) });
+    expect(values(r.patches)).toEqual({ tolls: 'refused' });
+  });
+
+  it('leaves the answer alone when he refuses something else', () => {
+    const text = 'wapsi ka nahi lagega. GST ka abhi nahi bata sakta';
+    const r = run(text, [t('wapsi ka nahi lagega', 'return_not_charged'), t('GST ka abhi nahi bata sakta', 'refuses_to_answer')], { question: ask({ question: 'returnBilled' }) });
+    expect(values(r.patches)).toMatchObject({ returnBilled: false });
+  });
+});
+
+it('"toll aur driver sab mila ke" covers those two, even when the second look says everything is covered', () => {
+  const text = '7200 flat, toll aur driver sab mila ke.';
+  const price = t('7200 flat', 'flat_price', 7200, 'trip');
+  for (const terms of [[price], [price, t('toll aur driver sab mila ke', 'everything_included')], [price, t('toll aur driver sab mila ke', 'toll_included'), t('toll aur driver sab mila ke', 'driver_allowance_included')]]) {
+    const got = values(toPatches(terms, { quote: 'B', text }, { everything_else: 'included', toll: 'included', driver_allowance: 'included' }).patches);
+    for (const field of ['parking', 'stateTax', 'nightCharge', 'gst']) expect(got, terms.map((x) => x.words).join(' | ')).not.toHaveProperty(field);
+  }
+});
+
+it.each<[string, Partial<Record<string, unknown>>]>([
+  ['toll included hai, baaki main nahi bata sakta', { tolls: included }],
+  ['toll included hai, sab bata diya', { tolls: included }],
+  ['toll aur bata included', { tolls: included, driverAllowance: included }],
+  ['toll aur driver bata included hai', { tolls: included, driverAllowance: included }],
+])('"%s" reads "bata" as money only when it is', (text, want) => {
+  expect(values(run(text, [t(text, 'toll_included')], { question: ask({ question: 'tolls' }) }).patches)).toEqual(want);
 });

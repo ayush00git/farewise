@@ -20,8 +20,10 @@ import { CUSTOMER_PAYS, MAY_COVER_ALL, type Item, type Verdict, type Verdicts } 
  * and a wrong one costs the customer money.
  */
 
+/** "Bata" is the driver's allowance, except in "nahi bata sakta" and "bata diya", where it means "tell". */
+const DRIVER_ALLOWANCE = /driver|ड्राइवर|\bbhatt?a\b|\bbatta\b|(?<!\bnahi+n? )\bbata\b(?!\s+(?:nahi+n?\s+)?(?:sak|di|du|doo|de|do\b|raha|rahe|chuk|paa?[uy]))|भत्त|allowance|\bd\.?a\b/i;
 const CHARGES: { prefix: Exclude<Item, 'everything_else' | 'return_trip'>; field: ChargeField; named: RegExp }[] = [
-  { prefix: 'driver_allowance', field: 'driverAllowance', named: /driver|ड्राइवर|\bbh?att?a\b|भत्त|allowance|\bd\.?a\b/i },
+  { prefix: 'driver_allowance', field: 'driverAllowance', named: DRIVER_ALLOWANCE },
   { prefix: 'toll', field: 'tolls', named: /toll|टोल/i },
   { prefix: 'parking', field: 'parking', named: /parking|पार्किंग/i },
   { prefix: 'state_tax', field: 'stateTax', named: /state|border|permit|स्टेट|बॉर्डर|परमिट|(?<!gst )\btax\b|टैक्स/i },
@@ -124,6 +126,13 @@ const NOTHING_AFTER =
 const THE_REST = /\brest\b|after that|remaining|\bother\b|\belse\b|baa?ki|बाकी|bach[ae]|बच[ाे]|(?:aur|और)\s+(?:kuch|कुछ)|alawa|अलावा|(?:uske|उसके|iske|इसके) (?:baad|बाद|upar|ऊपर)/iu;
 /** "No extra charges" leaves an earlier toll alone, unless it comes with a final price. */
 const NO_EXTRA = /\bno (?:further|more|extra|additional)\b|nothing (?:extra|more)/i;
+/**
+ * Asked about the toll, "included in the package" and "extra nahi hai" settle the toll. Only words such as "all",
+ * "nothing extra" or "the rest" reach the other charges. "Whole" and "package" say where it is included, not what.
+ */
+const JUST_ONE = /\b(?:only|just) (?:that|this|it)\b|\bthat one\b|\b(?:sirf|bas|keval) (?:wo|woh|wahi|vahi|yahi|ye|yeh)\b|(?:सिर्फ़?|बस|केवल) (?:वो|वह|वही|यही|ये|यह)(?![\p{L}\p{M}])|\b(?:is|us)k[aei] (?:saa?r|poo?r)[aei]\b|(?:इस|उस)क[ाेी] (?:सार|पूर)[ाेी]/iu;
+const STRETCHES = [EVERYTHING, SAB, NOTHING_AFTER, REST_IS_MINE, THE_REST, NO_EXTRA, /\bsaa?r[aei]\b|सार[ाेी]|(?<!\bat )\ball\b|\bevery|(?:extra|alag|अलग|एक्स्ट्रा|upar|ऊपर)\s*(?:se|से)?\s*(?:kuch|कुछ|koi|कोई)/i];
+const stretches = (words: string) => !JUST_ONE.test(words) && (STRETCHES.some((r) => r.test(words)) || (NO_MORE.test(words) && /extra|alag|अलग|एक्स्ट्रा|upar|ऊपर|hidden/i.test(words)));
 /** Small words that can sit beside "extra" without naming anything. */
 const FILLER = new Set(
   ('extra alag alag-se separate separately upar ऊपर अलग एक्स्ट्रा se से bas बस only just and aur और bhi भी hai hain है हैं he hoga honge होगा होंगे lagega lagenge lagta lagti lagte लगेगा लगेंगे लगता लगती ' +
@@ -367,6 +376,9 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
   const flat: { amount?: LabelledTerm; km?: number; perKm?: number; unsure?: boolean } = {};
   let refused = false;
   let agreed: LabelledTerm | undefined;
+  /** "Wapsi ka na, wo main abhi nahi bataunga" comes back both as "not charged" and as a refusal. The refusal counts. */
+  const dodged = (field: Field, t: LabelledTerm) =>
+    asked?.question === field && supported.some((r) => r.label === 'refuses_to_answer' && (r.words === t.words || !CHARGES.some((c) => c.field !== field && c.named.test(r.words))));
   /** The driver named an extra that fits none of our charges. */
   let unplaced = false;
   /** Charges that were mentioned but left open, so "the rest is included" does not cover them. */
@@ -423,12 +435,12 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
       case 'return_is_charged':
         // "Toll aana-jaana dono ka 815" is about the toll.
         if (askedCharge && supported.some((x) => x.label.startsWith(askedCharge.prefix) && x.words.includes(t.words))) break;
-        if (PUTS_OFF.test(t.words)) refused = true;
+        if (PUTS_OFF.test(t.words) || dodged('returnBilled', t)) refused = true;
         // "For a one-way drop I bill the empty return too."
         else if (!ONE_SIDE.test(t.words) || BOTH_SIDES.test(t.words) || (RETURNS.test(t.words) && !WORD_NO.test(t.words))) put({ field: 'returnBilled', value: true, ...evidence(t) });
         break;
       case 'return_not_charged':
-        if (PUTS_OFF.test(t.words)) refused = true;
+        if (PUTS_OFF.test(t.words) || dodged('returnBilled', t)) refused = true;
         else if (ONE_SIDE.test(t.words) || (!BOTH_SIDES.test(t.words) && (WORD_NO.test(text) || FREE.test(t.words)))) {
           put({ field: 'returnBilled', value: false, ...evidence(t) });
         } else {
@@ -464,7 +476,7 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
           putFigure({ field: c.field, value: { kind: 'amount', amount, per }, ...evidence(t) }, amount, within(amount, PLAUSIBLE.charge), t);
           break;
         }
-        if (PUTS_OFF.test(t.words) && asked?.question === c.field) {
+        if ((PUTS_OFF.test(t.words) && asked?.question === c.field) || (kind === 'included' && dodged(c.field, t))) {
           refused = true;
           break;
         }
@@ -698,6 +710,7 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
     const named = CHARGES.filter((c) => c.named.test(t.words));
     // "Toll aur driver sab mila ke" covers those two. "Sab kuch included" and "tax samet sab" cover everything.
     const all = !named.length || EVERYTHING.test(t.words) || REST_IS_MINE.test(t.words) || ((SAB.test(t.words) || /\bsaa?r[aei]\b|सार[ाेी]|\ball\b/i.test(t.words)) && (EXCEPT.test(t.words) || SAMET.test(t.words)));
+    const one = askedCharge && !named.length && !stretches(t.words) ? [askedCharge] : undefined;
     if (NOT_INCLUDED.test(t.words) || NOT_EVERYTHING.test(t.words)) continue;
     const goodNews = NOTHING_MORE.test(t.words) || NOT_EXTRA.test(t.words);
     const denied = WORD_NO.test(t.words.replace(OTHER_NO, ' ')) || around(text, t.words).negated;
@@ -709,14 +722,15 @@ export function toPatches(terms: LabelledTerm[], req: UnderstandRequest, verdict
         else undecided.add(c.field);
       }
       if (secondLook('everything_else') !== 'included') continue;
-      for (const c of CHARGES) include(c, t);
-      settledAll = true;
+      for (const c of one ?? CHARGES) include(c, t);
+      settledAll ||= !one;
+      someOnly ||= !!one;
       continue;
     }
     if (EXCEPT.test(t.words)) for (const c of named) if (!found.has(c.field)) put({ field: c.field, value: { kind: 'extra_unstated' }, ...evidence(t) });
-    for (const c of all ? CHARGES : named) include(c, t);
-    settledAll ||= all;
-    someOnly ||= !all;
+    for (const c of one ?? (all ? CHARGES : named)) include(c, t);
+    settledAll ||= all && !one;
+    someOnly ||= !all || !!one;
   }
   // The model may give the price and miss "sab mila ke" beside it.
   const priceGiven = found.has('pricing') || checks.some((c) => c.field === 'pricing') || asked?.question === 'confirm_total' || asked?.question === 'what_extra';
