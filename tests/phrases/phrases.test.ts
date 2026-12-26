@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Lang, Question, QuestionId, Sayable, ValueCheck } from '../../src/contract';
-import { say, show } from '../../src/phrases';
+import { reason, say, show } from '../../src/phrases';
 import { km, money } from '../../src/phrases/numbers';
 
 const ask = (question: QuestionId, more: Partial<Question> = {}): Question => ({
@@ -64,6 +64,11 @@ describe.each<Lang>(['en-IN', 'hi-IN'])('speech in %s', lang => {
     expect(say(check, lang)).not.toContain('NEVER READ');
     expect(say(answers[9]!, lang)).not.toMatch(/rupee|रुप/);
   });
+
+  it('asks about nights for an overnight charge and days for the driver allowance', () => {
+    expect(say(ask('nightCharge', { amount: 500 }), lang)).toContain(hi ? 'हर रात' : 'per night');
+    expect(say(ask('driverAllowance', { amount: 500 }), lang)).toContain(hi ? 'हर दिन' : 'per day');
+  });
 });
 
 it('speaks paise, Indian number groupings and fractional distances', () => {
@@ -105,15 +110,35 @@ describe.each<Lang>(['hi-IN', 'en-IN'])('on-screen notation in %s', lang => {
 
   it('separates sentences in display and speech', () => {
     for (const input of inputs) {
-      for (const render of [show, say]) {
+      for (const render of [show, reason, say]) {
         expect.soft(render(input, lang)).not.toMatch(/[.!?।]\p{L}/u);
       }
     }
   });
 
-  it('preserves the wording across speech and display for every outcome', () => {
+  it('keeps the verdict to one sentence and gives the reason separately', () => {
+    const winner: Sayable = { kind: 'winner', quote: 'A', savesAtLeast: 250, savesAtMost: null,
+      skipped: [{ quote: 'B', field: 'tolls', reason: 'NEVER READ THIS' }] };
+    expect(show(winner, lang)).toBe(lang === 'hi-IN'
+      ? 'Driver A के साथ कम से कम ₹250 की बचत होगी।'
+      : 'You save at least ₹250 with Driver A.');
+    const why = reason(winner, lang);
+    expect(why).toContain(lang === 'hi-IN' ? 'टोल' : 'toll');
+    expect(why).toBe(why.trim());
+    expect(say(winner, lang)).toBe(say({ ...winner, skipped: [] }, lang) + ' ' + why);
+  });
+
+  it('keeps the reason empty when there is nothing to explain', () => {
     for (const input of inputs) {
-      const line = show(input, lang);
+      const why = reason(input, lang);
+      if (input.kind !== 'winner' || !input.skipped.length) expect(why).toBe('');
+      else expect(why.trim()).not.toBe('');
+    }
+  });
+
+  it('preserves the combined wording across speech and display for every outcome', () => {
+    for (const input of inputs) {
+      const line = [show(input, lang), reason(input, lang)].filter(Boolean).join(' ');
       expect(line).not.toMatch(/undefined|NaN|NEVER READ/);
       const spoken = line
         .replace(/₹(\d+(?:,\d+)*(?:\.\d+)?)/g, (_, n: string) => money(Number(n.replaceAll(',', '')), lang))
@@ -123,6 +148,11 @@ describe.each<Lang>(['hi-IN', 'en-IN'])('on-screen notation in %s', lang => {
       expect(spoken).toBe(say(input, lang));
     }
   });
+});
+
+it('shows the exact saving without repeating the driver or the explanation', () => {
+  expect(show(answers[1]!, 'en-IN')).toBe('You save ₹2,200 with Driver B.');
+  expect(show(answers[1]!, 'hi-IN')).toBe('Driver B के साथ ₹2,200 की बचत होगी।');
 });
 
 it('renders a directly shareable offer that distinguishes the rival price from the request', () => {

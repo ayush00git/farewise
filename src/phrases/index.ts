@@ -1,4 +1,4 @@
-import type { ChargeField, Lang, Question, QuoteId, Say, Sayable, Skipped, ValueCheck } from '../contract';
+import type { ChargeField, Lang, Question, QuoteId, Say, Sayable, ValueCheck } from '../contract';
 import { km, money } from './numbers';
 
 const names: Record<Lang, Record<ChargeField, string>> = {
@@ -16,7 +16,7 @@ const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'IN
   minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const kilometres = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 6 });
 
-// Sentences are shared. Only the notation for units, figures and names changes.
+// Screen and speech share the wording, with different notation for units, figures and names.
 function notation(lang: Lang, screen: boolean) {
   const hi = lang === 'hi-IN';
   return {
@@ -37,25 +37,25 @@ function ask(q: Question, fmt: Notation): string {
   switch (q.question) {
     case 'returnBilled':
       return hi
-        ? 'यहाँ से ड्रॉप तक ' + distance + ' हैं। क्या आप खाली वापसी का किराया भी लेंगे?'
-        : 'The drop is ' + distance + ' away. Will you also charge for the empty return?';
+        ? distance + ' के ड्रॉप पर क्या खाली वापसी का किराया भी लगेगा?'
+        : 'It’s ' + distance + ' one way. Do you charge for the empty return?';
     case 'minKm':
       return hi
-        ? 'आप कम से कम कितने किलोमीटर का किराया लेते हैं? ये हर दिन का है या पूरी ट्रिप का?'
-        : 'Is there a minimum distance charge? How many kilometres, and is that per day or for the whole trip?';
+        ? 'मिनिमम कितने किलोमीटर हैं? हर दिन के या पूरी ट्रिप के?'
+        : 'What’s the minimum distance? Is it per day or for the whole trip?';
     case 'pricing':
       return hi
-        ? 'पूरा पैकेज बता दीजिए। कितने रुपये में कितने किलोमीटर, और उसके बाद हर किलोमीटर का कितना लगेगा?'
-        : 'Could you confirm the package price, how many kilometres it covers, and the rate for each extra kilometre?';
+        ? 'पैकेज कितने का है? कितने किलोमीटर शामिल हैं और उसके बाद क्या रेट है?'
+        : 'What’s the package price, how many kilometres are included and what’s the rate after that?';
     case 'confirm_total':
     case 'confirmedTotal':
       if (q.proposedTotal === undefined) return hi
         ? 'सारे खर्चे मिलाकर पूरी ट्रिप का फाइनल किराया कितना होगा?'
         : 'What is the final fare for the whole trip, including all charges?';
       return hi
-        ? 'तो ' + distance + ' की पूरी ट्रिप के लिए टोल, ड्राइवर का भत्ता और बाकी सारे खर्चे मिलाकर ' +
+        ? distance + ' के लिए टोल, भत्ता और बाकी सारे खर्चे मिलाकर ' +
           rs(q.proposedTotal) + ' फाइनल हैं?'
-        : 'Can you confirm the total for ' + distance + ' is ' + rs(q.proposedTotal) +
+        : 'Is ' + rs(q.proposedTotal) + ' final for ' + distance +
           ', including tolls, driver allowance and all other charges?';
     case 'what_extra':
       return hi
@@ -65,10 +65,11 @@ function ask(q: Question, fmt: Notation): string {
       const name = names[lang][q.question];
       if (q.amount !== undefined) {
         const figure = rs(q.amount);
+        const night = q.question === 'nightCharge';
         const fee = q.question === 'driverAllowance' ? 'ड्राइवर के भत्ते' : name;
         return hi
-          ? 'आपने ' + fee + ' के लिए ' + figure + ' बताए थे। ये हर दिन के हैं या पूरी ट्रिप के?'
-          : 'For the ' + name + ', is ' + figure + ' for the whole trip, per day, or something else?';
+          ? fee + ' के ' + figure + ' ' + (night ? 'हर रात' : 'हर दिन') + ' के हैं या पूरी ट्रिप के?'
+          : 'Is the ' + figure + ' ' + name + (night ? ' per night' : ' per day') + ' or for the whole trip?';
       }
       return hi
         ? 'क्या किराये में ' + name + ' शामिल है? अगर अलग है, तो पूरी ट्रिप में इसका कितना खर्च आएगा?'
@@ -77,8 +78,10 @@ function ask(q: Question, fmt: Notation): string {
   }
 }
 
-function skippedReason(items: Skipped[], winner: QuoteId, lang: Lang): string {
-  if (!items.length) return '';
+/** The page shows this only under the current verdict. */
+export function reason(prompt: Sayable, lang: Lang): string {
+  if (prompt.kind !== 'winner' || !prompt.skipped.length) return '';
+  const { skipped: items, quote: winner } = prompt;
   const hi = lang === 'hi-IN';
   // A loser-side lower bound lets us give a concrete explanation, even if the
   // driver never gave a price for any of the remaining extras.
@@ -87,12 +90,12 @@ function skippedReason(items: Skipped[], winner: QuoteId, lang: Lang): string {
     if (labels.length <= 3) {
       const list = new Intl.ListFormat(lang, { type: 'conjunction' }).format(
         hi ? labels.map(label => label === 'ड्राइवर का भत्ता' ? 'ड्राइवर के भत्ते' : label) : labels);
-      return hi ? ' दूसरे ड्राइवर से ' + list + ' का खर्च पूछने की ज़रूरत नहीं है। इससे फ़ैसला नहीं बदलेगा।'
-        : ' No need to ask the other driver about ' + list + '. It won’t change which fare is lower.';
+      return hi ? 'दूसरे ड्राइवर से ' + list + ' का खर्च पूछने से फ़ैसला नहीं बदलेगा।'
+        : 'Even if the other driver includes ' + list + ', this fare is cheaper.';
     }
   }
-  return hi ? ' बाकी शर्तें तय होने पर भी यही किराया सस्ता रहेगा।'
-    : ' The remaining terms cannot change which fare is cheaper.';
+  return hi ? 'बाकी शर्तें तय होने पर भी यही किराया सस्ता रहेगा।'
+    : 'The remaining terms cannot change which fare is cheaper.';
 }
 
 function check(input: ValueCheck, fmt: Notation): string {
@@ -119,7 +122,7 @@ function check(input: ValueCheck, fmt: Notation): string {
 
 // Never read arbitrary evidence, model output, or free-form "why" strings.
 function render(input: Sayable, fmt: Notation): string {
-  const { hi, lang, driver, rs } = fmt;
+  const { hi, driver, rs } = fmt;
   switch (input.kind) {
     case 'ask': return ask(input, fmt);
     case 'check_value': return check(input, fmt);
@@ -131,8 +134,8 @@ function render(input: Sayable, fmt: Notation): string {
         ? 'किराये की बात साफ़ नहीं हुई। इस ट्रिप का किराया या कोई अलग खर्चा बता दीजिए।'
         : 'I couldn’t pick out a fare. Please tell me the rate or any extra charges for this trip.';
     case 'need_price':
-      return hi ? driver(input.quote) + ' ने कितना किराया बताया? प्रति किलोमीटर का रेट या पूरी ट्रिप का दाम बता दीजिए।'
-        : 'What did ' + driver(input.quote) + ' quote, per kilometre or for the whole trip?';
+      return hi ? driver(input.quote) + ' ने कितना किराया बताया?'
+        : 'What did ' + driver(input.quote) + ' quote?';
     case 'tie': return hi ? 'दोनों का कुल किराया बराबर है।' : 'Both fares come to the same total.';
     case 'conditional':
       if (input.threshold) {
@@ -149,9 +152,8 @@ function render(input: Sayable, fmt: Notation): string {
       const savings = input.savesAtMost === null ? (hi ? 'कम से कम ' : 'at least ') + lower
         : input.savesAtMost === input.savesAtLeast ? lower
         : lower + (hi ? ' से ' : ' to ') + rs(input.savesAtMost) + (hi ? ' तक' : '');
-      const result = hi ? who + ' के साथ ' + savings + ' की बचत होगी।'
+      return hi ? who + ' के साथ ' + savings + ' की बचत होगी।'
         : 'You save ' + savings + ' with ' + who + '.';
-      return result + skippedReason(input.skipped, input.quote, lang);
     }
     case 'counter':
       return hi ? 'नमस्ते जी, मुझे इसी ट्रिप के लिए ' + rs(input.rivalTotal) +
@@ -161,5 +163,9 @@ function render(input: Sayable, fmt: Notation): string {
   }
 }
 
-export const say: Say = (input, lang) => render(input, notation(lang, false));
+export const say: Say = (input, lang) => {
+  const line = render(input, notation(lang, false));
+  const why = reason(input, lang);
+  return why ? line + ' ' + why : line;
+};
 export const show: Say = (input, lang) => render(input, notation(lang, true));
