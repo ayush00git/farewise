@@ -1,5 +1,5 @@
 import type { UnderstandRequest, UnderstandResponse } from '@/contract';
-import { say } from '@/phrases';
+import { asked } from './asked';
 import { toPatches } from './extract';
 import type { LabelledTerm } from './labels';
 import { label, lookAgain } from './sarvam';
@@ -10,7 +10,7 @@ export async function understand(
   req: UnderstandRequest,
   model: { label: typeof label; lookAgain: typeof lookAgain } = { label, lookAgain },
 ): Promise<UnderstandResponse & { terms: LabelledTerm[] }> {
-  const question = req.question ? say(req.question, 'hi-IN') : null;
+  const question = req.question ? asked(req.question) : null;
   const terms = await model.label(req.text, question);
   let result = toPatches(terms, req);
   if (result.doubts.length) {
