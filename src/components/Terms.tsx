@@ -1,8 +1,7 @@
-import type { Field, Lang, QuoteId, QuoteTerms } from '@/contract';
+import type { Field, Lang, QuoteTerms } from '@/contract';
 import { describe, FIELDS, STRINGS } from './strings';
 
 interface Props {
-  id: QuoteId;
   terms: QuoteTerms;
   disabled: boolean;
   lang: Lang;
@@ -12,7 +11,7 @@ interface Props {
 }
 
 /** Every term beside the driver's own words, so nothing has to be taken on trust. */
-export function Terms({ id, terms, disabled, lang, clips, onPlay, onRemove }: Props) {
+export function Terms({ terms, disabled, lang, clips, onPlay, onRemove }: Props) {
   const s = STRINGS[lang];
   const flat = terms.pricing.status === 'known' && terms.pricing.value.kind === 'flat';
   const shown = FIELDS.filter((f) => {
@@ -29,11 +28,7 @@ export function Terms({ id, terms, disabled, lang, clips, onPlay, onRemove }: Pr
     else rows.push({ fields: [f], key: isCharge ? key : f });
   }
   return (
-    <section aria-label={`${s.driver} ${id}`}>
-      <h3 className="border-b border-ink pb-2 text-lg font-semibold">
-        {s.driver} {id}
-      </h3>
-      <dl>
+      <dl className="mt-2">
         {rows.map(({ fields }) => {
           const f = fields[0]!;
           const term = terms[f];
@@ -63,6 +58,5 @@ export function Terms({ id, terms, disabled, lang, clips, onPlay, onRemove }: Pr
           );
         })}
       </dl>
-    </section>
   );
 }

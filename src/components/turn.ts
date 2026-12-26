@@ -61,6 +61,12 @@ export const verdict = (t: Talk): Decision => decide(t.trip, reliable(t, 'A'), r
 
 export const promptFor = (t: Talk): Sayable => t.pending[0]?.check ?? t.reprompt ?? verdict(t);
 
+/** The driver the line on screen is about, "sorry, say that again" included. After a verdict it is B. */
+export function awaits(t: Talk): QuoteId {
+  const p = promptFor(t);
+  return 'quote' in p && p.kind !== 'winner' ? p.quote : 'B';
+}
+
 /** What a driver is being asked right now, if anything. */
 export function openQuestion(t: Talk): Question | ValueCheck | undefined {
   if (t.pending[0]) return t.pending[0].check;

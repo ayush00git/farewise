@@ -1,33 +1,46 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { startThread, updateThread } from '@/chat/thread';
 import type { Field, Lang, ListenResponse, QuoteId, Sayable, Trip, UnderstandRequest, UnderstandResponse } from '@/contract';
 import { counterOffer, emptyTerms, priceRange } from '@/engine';
 import { say } from '@/phrases';
+import { suggest } from '@/phrases/suggestions';
 import { ApiError, post } from './post';
 import type { ErrorCode } from './strings';
-import { editTrip, heardNothing, newTalk, openQuestion, promptFor, reliable, removeTerms, takeTurn } from './turn';
-
-export type Phase = 'idle' | 'listening' | 'thinking';
+import { awaits, editTrip, heardNothing, newTalk, openQuestion, promptFor, reliable, removeTerms, takeTurn, verdict } from './turn';
 
 const TRIP: Trip = { distanceKm: 350, type: 'one_way', days: 1, nights: 0 };
 
-const fresh = () => newTalk(TRIP, { A: emptyTerms(), B: emptyTerms() });
+/** What is known, and the conversation that led there. Always changed together. */
+function fresh() {
+  const talk = newTalk(TRIP, { A: emptyTerms(), B: emptyTerms() });
+  return { talk, thread: startThread(promptFor(talk)) };
+}
 
 /** One thing a visitor said, kept so it can be sent again. */
 type Input = { text: string } | { clip: Blob | null };
 
+/** What was just said and is not part of the conversation yet. `text` is null until a recording is written down. */
+export interface Outbox {
+  input: Input;
+  quote: QuoteId;
+  text: string | null;
+}
+
 export function useFarewise() {
-  const [state, setState] = useState(fresh);
-  const [phase, setPhase] = useState<Phase>('idle');
-  const [problem, setProblem] = useState<{ code: ErrorCode; unsent?: { input: Input; quote: QuoteId } } | null>(null);
+  const [chat, setChat] = useState(fresh);
+  const [busy, setBusy] = useState(false);
+  const [outbox, setOutbox] = useState<Outbox | null>(null);
+  const [error, setError] = useState<ErrorCode | null>(null);
   const [lang, switchLang] = useState<Lang>('hi-IN');
   const [muted, setMuted] = useState(false);
   const [picked, setPicked] = useState<QuoteId | null>(null);
-  const [heard, setHeard] = useState<string | null>(null);
+  /** Words typed but not sent. They stay with the driver who was on screen when typing began. */
+  const [draft, setDraft] = useState<{ text: string; quote: QuoteId } | null>(null);
   const [clips, setClips] = useState<Record<string, string>>({});
 
-  const live = useRef({ state, lang, muted });
+  const live = useRef({ chat, lang, muted });
   useEffect(() => {
-    live.current = { state, lang, muted };
+    live.current = { chat, lang, muted };
   });
   /** Bumped on every new turn or reset, so late replies are ignored. */
   const run = useRef(0);
@@ -72,86 +85,112 @@ export function useFarewise() {
     }
   }, [hush, play]);
 
-  const prompt = useMemo(() => promptFor(state), [state]);
-  const target: QuoteId =
-    prompt.kind === 'ask' || prompt.kind === 'check_value' || prompt.kind === 'need_price' || prompt.kind === 'reprompt'
-      ? prompt.quote
-      : 'B';
-  const speaker = picked ?? target;
+  const { talk, thread } = chat;
+  const prompt = useMemo(() => promptFor(talk), [talk]);
+  /** The question behind a "sorry, say that again", so its suggestions stay useful. */
+  const question = useMemo(() => openQuestion(talk) ?? verdict(talk), [talk]);
+  const asked: QuoteId = 'quote' in question && question.kind !== 'winner' ? question.quote : 'B';
+  const speaker = draft?.quote ?? picked ?? awaits(talk);
 
   const submit = useCallback(
     async (input: Input, quote: QuoteId) => {
       const id = ++run.current;
       const current = () => run.current === id;
       hush();
-      setProblem(null);
+      setError(null);
+      if ('clip' in input && !input.clip) {
+        const { talk, thread } = live.current.chat;
+        const next = heardNothing(talk, quote);
+        // This may have overtaken a request that can no longer say it is done.
+        setBusy(false);
+        setOutbox(null);
+        setChat({ talk: next, thread: updateThread(thread, promptFor(next)) });
+        if (!live.current.muted) void speak(next.reprompt!);
+        return;
+      }
+      setBusy(true);
+      setOutbox({ input, quote, text: 'text' in input ? input.text.trim() : null });
       try {
         let said: Pick<ListenResponse, 'text' | 'words'> = { text: 'text' in input ? input.text.trim() : '', words: [] };
         const turnId = `t${id}`;
-        if ('clip' in input && input.clip) {
-          const { clip } = input;
-          setPhase('listening');
+        if ('clip' in input) {
+          const clip = input.clip!;
           const form = new FormData();
           form.append('audio', clip);
           said = (await (await post('/api/listen', form)).json()) as ListenResponse;
           if (!current()) return;
           setClips((c) => ({ ...c, [turnId]: URL.createObjectURL(clip) }));
+          if (said.text) setOutbox({ input, quote, text: said.text });
         }
-        setHeard(said.text || null);
-        const before = live.current.state;
+        const { talk, thread } = live.current.chat;
         if (!said.text) {
-          const next = heardNothing(before, quote);
-          setState(next);
+          const next = heardNothing(talk, quote);
+          setChat({ talk: next, thread: updateThread(thread, promptFor(next)) });
+          setOutbox(null);
           if (!live.current.muted) void speak(next.reprompt!);
           return;
         }
 
-        setPhase('thinking');
-        const open = openQuestion(before);
+        const open = openQuestion(talk);
         const question = open?.quote === quote ? open : undefined;
-        const req: UnderstandRequest = { quote, text: said.text, words: said.words, question, days: before.trip.days };
+        const req: UnderstandRequest = { quote, text: said.text, words: said.words, question, days: talk.trip.days };
         const answer = (await (await post('/api/understand', req)).json()) as UnderstandResponse;
         if (!current()) return;
 
-        const next = takeTurn(before, quote, { turnId, text: said.text }, answer, question);
-        setState(next);
+        const next = takeTurn(talk, quote, { turnId, text: said.text }, answer, question);
+        setChat({ talk: next, thread: updateThread(thread, promptFor(next), { kind: 'said', turnId, quote, text: said.text }) });
+        setOutbox(null);
         setPicked(null);
         if (!live.current.muted) void speak(promptFor(next));
       } catch (err) {
-        const code = err instanceof ApiError ? err.code : 'unavailable';
-        if (current()) setProblem({ code, unsent: code === 'unavailable' || code === 'busy' ? { input, quote } : undefined });
+        if (current()) setError(err instanceof ApiError ? err.code : 'unavailable');
       } finally {
-        if (current()) setPhase('idle');
+        if (current()) setBusy(false);
       }
     },
     [hush, speak],
   );
 
-  const setTrip = useCallback((trip: Trip) => {
-    hush();
-    setProblem(null);
-    setState((s) => editTrip(s, trip));
-  }, [hush]);
-
-  const remove = useCallback((quote: QuoteId, fields: Field[]) => {
-    hush();
-    setProblem(null);
-    setState((s) => removeTerms(s, quote, fields));
-  }, [hush]);
-
-  const reset = useCallback(() => {
+  /** An unsent line may answer a question that is about to change, so it goes with it. */
+  const drop = useCallback(() => {
     run.current++;
     hush();
-    setState(fresh());
-    setPhase('idle');
-    setProblem(null);
-    setHeard(null);
+    setBusy(false);
+    setOutbox(null);
+    setError(null);
     setPicked(null);
+  }, [hush]);
+
+  const setTrip = useCallback((trip: Trip) => {
+    drop();
+    setChat(({ talk, thread }) => {
+      const next = editTrip(talk, trip);
+      return { talk: next, thread: updateThread(thread, promptFor(next), { kind: 'trip', trip }) };
+    });
+  }, [drop]);
+
+  const remove = useCallback((quote: QuoteId, fields: Field[]) => {
+    drop();
+    setChat(({ talk, thread }) => {
+      const next = removeTerms(talk, quote, fields);
+      return { talk: next, thread: updateThread(thread, promptFor(next), { kind: 'remove', quote, fields }) };
+    });
+  }, [drop]);
+
+  const reset = useCallback(() => {
+    drop();
+    setDraft(null);
+    setChat(fresh());
     setClips((c) => {
       Object.values(c).forEach(URL.revokeObjectURL);
       return {};
     });
-  }, [hush]);
+  }, [drop]);
+
+  const micBlocked = useCallback(() => {
+    setOutbox(null);
+    setError('mic');
+  }, []);
 
   const setLang = useCallback((next: Lang) => {
     hush();
@@ -163,26 +202,39 @@ export function useFarewise() {
     setMuted((m) => !m);
   }, [hush]);
 
+  const terms = { A: reliable(talk, 'A'), B: reliable(talk, 'B') };
+  const { quotes, trip } = talk;
+  const priced = (id: QuoteId) => quotes[id].pricing.status === 'known' || quotes[id].confirmedTotal.status === 'known';
+
   return {
-    ...state,
+    trip,
+    quotes,
+    thread,
     prompt,
+    outbox,
+    busy,
+    error,
+    /** Sends the last words again. */
+    retry: outbox && (error === 'unavailable' || error === 'busy') ? () => void submit(outbox.input, outbox.quote) : null,
     speaker,
-    phase,
-    error: problem?.code ?? null,
-    /** Sends the last words again. Gone once the trip or a term changes, because they may then answer another question. */
-    retry: problem?.unsent ? () => void submit(problem.unsent!.input, problem.unsent!.quote) : null,
+    /** Only for the driver being asked: "Yes" means nothing for the other one. */
+    suggestions: speaker === asked ? suggest(question, lang) : [],
     lang,
     muted,
-    heard,
     clips,
-    ranges: { A: priceRange(state.trip, reliable(state, 'A')), B: priceRange(state.trip, reliable(state, 'B')) },
-    offer: prompt.kind === 'winner' ? counterOffer(state.trip, reliable(state, 'A'), reliable(state, 'B')) : null,
-    /** Nothing has been said yet for the driver who is up. */
-    opening: prompt.kind === 'need_price',
+    ranges: { A: priceRange(trip, terms.A), B: priceRange(trip, terms.B) },
+    priced: { A: priced('A'), B: priced('B') },
+    offer: prompt.kind === 'winner' ? counterOffer(trip, terms.A, terms.B) : null,
     setLang,
-    setPicked,
+    draft: draft?.text ?? '',
+    type: (text: string) => setDraft(text ? { text, quote: speaker } : null),
+    pick: (quote: QuoteId) => {
+      setPicked(quote);
+      setDraft((d) => d && { ...d, quote });
+    },
     setTrip,
-    setError: (code: ErrorCode | null) => setProblem(code && { code }),
+    /** A blocked microphone. Nothing was said, so there is nothing to send again. */
+    micBlocked,
     toggleMute,
     submit,
     remove,

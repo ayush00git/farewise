@@ -6,57 +6,85 @@ const MAX_MS = 28_000;
 const SILENCE = 0.02;
 const FORMATS = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'];
 
-export function useRecorder(onDone: (clip: Blob | null) => void, onBlocked: () => void) {
-  const [recording, setRecording] = useState(false);
-  const recorder = useRef<MediaRecorder | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const done = useRef(onDone);
-  useEffect(() => {
-    done.current = onDone;
-  });
+/** One recording at a time, from the tap on the microphone, through the browser asking permission, to the last word. */
+export function useRecorder(onBlocked: () => void) {
+  const [state, setState] = useState<'off' | 'starting' | 'on'>('off');
+  /** The recording that counts. A cancelled one finds another number here and stays quiet. */
+  const session = useRef(0);
+  const active = useRef<{ recorder: MediaRecorder | null } | null>(null);
+  /** How loud the voice is right now, 0 to 1. Read while drawing, so it never re-renders the page. */
+  const level = useRef(0);
 
-  const stop = useCallback(() => {
-    if (recorder.current?.state === 'recording') recorder.current.stop();
+  /** Throws the recording away, even one still waiting for permission. */
+  const cancel = useCallback(() => {
+    session.current++;
+    const recorder = active.current?.recorder;
+    active.current = null;
+    setState('off');
+    if (recorder?.state === 'recording') recorder.stop();
   }, []);
 
-  const start = useCallback(async () => {
-    let stream: MediaStream;
+  const stop = useCallback(() => {
+    const recorder = active.current?.recorder;
+    if (!recorder) cancel();
+    else if (recorder.state === 'recording') recorder.stop();
+  }, [cancel]);
+
+  /** `onDone` is given here, so the clip goes to whoever was on screen when the microphone was tapped. */
+  const start = useCallback(async (onDone: (clip: Blob | null) => void) => {
+    if (active.current) return;
+    const mine: { recorder: MediaRecorder | null } = { recorder: null };
+    active.current = mine;
+    const id = ++session.current;
+    setState('starting');
+    let stream: MediaStream | undefined;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      const release = () => stream!.getTracks().forEach((t) => t.stop());
+      if (session.current !== id) return release();
+
+      const mimeType = FORMATS.find((f) => MediaRecorder.isTypeSupported(f));
+      const r = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      const parts: Blob[] = [];
+      const context = new AudioContext();
+      const meter = context.createAnalyser();
+      context.createMediaStreamSource(stream).connect(meter);
+      const wave = new Float32Array(meter.fftSize);
+      let peak = 0;
+      const sample = setInterval(() => {
+        meter.getFloatTimeDomainData(wave);
+        const loudest = wave.reduce((most, v) => Math.max(most, Math.abs(v)), 0);
+        peak = Math.max(peak, loudest);
+        level.current = Math.min(1, loudest * 2.5);
+      }, 40);
+      const limit = setTimeout(() => r.state === 'recording' && r.stop(), MAX_MS);
+      r.ondataavailable = (e) => e.data.size && parts.push(e.data);
+      r.onstop = () => {
+        clearTimeout(limit);
+        clearInterval(sample);
+        // A suspended meter reads zero for everyone, so only a running one may reject a clip.
+        const silent = context.state === 'running' && peak < SILENCE;
+        void context.close();
+        release();
+        level.current = 0;
+        if (session.current !== id) return;
+        active.current = null;
+        setState('off');
+        onDone(silent || !parts.length ? null : new Blob(parts, { type: r.mimeType.split(';')[0] }));
+      };
+      r.start();
+      mine.recorder = r;
+      setState('on');
     } catch {
+      stream?.getTracks().forEach((t) => t.stop());
+      if (session.current !== id) return;
+      active.current = null;
+      setState('off');
       onBlocked();
-      return;
     }
-    const mimeType = FORMATS.find((f) => MediaRecorder.isTypeSupported(f));
-    const r = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-    const parts: Blob[] = [];
-    const context = new AudioContext();
-    const meter = context.createAnalyser();
-    context.createMediaStreamSource(stream).connect(meter);
-    const wave = new Float32Array(meter.fftSize);
-    let peak = 0;
-    const sample = setInterval(() => {
-      meter.getFloatTimeDomainData(wave);
-      for (const v of wave) peak = Math.max(peak, Math.abs(v));
-    }, 40);
-    r.ondataavailable = (e) => e.data.size && parts.push(e.data);
-    r.onstop = () => {
-      clearTimeout(timer.current);
-      clearInterval(sample);
-      // A suspended meter reads zero for everyone, so only a running one may reject a clip.
-      const silent = context.state === 'running' && peak < SILENCE;
-      void context.close();
-      stream.getTracks().forEach((t) => t.stop());
-      setRecording(false);
-      done.current(silent || !parts.length ? null : new Blob(parts, { type: r.mimeType.split(';')[0] }));
-    };
-    recorder.current = r;
-    r.start();
-    setRecording(true);
-    timer.current = setTimeout(stop, MAX_MS);
-  }, [onBlocked, stop]);
+  }, [onBlocked]);
 
-  useEffect(() => stop, [stop]);
+  useEffect(() => cancel, [cancel]);
 
-  return { recording, start, stop };
+  return { state, level, start, stop, cancel };
 }

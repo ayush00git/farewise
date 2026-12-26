@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { QuoteTerms, TermPatch, Trip, UnderstandResponse, ValueCheck } from '@/contract';
-import { CHARGES, editTrip, newTalk, openQuestion, promptFor, removeTerms, takeTurn, verdict, type Talk } from '@/components/turn';
+import { awaits, CHARGES, editTrip, newTalk, openQuestion, promptFor, removeTerms, takeTurn, verdict, type Talk } from '@/components/turn';
 import { applyPatch, emptyTerms } from '@/engine';
 
 const trip: Trip = { distanceKm: 350, type: 'one_way', days: 1, nights: 0 };
@@ -227,4 +227,21 @@ it('starts with nobody\'s price, and asks Driver A and then Driver B', () => {
   expect(promptFor(t)).toMatchObject({ kind: 'need_price', quote: 'A' });
   t = takeTurn(t, 'A', said('t1'), answer([flat(8500), ...allIn]));
   expect(promptFor(t)).toMatchObject({ kind: 'need_price', quote: 'B' });
+});
+
+describe('whose words come next', () => {
+  it('stays with the driver who was not understood, even after a verdict', () => {
+    const t = takeTurn(settled(), 'A', said('t1', 'hello?'), answer([], [], true));
+    expect(promptFor(t)).toMatchObject({ kind: 'reprompt', quote: 'A' });
+    expect(awaits(t)).toBe('A');
+    const fixed = takeTurn(t, 'A', said('t2', '7300'), answer([flat(7300), ...allIn]));
+    expect(verdict(fixed)).toMatchObject({ kind: 'winner', quote: 'A' });
+  });
+
+  it('follows the figure being checked, and is B after a verdict', () => {
+    const waiting = takeTurn(settled(), 'B', said('t1', 'toll 20000'), answer([], [check(oddToll, 20000)]));
+    expect(awaits(takeTurn(waiting, 'A', said('t2', 'hello?'), answer([], [], true)))).toBe('B');
+    expect(awaits(settled())).toBe('B');
+    expect(awaits(newTalk(trip, { A: emptyTerms(), B: quote(flat(7800), ...allIn) }))).toBe('A');
+  });
 });
